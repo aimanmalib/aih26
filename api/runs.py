@@ -1,0 +1,142 @@
+"""Run store: starts agent runs on worker threads and keeps their live trace for the API and the stream."""
+
+from __future__ import annotations
+
+import json
+import threading
+import time
+import uuid
+from collections import OrderedDict
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from typing import Any
+
+from domains import Domain
+from engine.config import AgentConfig
+from engine.loop import Agent
+from engine.model_client import ModelClient
+from engine.trace import Step
+
+ClientsFactory = Callable[[], list[ModelClient]]
+FINAL = "final"
+
+
+def step_json(step: Step) -> dict[str, Any]:
+    out: dict[str, Any] = json.loads(json.dumps(step.model_dump(), default=str))
+    return out
+
+
+@dataclass
+class RunRecord:
+    run_id: str
+    task: str
+    created: float = field(default_factory=time.time)
+    status: str = (
+        "queued"  # queued | running | then the loop's final status (done, max_steps, model_error, ...)
+    )
+    answer: str = ""
+    seconds: float = 0.0
+    cost_usd: float = 0.0
+    tool_calls: int = 0
+    steps: list[dict[str, Any]] = field(default_factory=list)
+    finished: threading.Event = field(default_factory=threading.Event)
+
+    def summary(self) -> dict[str, Any]:
+        return {
+            "run_id": self.run_id,
+            "status": self.status,
+            "answer": self.answer,
+            "seconds": round(self.seconds, 3),
+            "cost_usd": self.cost_usd,
+            "tool_calls": self.tool_calls,
+            "steps": len(self.steps),
+            "finished": self.finished.is_set(),
+        }
+
+
+class Busy(Exception):
+    """Too many runs waiting; the caller should try again shortly."""
+
+
+class RunStore:
+    def __init__(
+        self,
+        agent_config: AgentConfig,
+        domain: Domain,
+        clients_factory: ClientsFactory,
+        *,
+        max_concurrent: int,
+        max_queued: int,
+        keep_last: int,
+    ) -> None:
+        self.agent_config = agent_config
+        self.domain = domain
+        self.clients_factory = clients_factory
+        self.max_open = max_concurrent + max_queued
+        self.keep_last = keep_last
+        self._pool = ThreadPoolExecutor(max_workers=max_concurrent, thread_name_prefix="run")
+        self._runs: OrderedDict[str, RunRecord] = OrderedDict()
+        self._lock = threading.Lock()
+
+    def get(self, run_id: str) -> RunRecord | None:
+        with self._lock:
+            return self._runs.get(run_id)
+
+    def open_runs(self) -> int:
+        with self._lock:
+            return sum(1 for r in self._runs.values() if not r.finished.is_set())
+
+    def start(self, task: str) -> RunRecord:
+        with self._lock:
+            if sum(1 for r in self._runs.values() if not r.finished.is_set()) >= self.max_open:
+                raise Busy()
+            rec = RunRecord(run_id=uuid.uuid4().hex[:12], task=task)
+            self._runs[rec.run_id] = rec
+            self._trim()
+        self._pool.submit(self._execute, rec)
+        return rec
+
+    def _trim(self) -> None:
+        done = [k for k, r in self._runs.items() if r.finished.is_set()]
+        for k in done[: max(0, len(self._runs) - self.keep_last)]:
+            del self._runs[k]
+
+    def _execute(self, rec: RunRecord) -> None:
+        rec.status = "running"
+        try:
+            world = self.domain.new_world()
+            agent = Agent(
+                config=self.agent_config,
+                clients=self.clients_factory(),
+                registry=self.domain.registry(world),
+                system_prompt=self.domain.system_prompt,
+                checker=self.domain.checker(),
+            )
+            result = agent.run(
+                rec.task,
+                state=world,
+                listener=lambda s: rec.steps.append(step_json(s)),
+                run_id=rec.run_id,
+            )
+            rec.answer = result.answer
+            rec.seconds = result.seconds
+            rec.cost_usd = result.cost_usd
+            rec.tool_calls = result.tool_calls
+            rec.status = result.status
+        except Exception as err:  # a bug must still end the run visibly, never hang the stream
+            rec.steps.append(
+                {
+                    "index": len(rec.steps),
+                    "role": "system",
+                    "kind": FINAL,
+                    "name": "error",
+                    "error": repr(err),
+                }
+            )
+            rec.status = "error"
+        finally:
+            rec.finished.set()
+
+    def shutdown(self) -> None:
+        self._pool.shutdown(wait=False, cancel_futures=True)

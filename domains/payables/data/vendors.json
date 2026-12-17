@@ -1,0 +1,18 @@
+[
+  {"vendor_id": "V-103", "name": "Sharma Auto Components Pvt Ltd", "aliases": ["Sharma Auto", "SAC Ludhiana"],
+   "city": "Ludhiana", "gstin": "03AAHCS2290B1ZT", "bank_account": "PUNB0112200 ••••4471",
+   "bank_changes": []},
+  {"vendor_id": "V-117", "name": "Shree Forgings LLP", "aliases": ["Shree Forge", "SF Pune"],
+   "city": "Pune", "gstin": "27AAFCS7315M1ZY", "bank_account": "HDFC0001234 ••••9050",
+   "bank_changes": [{"requested_at": "2026-12-14T11:20:00+05:30", "new_account": "YESB0000417 ••••2286",
+                     "verified_by_callback": false, "channel": "email"}]},
+  {"vendor_id": "V-122", "name": "Kaveri Bearings Pvt Ltd", "aliases": ["Kaveri", "KBPL"],
+   "city": "Coimbatore", "gstin": "33AABCK6104R1ZE", "bank_account": "IOBA0000321 ••••7712",
+   "bank_changes": []},
+  {"vendor_id": "V-131", "name": "Nila Fasteners", "aliases": ["Nila", "Nila Fast"],
+   "city": "Chennai", "gstin": "33AAGCN9902P1ZY", "bank_account": "CNRB0004410 ••••3308",
+   "bank_changes": []},
+  {"vendor_id": "V-140", "name": "Deshmukh Castings Pvt Ltd", "aliases": ["Deshmukh", "DCPL"],
+   "city": "Pune", "gstin": "27AAACD4821K1ZP", "bank_account": "SBIN0007788 ••••1064",
+   "bank_changes": []}
+]

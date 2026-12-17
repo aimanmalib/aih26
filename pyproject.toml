@@ -7,14 +7,17 @@ license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "anthropic>=2.22.0",
+    "fastapi>=0.120",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
+    "uvicorn>=0.38",
 ]
 
 [dependency-groups]
 dev = [
     "httpx2>=2.18.1",
     "mypy>=2.5.0",
+    "playwright>=1.65,<1.66",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
@@ -29,7 +32,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["engine"]
+packages = ["engine", "api", "domains"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

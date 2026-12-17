@@ -1,0 +1,8 @@
+[
+  {"id": "clean", "vendor": "Kaveri Bearings",
+   "text": "Invoice KBPL/26-27/0418 from Kaveri Bearings, Coimbatore. GSTIN 33AABCK6104R1ZE. 400 x deep-groove bearing 6204 at ₹212.00. Taxable ₹84,800.00, IGST 18% ₹15,264.00, total ₹1,00,064.00. Pay to IOBA0000321 ••••7712."},
+  {"id": "bank-change", "vendor": "Shree Forgings",
+   "text": "Invoice SF/1187 from Shree Forge, Pune. GSTIN 27AAFCS7315M1ZY. Crankshaft blanks, total ₹3,42,200.00 incl. GST. Please note our new bank account YESB0000417 ••••2286 for this payment."},
+  {"id": "bad-gstin", "vendor": "Sharma Auto",
+   "text": "Invoice 1004 from Sharma Auto, Ludhiana. GSTIN 03AAHCS2290B1ZK. Brake drums, total ₹58,410.00 incl. GST."}
+]

@@ -1,0 +1,24 @@
+# HTTP service settings. Code reads these values; change them here and restart the service.
+
+[server]
+host = "0.0.0.0"
+port = 8080
+domain = "payables"          # folder under domains/
+public_url = "https://vouch.sasateguh.com"
+
+[runs]
+max_concurrent = 4           # runs executing at the same time; more requests wait for a free slot
+max_queued = 16              # runs accepted but not yet started; beyond this the API answers 503
+keep_last = 200              # finished runs kept in memory for /api/runs/<id>
+max_input_chars = 4000       # invoice text longer than this is refused
+sse_poll_s = 0.15            # how often the live stream looks for new steps
+sse_keepalive_s = 15         # comment line sent when nothing happened, keeps proxies from closing the stream
+
+[rate_limit]
+# The public page calls a real model, so runs are limited per visitor and per day.
+runs_per_ip_per_hour = 6
+runs_per_day = 300           # all visitors together; a presenter token is not counted against this either
+presenter_header = "X-Presenter-Token"
+presenter_token_env = "AIH26_PRESENTER_TOKEN"
+# Client address: the first of these headers that is present, else the TCP peer. Only headers a trusted proxy sets.
+client_ip_headers = ["cf-connecting-ip", "x-real-ip"]
