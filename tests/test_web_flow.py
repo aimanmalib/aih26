@@ -100,6 +100,22 @@ def run_flow(page: Any, base_url: str) -> None:
     assert page.locator("#r-status").inner_text() == "Status larian: selesai"
 
 
+def test_pay_decision_keeps_the_reason_on_its_own_line(base_url: str) -> None:
+    """A bare "Decision: PAY" must not borrow the first evidence line as its reason."""
+    with pw.sync_playwright() as p:
+        browser = launch(p, "chromium")
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(base_url)
+        page.wait_for_selector("body[data-ready='1']")
+        page.get_by_role("button", name="Kaveri Bearings").click()
+        page.get_by_role("button", name="Check invoice").click()
+        page.wait_for_selector("#result:not([hidden])", timeout=15000)
+        assert page.locator("#verdict").inner_text() == "Pay"
+        assert page.locator("#evidence li").first.inner_text().startswith("Supplier V-122")
+        assert page.locator("#line").get_attribute("data-outcome") == "pay"
+        browser.close()
+
+
 @pytest.mark.parametrize("width", [1280, 320])
 def test_flow_chromium(base_url: str, width: int) -> None:
     with pw.sync_playwright() as p:

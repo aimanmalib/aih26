@@ -125,7 +125,7 @@ const plain = (text) => (text || "").replace(/\*\*|__/g, "");
 
 function parseDecision(raw) {
   const answer = plain(raw);
-  const m = /Decision:\s*(PAY|HOLD|ASK)\b\s*[—–-]?\s*(.*)/i.exec(answer);
+  const m = /Decision:[ \t]*(PAY|HOLD|ASK)\b[ \t]*[—–-]?[ \t]*(.*)/i.exec(answer);
   if (!m) return { kind: "none", reason: "", evidence: [] };
   const after = answer.slice(m.index).split("\n").slice(1);
   return {
