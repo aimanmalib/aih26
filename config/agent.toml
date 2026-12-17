@@ -1,0 +1,55 @@
+# Agent runtime settings. Code reads these values; nothing here is hard-coded in Python.
+# Change a model, a price or a limit here and restart the service.
+
+[limits]
+max_steps = 24            # model turns per run (each turn may call several tools)
+max_tool_calls = 60       # tool executions per run
+max_seconds = 180         # wall-clock limit per run, request to final answer
+max_cost_usd = 0.60       # spend cap per run, from token usage x prices below
+
+[tools]
+retries = 2               # extra attempts after a tool raises a transient error
+retry_backoff_s = 0.2     # first back-off; doubles each attempt
+max_result_chars = 6000   # tool output is truncated to this before it is shown to the model
+
+# Providers are tried in order. A retryable failure (HTTP 429, 5xx, timeout, connection error, refusal)
+# moves the run to the next provider and the switch is written to the trace.
+[[providers]]
+name = "anthropic"
+kind = "anthropic"
+model = "claude-opus-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+max_tokens = 16000
+effort = "medium"         # low | medium | high | xhigh | max
+timeout_s = 90
+sdk_max_retries = 1       # the SDK's own retries before we fail over
+refusal_fallback = "default"   # server-side fallback model on refusal; "" turns it off
+price_in_per_mtok = 4.00
+price_out_per_mtok = 20.00
+
+[[providers]]
+name = "gemini"
+kind = "openai_compatible"
+model = "ag/gemini-3.8-flash"
+api_key_env = "NINEROUTER_API_KEY"
+base_url = "http://127.0.0.1:20128/v1"
+base_url_env = "AIH26_GATEWAY_BASE_URL"   # overrides base_url when set (the container reaches the gateway by another name)
+max_tokens = 8000
+timeout_s = 90
+# Gemini is reached through an OpenAI-compatible gateway. These prices are a cap estimate, not an invoice.
+price_in_per_mtok = 0.50
+price_out_per_mtok = 3.00
+
+# Third provider through the same gateway: Meta Llama 3.3 70B on Cloudflare Workers AI.
+# Used when both providers above fail (for example an upstream quota or cooldown on the Gemini route).
+[[providers]]
+name = "workers-ai"
+kind = "openai_compatible"
+model = "cf/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+api_key_env = "NINEROUTER_API_KEY"
+base_url = "http://127.0.0.1:20128/v1"
+base_url_env = "AIH26_GATEWAY_BASE_URL"
+max_tokens = 4000
+timeout_s = 90
+price_in_per_mtok = 0.29
+price_out_per_mtok = 2.25
