@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import ipaddress
 import json
 import os
 import time
@@ -19,7 +20,7 @@ from pydantic import BaseModel
 
 from api.limits import RateLimiter
 from api.runs import Busy, ClientsFactory, RunStore
-from api.settings import ServerConfig, load_server_config
+from api.settings import RateLimitSection, ServerConfig, load_server_config
 from domains import load_domain
 from engine.config import AgentConfig, load_config
 from engine.factory import build_clients
@@ -39,12 +40,20 @@ class RunRequest(BaseModel):
     input: str
 
 
-def client_ip(request: Request, headers: list[str]) -> str:
-    for name in headers:
-        value = request.headers.get(name)
-        if value:
-            return value.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+def client_ip(request: Request, rl: RateLimitSection) -> str:
+    """The visitor's address: the CDN header only when the proxy saw a CDN address, else the proxy's view."""
+    peer = (request.headers.get(rl.peer_ip_header) or "").split(",")[0].strip()
+    if not peer:
+        peer = request.client.host if request.client else "unknown"
+    try:
+        addr = ipaddress.ip_address(peer)
+    except ValueError:
+        return peer
+    if any(addr in net for net in rl.cdn_ip_ranges):
+        forwarded = (request.headers.get(rl.cdn_client_ip_header) or "").strip()
+        if forwarded:
+            return forwarded
+    return peer
 
 
 def create_app(
@@ -105,7 +114,7 @@ def create_app(
             raise HTTPException(400, detail={"code": "too_long", "max": server.runs.max_input_chars})
         token = request.headers.get(rl.presenter_header, "")
         if not (presenter_token and token == presenter_token):
-            ok, reason, retry = limiter.take(client_ip(request, rl.client_ip_headers))
+            ok, reason, retry = limiter.take(client_ip(request, rl))
             if not ok:
                 return JSONResponse(
                     {"detail": {"code": f"limit_{reason}", "retry_after": retry}},

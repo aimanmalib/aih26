@@ -5,7 +5,7 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, IPvAnyNetwork
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SERVER_CONFIG = ROOT / "config" / "server.toml"
@@ -32,7 +32,9 @@ class RateLimitSection(BaseModel):
     runs_per_day: int = Field(gt=0)
     presenter_header: str
     presenter_token_env: str
-    client_ip_headers: list[str]
+    peer_ip_header: str
+    cdn_client_ip_header: str
+    cdn_ip_ranges: list[IPvAnyNetwork]
 
 
 class ServerConfig(BaseModel):

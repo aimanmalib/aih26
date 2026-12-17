@@ -24,9 +24,11 @@ def make_client(**overrides: Any) -> TestClient:
     return TestClient(app)
 
 
-def read_stream(client: TestClient, url: str) -> list[tuple[str, dict[str, Any]]]:
+def read_stream(
+    client: TestClient, url: str, headers: dict[str, str] | None = None
+) -> list[tuple[str, dict[str, Any]]]:
     events: list[tuple[str, dict[str, Any]]] = []
-    with client.stream("GET", url) as res:
+    with client.stream("GET", url, headers=headers or {}) as res:
         assert res.headers["content-type"].startswith("text/event-stream")
         kind = ""
         for line in res.iter_lines():
@@ -72,6 +74,14 @@ def test_stream_resumes_after_last_event_id() -> None:
     url = res.json()["events"]
     full = [d for k, d in read_stream(client, url) if k == "step"]
     rest = [d for k, d in read_stream(client, f"{url}?from=3") if k == "step"]
+    assert [s["index"] for s in rest] == [s["index"] for s in full[3:]]
+
+
+def test_stream_resumes_after_last_event_id_header() -> None:
+    client = make_client()
+    url = client.post("/api/run", json={"input": "invoice"}).json()["events"]
+    full = [d for k, d in read_stream(client, url) if k == "step"]
+    rest = [d for k, d in read_stream(client, url, {"Last-Event-ID": "2"}) if k == "step"]
     assert [s["index"] for s in rest] == [s["index"] for s in full[3:]]
 
 
@@ -138,3 +148,28 @@ def test_page_is_served_with_versioned_assets() -> None:
     assert client.get("/app.js").status_code == 200
     meta = client.get("/api/meta").json()
     assert meta["examples"] and all({"id", "vendor", "text"} <= set(e) for e in meta["examples"])
+
+
+@pytest.mark.parametrize(
+    ("headers", "expected"),
+    [
+        ({"x-real-ip": "162.158.1.2", "cf-connecting-ip": "203.0.113.7"}, "203.0.113.7"),
+        ({"x-real-ip": "198.51.100.9", "cf-connecting-ip": "203.0.113.7"}, "198.51.100.9"),
+        ({"x-real-ip": "198.51.100.9"}, "198.51.100.9"),
+        ({"cf-connecting-ip": "203.0.113.7"}, "testclient"),
+    ],
+)
+def test_client_ip_believes_the_cdn_header_only_from_cdn_addresses(
+    headers: dict[str, str], expected: str
+) -> None:
+    from starlette.requests import Request as StarletteRequest
+
+    from api.app import client_ip
+
+    scope = {
+        "type": "http",
+        "headers": [(k.encode(), v.encode()) for k, v in headers.items()],
+        "client": ("testclient", 50000),
+    }
+    rl = load_server_config().rate_limit
+    assert client_ip(StarletteRequest(scope), rl) == expected
