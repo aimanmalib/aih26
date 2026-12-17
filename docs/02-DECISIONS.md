@@ -28,3 +28,29 @@ Open-source packages are allowed and each one is named in the README.
 disqualified. Stating the practice project openly in the README Timeline answers the question before a judge has to ask it.
 
 **Undo:** none needed; this is a rule of the event.
+
+## D3 — Three model providers behind one interface, failover on retryable errors (18 Dec 2026)
+
+**Decided:** every model sits behind one small client interface (`engine/model_client.py`). The configured order is Claude through
+the official Anthropic SDK, then Google Gemini and then Meta Llama 3.3 70B on Cloudflare Workers AI, both through an
+OpenAI-compatible model gateway. HTTP 408, 429, 5xx, a gateway 403 (upstream quota or cooldown), a timeout, a connection error or a
+model refusal moves the run to the next provider; the switch is a `failover` step in the trace. Other 4xx errors stop the run with
+`model_error`, because a second provider would fail the same way. After a switch the run stays on the new provider.
+
+**Why:** the judging criteria score reliability. On the day this was built the Gemini route answered with an upstream 403
+(cooldown), so a two-provider chain would have had no working second provider; the third route was measured working with tool
+calls (`uv run python -m scripts.smoke_live --failover gemini workers-ai`). Model IDs, prices and order are data in `config/agent.toml`, so
+changing them needs no code.
+
+**Undo:** remove or reorder `[[providers]]` entries in `config/agent.toml`.
+
+## D4 — The checker runs before every write; reads are not checked (18 Dec 2026)
+
+**Decided:** tools declare `writes=True` when they change the world. The executor runs the checker's rules before such a tool and
+never after. A rule can allow, block, or hold for approval; a held action runs only when an approver says yes, and with no approver
+present it is blocked. The block reason goes back to the model as a tool error so the agent can explain or choose another path.
+
+**Why:** a checker after the action cannot undo a payment or a booking. Reads are free of side effects, so checking them only adds
+delay and cost.
+
+**Undo:** rules are plain functions registered per domain (`Checker.add`); removing a rule removes the check.
