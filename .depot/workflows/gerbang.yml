@@ -1,7 +1,4 @@
-# stack=uv → .depot/workflows/gerbang.yml
-# Gerbang aih26 di Depot CI (mesin jauh) — dipanggil oleh ~/bin/gerbang-depot.sh (autopilot gerbang_jauh / deploy), bukan push/PR.
-# Dijana `~/bin/depot-workflow.sh` dari ~/ops/depot/templat/gerbang-uv.yml (stack: Python + uv, uv.lock; pelayar Playwright).
-# ⚠ Sandbox memaksa warna: ujian yang mencari teks output CLI perlu NO_COLOR. Tiada rahsia; pelari Depot TIADA /etc/machine-id.
+# CI gate for this repo: runs the full test suite (pytest + Playwright browsers) on demand.
 name: gerbang
 on: workflow_dispatch
 jobs:
