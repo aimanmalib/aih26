@@ -1,9 +1,11 @@
-# aih26
+# Vouch (aih26)
 
 An entry for **Agentic AI Hackathon 2026**, organised by Proton Solutions.
 
-This repository is at its starting point. The problem statement, the agent design and the live demo link are added here as the
-build moves forward; [docs/02-DECISIONS.md](docs/02-DECISIONS.md) records every design decision and why it was made.
+**Vouch is an accounts-payable agent that checks before it pays.** It gathers the evidence for a supplier invoice (purchase
+order, goods receipt, supplier record, bank-detail history), then pays, holds or asks a person; every payment first passes a rule
+checker written in code, and a separate verifier agent re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md).
+Every design decision and its reason: [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
 ## What is built so far
 
@@ -28,7 +30,9 @@ network or key). One live call per provider: `uv run python -m scripts.smoke_liv
 
 ## Status
 
-- Problem statement: not chosen yet. This section will quote the official problem statement word for word, with its official domain.
+- Problem statement: the official problem statements were not available when the build started, so the project is aligned for
+  now to the published domain **06 Safe & Reliable Agentic Systems** (with 03 Intelligent Automation and 05 Domain-Specific
+  Agentic Apps). If an official problem statement fits better, it will be quoted here word for word ([DESIGN.md](docs/DESIGN.md) §1).
 - Live demo: not deployed yet.
 - Test results: none yet. Every number this project reports will come from `docs/TEST-RESULTS.md`.
 

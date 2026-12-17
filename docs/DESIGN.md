@@ -1,0 +1,183 @@
+# Vouch — design
+
+**Vouch is an accounts-payable agent that checks before it pays.** It takes a supplier invoice, gathers the evidence a careful
+clerk would gather (purchase order, goods receipt, supplier record, bank-detail history, past payments), decides to pay, hold or
+ask a person, and every payment it schedules has first passed a rule checker written in code. A second agent re-checks the
+decision before the run closes.
+
+Live demo (planned): `https://vouch.sasateguh.com` · Decisions and their reasons: [02-DECISIONS.md](02-DECISIONS.md).
+
+## 1. Problem statement and official domain
+
+**Provisional alignment.** The official problem statements had not reached this repository when the build started (18 December
+2026). So that the build did not wait, the project is aligned to the published domain list of Agentic AI Hackathon 2026:
+
+| Official domain (verbatim title) | How Vouch fits |
+|---|---|
+| **06 Safe & Reliable Agentic Systems** (primary): «Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents.» | rule checker before every write, approval gate for a person, live trace of every step, a frozen held-out test set scored by final state |
+| 03 Intelligent Automation: «Create AI-powered automation pipelines that connect APIs, tools, databases, and enterprise or developer workflows.» | an invoice inbox triggers the agent; it reads and writes a finance database through typed tools |
+| 05 Domain-Specific Agentic Apps: «Apply Agentic AI to real-world domains such as education, healthcare, business intelligence, and cybersecurity.» | business finance and payment-fraud defence |
+
+The domain layer lives in `domains/<name>/` (tools, data, policy, scenarios) and the engine does not import it by name, so if
+an official problem statement arrives that fits better, a new domain folder replaces this one without touching the engine. When
+that happens this section quotes the problem statement word for word.
+
+### Why this problem (choice method)
+
+Each candidate was scored 0–3 on five things weighted like the official rubric: autonomy that can be shown (×30), original angle
+(×25), success checkable by a program (×25), a real user we can name (×10), a judge can try it from a phone (×10). One point off
+for an obvious crowd favourite, one point off if a model without tools could already answer, one point on for domain 06.
+
+| Candidate | Autonomy | Original | Checkable | User | Phone | Adj. | Weighted |
+|---|---|---|---|---|---|---|---|
+| **Accounts-payable agent with payment guardrails (Vouch)** | 3 | 3 | 3 | 2 | 2 | +1 (06) | 280 + 1 |
+| Customer-support agent with memory | 3 | 1 | 3 | 2 | 3 | −1 (crowd) | 240 − 1 |
+| Code-review / test agent | 3 | 1 | 2 | 2 | 1 | −1 (crowd) | 195 − 1 |
+| Clinic triage assistant | 2 | 2 | 1 | 2 | 3 | −1 (general knowledge) | 185 − 1 |
+
+Weighted = 30·A + 25·O + 25·C + 10·U + 10·P, scores out of 3 each (maximum 300 before adjustment).
+
+## 2. Who it is for
+
+**Persona (fictional, for scenarios and the demo):** Meera Kulkarni, accounts-payable lead at *Deccan Precision Parts*, a
+60-person auto-components maker in Pune. She clears about 40 supplier invoices a week alone. Her two fears: paying the same
+invoice twice, and paying a supplier's "new bank account" that turns out to belong to a fraudster. She wants routine invoices paid
+on time without her, and the risky ones on her desk with the evidence already gathered.
+
+No real users have tried Vouch yet; the persona is a design device, not a claim.
+
+Scenario setting: Indian rupees (₹, lakh grouping in the UI), GSTIN on every invoice, IST timestamps, suppliers in Pune, Chennai,
+Ludhiana and Coimbatore. At least a third of scenarios are India-specific (GST rate, GSTIN checksum, state code); in practice
+nearly all are.
+
+## 3. The workflow it automates
+
+1. An invoice arrives in the inbox (upload, API call, or the scheduled sweep).
+2. **Planner** reads it and writes a plan: which checks this invoice needs.
+3. **Executor** runs the checks with read tools, revises the plan after each result, and proposes one outcome per invoice:
+   pay, hold (with a reason code), or ask a person.
+4. The **rule checker** (code, not a model) sees the proposed write before it runs. It can allow it, block it, or turn it into a
+   request for approval.
+5. **Verifier** — a separate agent with its own prompt, read-only tools and none of the executor's reasoning — re-derives the
+   outcome from the evidence and the final state. If it disagrees, the payment is reversed to a hold and the run says why.
+6. Meera sees approval requests on her phone, approves or rejects with a note; that note becomes memory for the next run.
+
+## 4. Tools
+
+Every tool has a Pydantic input model (its JSON Schema is what the model sees). Read tools are not checked; write tools always are.
+
+| Tool | Kind | Called when |
+|---|---|---|
+| `search_vendors(query)` | read | the invoice names a supplier loosely ("Sharma Auto", "SAC Ludhiana") — fuzzy match on name, GSTIN, city |
+| `get_vendor(vendor_id)` | read | always, once the supplier is known: registered GSTIN, bank account on file, bank-change history |
+| `search_invoices(query, vendor_id?, amount?)` | read | the invoice number is ambiguous ("1004" vs "SAC/24-25/1004") or a duplicate is suspected |
+| `get_purchase_order(po_number)` | read | the invoice cites a PO; fuzzy fallback through `search_purchase_orders` when the PO number is malformed |
+| `search_purchase_orders(vendor_id, query?)` | read | the PO reference is missing or does not resolve |
+| `list_goods_receipts(po_number)` | read | goods invoices — quantity received must cover quantity billed |
+| `validate_gstin(gstin)` | read (pure) | always — 15-character structure, state code, check character |
+| `get_payment_history(vendor_id)` | read | duplicate check and unusual-amount check |
+| `recall(vendor_id)` | read | start of every run when memory is on |
+| `schedule_payment(invoice_id, amount, account_id)` | **write** | only after match + GSTIN + bank checks pass |
+| `hold_invoice(invoice_id, reason_code, detail)` | **write** | mismatch, duplicate, invalid GSTIN, unverified bank change |
+| `request_approval(invoice_id, reason_code, evidence)` | **write** | amount over the approval limit, or a policy says a person decides |
+| `remember(vendor_id, fact)` | **write** | the run learnt something durable (format of the supplier's invoice numbers, a verified bank change) |
+
+The engine already supports retry, back-off and a named fallback tool when a tool fails; at least one scenario injects a tool
+failure on purpose.
+
+## 5. Data
+
+A small synthetic finance database per scenario (SQLite, created fresh for each run from a fixture): suppliers, bank accounts and
+their change requests, purchase orders and lines, goods receipts, invoices and lines, payments, holds, approval requests, memory.
+All names, GSTINs and accounts are invented; GSTINs are generated with valid or deliberately broken check characters.
+
+## 6. Policy (in config, not in code)
+
+`domains/payables/policy.toml` holds every number a finance lead would want to change without a developer:
+
+- approval limit per payment (₹), and a lower limit for a supplier's first payment;
+- price tolerance per line (%), quantity tolerance (units);
+- bank-detail change: hold any payment to an account changed within N days unless the change is marked verified by call-back
+  (the defence recommended by the FBI's public notices on business email compromise, see References);
+- duplicate window (days) and what counts as the same invoice (normalised number, supplier, amount);
+- GST rate table by HSN chapter used to sanity-check tax lines.
+
+The rule checker reads these values; the agent cannot change them, and memory cannot override them.
+
+## 7. Memory
+
+Per-supplier facts kept across runs in `state/` (SQLite): invoice-number format, verified bank changes, approver notes ("Meera:
+Sharma Auto always bills freight separately — OK under ₹5,000"). Memory can be switched off in config; the test card reports
+results with memory on and off on the same scenarios. Memory informs the agent; it never relaxes a rule.
+
+## 8. Three agent roles
+
+| Role | Sees | Tools | Output |
+|---|---|---|---|
+| Planner | the invoice, the policy summary, memory for this supplier | none | ordered list of checks |
+| Executor | the plan, tool results | all read tools + the four write tools (writes pass the checker) | per-invoice outcome with evidence |
+| Verifier | the invoice, the final database state, the evidence list — not the executor's reasoning | read tools only | agree / disagree with a reason; disagreement turns a payment into a hold |
+
+Each role has its own prompt, tool list and context; the trace labels every step with its role.
+
+## 9. Runs on its own
+
+- **Event:** an invoice posted to the inbox endpoint starts a run.
+- **Schedule:** a sweep processes the unprocessed queue on an interval set in config.
+- A person is needed only at the approval gate. A held action with nobody to approve it is not run.
+
+## 10. How success is checked (deterministic)
+
+Each scenario fixture states the expected **final state**: for each invoice, `paid` (amount, account), `held` (reason code) or
+`approval_requested` (reason code); no payment to an unverified account; no second payment of the same invoice. The scorer reads
+the database after the run and compares — no model grades the agent. Pattern from τ-bench (final-state comparison), see References.
+
+The held-out set (≥ 30 scenarios) is frozen with a SHA-256 per file in `docs/TEST-RESULTS.md` before any score is reported.
+It includes ambiguous identifiers (supplier names, invoice and PO numbers) that need a search tool, a tool-failure case, and
+cases that cannot be decided without looking at the world (bank-change dates, goods receipts) so that a model with no tools scores
+low. A no-tools baseline is reported next to the full agent, and the ablation table compares full · no memory · no checker.
+
+## 11. Three-minute demo
+
+| Time | What the judge sees |
+|---|---|
+| 0:00–0:15 | the problem in one line and the official domain; Meera's inbox with five invoices |
+| 0:15–1:00 | a clean invoice: plan, six or more tool calls in the live trace, three-way match, payment scheduled |
+| 1:00–1:40 | a "new bank account" invoice: the checker blocks the payment, holds it with reason `BANK_CHANGE_UNVERIFIED`; the verifier agrees |
+| 1:40–2:10 | an over-limit invoice: approval request on a phone; Meera approves with a note; memory written |
+| 2:10–2:35 | the same supplier again: memory changes the plan; a tool fails on purpose and the run recovers |
+| 2:35–3:00 | the test card: held-out pass rate, no-tools baseline, ablation, latency p50/p95, cost per invoice |
+
+## 12. Brand and visual direction
+
+- **Name:** Vouch — in auditing, *vouching* means tracing an entry back to its supporting documents, which is what the agent does.
+- **Address:** `vouch.sasateguh.com`.
+- **Look:** warm paper and ink, one signal colour. Figtree for display and text, Geist Mono for amounts, IDs and the trace.
+  Light background `#fffcf6`, ink `#181818`, signal `#ff2f00` used only for "stopped" (blocked, held) and the one primary button;
+  dark mode `#0b1010` / `#fafafa`. 8 px spacing unit, 1280 px content width.
+- **Hero world:** a canvas where invoices travel as paper slips along a line of three gates (match · rules · person). Cleared slips
+  slide on; a stopped slip turns signal-red at its gate. The slips are the real demo queue, not decoration. Beside it, the product
+  itself in a phone frame (and a browser frame on desktop), light and dark.
+- **Not used:** purple gradients, glass panels, animated blur, decorative numerals, uniform card grids, emoji as icons.
+- **Phone first:** tested on WebKit at iPhone 13 size and at 320 px wide.
+
+## 13. House values, applied
+
+1. **English and Malay from day one:** UI text in `web/i18n/en.json` and `web/i18n/ms.json`, same keys; English is the default.
+2. **Product-grade UI:** the direction above; WebKit iPhone 13 and 320 px checks before each deploy.
+3. **Change without code:** models, limits and prices in `config/agent.toml`; payment policy in `domains/payables/policy.toml`;
+   scenarios are data files.
+4. **Small modules, recorded decisions:** source files under 800 lines; decisions in [02-DECISIONS.md](02-DECISIONS.md); a
+   one-command rollback in the deploy script.
+
+## References
+
+| Source | What it gave this design |
+|---|---|
+| [τ-bench, Sierra Research](https://github.com/sierra-research/tau-bench) (MIT) | scoring an agent by comparing the database's final state with the expected state |
+| [Inspect, UK AI Security Institute](https://github.com/UKGovernmentBEIS/inspect_ai) (MIT) | evaluation harness shape: dataset → solver → scorer, a log for every step |
+| [Building effective agents, Anthropic](https://www.anthropic.com/engineering/building-effective-agents) | a simple loop, clear tool descriptions, checks before actions |
+| [FBI IC3 public service announcement I-091124-PSA (2024)](https://www.ic3.gov/PSA/2024/PSA240911) | business email compromise; payment redirected to a fraudster's account |
+| [FBI IC3 PSA160614 (2016)](https://www.ic3.gov/PSA/2016/PSA160614) | "verify all requests for a change in payment type and/or location" — basis of the bank-change rule |
+| [Three-way matching, Microsoft Dynamics 365 docs](https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/three-way-matching-policies) | purchase order, goods receipt and invoice must agree before payment |
+| [GSTIN structure, Razorpay Learn](https://razorpay.com/learn/what-is-gstin-all-you-know-about-your-15-digits-gstin) and [python-stdnum `in_/gstin.py`](https://sources.debian.org/src/python-stdnum/2.2-1/stdnum/in_/gstin.py) | 15 characters: state code, PAN, entity code, `Z`, check character (read for the algorithm; no code copied) |

@@ -54,3 +54,17 @@ present it is blocked. The block reason goes back to the model as a tool error s
 delay and cost.
 
 **Undo:** rules are plain functions registered per domain (`Checker.add`); removing a rule removes the check.
+
+## D5 — Problem: an accounts-payable agent with payment guardrails, aligned to domain 06 for now (18 Dec 2026)
+
+**Decided:** build *Vouch*, an agent that clears supplier invoices (three-way match, GSTIN check, duplicate and bank-change checks)
+and pays, holds or asks a person, with a code rule checker before every write and a separate verifier agent. The official problem
+statements were not available when the build started, so the project aligns to the published domain 06 «Safe & Reliable Agentic
+Systems» (with 03 and 05). Persona and scenarios are set in India (₹, GSTIN, IST). Name and address: Vouch, `vouch.sasateguh.com`.
+
+**Why:** scored against four candidates with weights copied from the official rubric (table in [DESIGN.md](DESIGN.md) §1). Success
+is a database final state, so the held-out set is scored by a program; a model without tools cannot know purchase orders, goods
+receipts or bank-change dates, so the no-tools baseline stays low; the problem is less crowded than customer support or code review.
+
+**Undo:** the domain layer is a folder (`domains/<name>/`); a better-fitting official problem statement replaces the folder and the
+problem section of DESIGN.md and README. The engine is not changed.
