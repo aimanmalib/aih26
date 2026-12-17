@@ -41,5 +41,15 @@
   "error.busy": "Beberapa invois sedang disemak sekarang. Cuba lagi dalam beberapa saat.",
   "error.network": "Sambungan kepada ejen terputus. Semak rangkaian anda dan jalankan semula.",
   "footer.note": "Pembekal, GSTIN dan akaun di halaman ini direka untuk demo.",
-  "footer.event": "Dibina untuk Agentic AI Hackathon 2026."
+  "footer.event": "Dibina untuk Agentic AI Hackathon 2026.",
+  "status.done": "selesai",
+  "status.max_steps": "berhenti pada had langkah",
+  "status.max_tool_calls": "berhenti pada had panggilan alat",
+  "status.max_cost": "berhenti pada had kos",
+  "status.timeout": "berhenti pada had masa",
+  "status.model_error": "ralat model",
+  "status.incomplete": "tidak lengkap",
+  "status.error": "ralat pelayan",
+  "status.queued": "dalam barisan",
+  "status.running": "sedang berjalan"
 }

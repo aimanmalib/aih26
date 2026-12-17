@@ -91,6 +91,10 @@ def run_flow(page: Any, base_url: str) -> None:
     page.wait_for_function("document.documentElement.lang === 'ms'")
     assert page.locator("#run").inner_text() == "Semak invois"
     assert page.locator("#verdict").inner_text().startswith("Tahan")
+    verbs = page.locator("#steps .step .verb").all_inner_texts()
+    assert "berfikir" in verbs and "memanggil" in verbs, verbs
+    assert not {"thinks", "calls", "finished"} & set(verbs), verbs
+    assert page.locator("#r-status").inner_text() == "Status larian: selesai"
 
 
 @pytest.mark.parametrize("width", [1280, 320])

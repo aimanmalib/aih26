@@ -24,7 +24,9 @@ async function loadLang(code) {
   });
   document.title = t("meta.title");
   updateCount();
+  renderSteps();
   refreshResultLabels();
+  if ($("form").getAttribute("aria-busy") === "true") busy(true);
 }
 
 function updateCount() {
@@ -103,8 +105,15 @@ function stepNode(step) {
   return li;
 }
 
+// Steps are kept so a language switch can redraw the trace with the new verbs.
+let steps = [];
+function renderSteps() {
+  $("steps").replaceChildren(...steps.map(stepNode));
+}
+
 function onStep(step) {
   $("trace-empty").hidden = true;
+  steps.push(step);
   $("steps").append(stepNode(step));
   if (step.kind === "tool") {
     if (step.name === "validate_gstin" || step.name === "get_vendor") setStage("rules");
@@ -144,7 +153,9 @@ function renderResult(sum) {
   $("r-tools").textContent = String(sum.tool_calls);
   $("r-secs").textContent = sum.seconds.toFixed(1);
   $("r-cost").textContent = `$${sum.cost_usd.toFixed(4)}`;
-  $("r-status").textContent = t("result.status", { status: sum.status });
+  const statusKey = `status.${sum.status}`;
+  const status = statusKey in dict ? t(statusKey) : sum.status;
+  $("r-status").textContent = t("result.status", { status });
   r.hidden = false;
   setStage(d.kind === "hold" ? "rules" : "person", d.kind);
 }
@@ -163,6 +174,7 @@ async function run(ev) {
   if (!text) return showError("error.empty");
   if (text.length > meta.max_input_chars) return showError("error.too_long", { max: meta.max_input_chars });
   if (source) source.close();
+  steps = [];
   $("steps").replaceChildren();
   $("result").hidden = true;
   lastSummary = null;

@@ -41,5 +41,15 @@
   "error.busy": "Several invoices are being checked right now. Try again in a few seconds.",
   "error.network": "The connection to the agent dropped. Check your network and run it again.",
   "footer.note": "Suppliers, GSTINs and accounts on this page are invented for the demo.",
-  "footer.event": "Built for Agentic AI Hackathon 2026."
+  "footer.event": "Built for Agentic AI Hackathon 2026.",
+  "status.done": "done",
+  "status.max_steps": "stopped at the step limit",
+  "status.max_tool_calls": "stopped at the tool-call limit",
+  "status.max_cost": "stopped at the cost limit",
+  "status.timeout": "stopped at the time limit",
+  "status.model_error": "model error",
+  "status.incomplete": "incomplete",
+  "status.error": "server error",
+  "status.queued": "queued",
+  "status.running": "running"
 }

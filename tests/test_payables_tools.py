@@ -73,3 +73,14 @@ def test_ui_text_keys_match_in_both_languages_and_cover_the_page() -> None:
     )
     used |= set(re.findall(r'"((?:input|error|result|trace)\.[\w]+)"', script))
     assert used <= set(en), used - set(en)
+
+
+def test_every_run_status_has_a_label_in_both_languages() -> None:
+    from typing import get_args
+
+    from engine.loop import Status
+
+    for code in ("en", "ms"):
+        words = json.loads((WEB / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
+        missing = {f"status.{s}" for s in (*get_args(Status), "error")} - set(words)
+        assert not missing, (code, missing)
