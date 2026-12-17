@@ -24,8 +24,27 @@ The agent engine in [`engine/`](engine):
   server error, timeout or refusal moves the run to the next provider in `config/agent.toml`, and the switch is written to the trace.
 - **Trace** ([`engine/trace.py`](engine/trace.py)): every step records role, kind, tool, input, output, time, cost and error.
 
+The service and the page:
+
+- **HTTP API** ([`api/app.py`](api/app.py)): `GET /health`, `POST /api/run` (starts a run, answers `202` with its ID),
+  `GET /api/runs/<id>` (summary and full trace) and `GET /api/runs/<id>/events`, a server-sent-events stream that sends each
+  trace step as it happens and resumes from the last step a browser saw. Runs execute on worker threads; a full queue answers
+  `503`. Each visitor gets a few runs per hour and all visitors together a daily total, because the page calls a real model; the
+  numbers are in [`config/server.toml`](config/server.toml).
+- **Page** ([`web/`](web)): paste an invoice or pick an example, watch every model turn and tool call arrive, read the decision
+  (pay, hold or ask a person) with its evidence, tool-call count, seconds and model cost. An invoice slip moves past three gates as
+  the run goes and turns red where it is stopped. Static HTML, CSS and one ES module; fonts from Google Fonts; text in English and Malay
+  ([`web/i18n/`](web/i18n)).
+- **Payables tools, first set** ([`domains/payables/`](domains/payables)): `search_vendors` (loose supplier names),
+  `get_vendor` (GSTIN and bank account on file, bank-change history) and `validate_gstin` (structure, state code, check
+  character). Suppliers and accounts are invented. Payment, hold and approval tools come next.
+- **Deploy** ([`deploy/`](deploy)): one container behind the host's proxy, health-checked; `deploy/deploy.sh --undur` returns
+  to the previous image in one command, and `--status` shows what runs and what the rollback target is.
+
+Run it locally: `uv run python -m api.app` (needs `ANTHROPIC_API_KEY`), then open `http://127.0.0.1:8080`.
+
 Run the checks: `bash scripts/gerbang-ujian.sh` (lint, format, type check, tests; the tests use a scripted model and need no
-network or key). One live call per provider: `uv run python -m scripts.smoke_live` with keys set as in
+network or key; the browser tests run the page in Chromium and in WebKit at iPhone 13 size). One live call per provider: `uv run python -m scripts.smoke_live` with keys set as in
 [`.env.example`](.env.example).
 
 ## Status
@@ -57,10 +76,16 @@ Python packages (from [`pyproject.toml`](pyproject.toml), versions locked in `uv
 | [anthropic](https://github.com/anthropics/anthropic-sdk-python) | MIT | official SDK for the Claude API |
 | [httpx](https://github.com/encode/httpx) | BSD-3-Clause | HTTP client for the OpenAI-compatible provider |
 | [pydantic](https://github.com/pydantic/pydantic) | MIT | typed tool inputs, JSON Schema, config validation |
+| [FastAPI](https://github.com/fastapi/fastapi) | MIT | HTTP API and static page serving |
+| [Uvicorn](https://github.com/encode/uvicorn) | BSD-3-Clause | ASGI server that runs the API |
+| [Playwright for Python](https://github.com/microsoft/playwright-python) | Apache-2.0 | browser tests in Chromium and WebKit, screenshots (development only) |
 | [pytest](https://github.com/pytest-dev/pytest) | MIT | tests (development only) |
 | [ruff](https://github.com/astral-sh/ruff) | MIT | lint and format (development only) |
 | [mypy](https://github.com/python/mypy) | MIT | static type check (development only) |
 | [httpx2](https://github.com/pydantic/httpx2) | BSD-3-Clause | HTTP transport of the Anthropic SDK; tests mock it (development only) |
+
+Fonts, loaded from Google Fonts: [Figtree](https://github.com/erikdkennedy/figtree) and
+[Geist Mono](https://github.com/vercel/geist-font), both under the SIL Open Font License 1.1.
 
 Tooling: [uv](https://github.com/astral-sh/uv) (Apache-2.0 / MIT) manages Python and the lock file.
 

@@ -68,3 +68,24 @@ receipts or bank-change dates, so the no-tools baseline stays low; the problem i
 
 **Undo:** the domain layer is a folder (`domains/<name>/`); a better-fitting official problem statement replaces the folder and the
 problem section of DESIGN.md and README. The engine is not changed.
+
+## D6 — Runs stream over server-sent events; public runs are rate-limited in memory; deploy keeps a pinned rollback image (18 Dec 2026)
+
+**Decided:**
+- `POST /api/run` starts the agent on a worker thread and returns at once; the page follows
+  `GET /api/runs/<id>/events`, a server-sent-events stream with one event per trace step and a final `end` event. Each event
+  carries its step index as the event ID, so a dropped connection resumes where it stopped.
+- Runs per visitor per hour and runs per day for everybody are limited in memory, with the numbers in `config/server.toml`.
+  A presenter token (environment variable) skips the limit for live demos. Limits reset when the service restarts.
+- The service is one container. `deploy/deploy.sh` tags the image it replaces as the rollback target and pins it with a stopped
+  container, so image pruning on the host cannot delete it; a deploy that does not turn healthy rolls itself back.
+- The two open-source typefaces (Figtree, Geist Mono) load from Google Fonts instead of being committed, so this repository
+  holds only files written for it.
+
+**Why:** the trace is the product's evidence, so it has to appear while the run happens, not after. SSE is one-way, works through
+proxies and needs no client library; WebSockets would add a second protocol for no gain. The demo calls a paid model on a
+shared key, so an open page needs a cap; one instance makes an in-memory counter exact. A rollback that depends on an image that
+may have been pruned is not a rollback.
+
+**Undo:** the stream reads the same trace list as `GET /api/runs/<id>`, so polling that endpoint replaces SSE without server
+changes. Limits are config values. A shared store (Redis or SQLite) replaces the in-memory limiter if the service is scaled out.
