@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta.title">Vouch — an accounts-payable agent that checks before it pays</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="Paste a supplier invoice. Vouch gathers the evidence, checks GSTIN and bank details, and decides: pay, hold or ask a person.">
+<meta property="og:title" content="Vouch — an accounts-payable agent that checks before it pays">
+<meta property="og:description" content="Paste a supplier invoice. Vouch gathers the evidence, checks GSTIN and bank details, and decides: pay, hold or ask a person.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1010" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="/style.css?v=__V__">
+<script type="module" src="/app.js?v=__V__"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Vouch">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="2" class="mark-paper"/><path d="M10 15.5 14.5 21 23 9" class="mark-tick"/></svg>
+    <span class="wordmark">Vouch</span>
+  </a>
+  <nav class="nav">
+    <button type="button" class="link" id="lang" data-i18n="lang.switch">Bahasa Melayu</button>
+    <a class="link" href="https://github.com/aimanmalib/aih26" data-i18n="nav.code">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-i18n="hero.title">Checks before it pays.</h1>
+    <p class="lede" data-i18n="hero.lede">Paste a supplier invoice. Vouch finds the supplier, checks the GSTIN and the bank account, and tells you whether to pay, hold or ask a person, showing every step.</p>
+    <div class="line" id="line" data-stage="idle" aria-hidden="true">
+      <div class="rail"></div>
+      <div class="gate" data-gate="match"><span class="post"></span><span class="gate-name" data-i18n="gate.match">Supplier</span></div>
+      <div class="gate" data-gate="rules"><span class="post"></span><span class="gate-name" data-i18n="gate.rules">Rules</span></div>
+      <div class="gate" data-gate="person"><span class="post"></span><span class="gate-name" data-i18n="gate.person">Decision</span></div>
+      <div class="slip-track"><div class="slip" id="slip"><span class="slip-rule"></span><span class="slip-rule short"></span><span class="slip-rule"></span></div></div>
+    </div>
+  </section>
+
+  <section class="work">
+    <form class="invoice" id="form" novalidate>
+      <div class="field-head">
+        <label for="input" data-i18n="input.label">Supplier invoice</label>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <p class="examples-label" id="examples-label" data-i18n="input.examples">Try an invoice</p>
+      <div class="examples" id="examples" role="group" aria-labelledby="examples-label"></div>
+      <textarea id="input" name="input" rows="7" data-i18n-attr="placeholder:input.placeholder" placeholder="Invoice number, supplier, GSTIN, amount, bank account…"></textarea>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="primary" id="run" type="submit" data-i18n="input.run">Check invoice</button>
+    </form>
+
+    <section class="trace" aria-labelledby="trace-title">
+      <h2 id="trace-title" data-i18n="trace.title">What the agent did</h2>
+      <p class="empty" id="trace-empty" data-i18n="trace.empty">Run an invoice to see each model turn and tool call here as it happens.</p>
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+      <article class="result" id="result" hidden>
+        <h3 data-i18n="result.title">Decision</h3>
+        <p class="verdict" id="verdict"></p>
+        <ul class="evidence" id="evidence"></ul>
+        <dl class="figures">
+          <div><dt data-i18n="result.tools">tool calls</dt><dd id="r-tools"></dd></div>
+          <div><dt data-i18n="result.seconds">seconds</dt><dd id="r-secs"></dd></div>
+          <div><dt data-i18n="result.cost">model cost</dt><dd id="r-cost"></dd></div>
+        </dl>
+        <p class="status" id="r-status"></p>
+      </article>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="footer.note">Suppliers, GSTINs and accounts on this page are invented for the demo.</p>
+  <p data-i18n="footer.event">Built for Agentic AI Hackathon 2026.</p>
+</footer>
+</body>
+</html>
