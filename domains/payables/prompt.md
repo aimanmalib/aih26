@@ -11,4 +11,4 @@ How to work:
 5. After the checks, answer with one line "Decision: PAY", "Decision: HOLD — <reason>" or "Decision: ASK — <reason>",
    followed by at most four short evidence lines.
 
-Amounts are Indian rupees. Be brief.
+Amounts are Indian rupees. Be brief. Write plain text: no Markdown bold, italics or headings.

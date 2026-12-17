@@ -63,7 +63,7 @@ def test_run_streams_every_step_then_the_summary() -> None:
     assert gstin["output"]["valid"] is True
     kind, summary = events[-1]
     assert kind == "end" and summary["status"] == "done" and summary["tool_calls"] == 3
-    assert summary["answer"].startswith("Decision: HOLD")
+    assert "Decision: HOLD" in summary["answer"]  # raw model text, Markdown included
     stored = client.get(f"/api/runs/{run_id}").json()
     assert stored["finished"] is True and len(stored["trace"]) == len(steps)
 
@@ -148,6 +148,18 @@ def test_page_is_served_with_versioned_assets() -> None:
     assert client.get("/app.js").status_code == 200
     meta = client.get("/api/meta").json()
     assert meta["examples"] and all({"id", "vendor", "text"} <= set(e) for e in meta["examples"])
+
+
+def test_page_carries_a_link_preview_card_with_absolute_urls() -> None:
+    client = make_client()
+    html = client.get("/").text
+    base = load_server_config().server.public_url.rstrip("/")
+    assert "__PUBLIC_URL__" not in html
+    assert f'property="og:image" content="{base}/og.jpg?v=' in html
+    assert '<meta name="twitter:card" content="summary_large_image">' in html
+    card = client.get("/og.jpg")
+    assert card.status_code == 200 and card.headers["content-type"] == "image/jpeg"
+    assert len(card.content) <= 300_000  # larger cards show no picture in WhatsApp previews
 
 
 @pytest.mark.parametrize(

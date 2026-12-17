@@ -9,10 +9,11 @@ from engine.fake_client import FakeClient, call, say
 from engine.messages import Message, ModelReply
 
 PLAN = "Plan:\n1. Find the supplier\n2. Validate the GSTIN\n3. Compare the bank account"
+# Shaped like a real model answer: the decision line and the labels come back wrapped in Markdown bold.
 ANSWER = (
-    "Decision: HOLD — bank account changed by email on 14 Dec, not verified by call-back\n"
-    "- Supplier V-117 Shree Forgings LLP, GSTIN valid (Maharashtra)\n"
-    "- Invoice asks for YESB0000417 ••••2286; account on file is HDFC0001234 ••••9050"
+    "**Decision: HOLD — bank account changed by email on 14 Dec, not verified by call-back**\n\n"
+    "- **Supplier:** V-117 Shree Forgings LLP, GSTIN valid (Maharashtra)\n"
+    "- **Bank:** invoice asks for YESB0000417 ••••2286; account on file is HDFC0001234 ••••9050"
 )
 
 

@@ -81,6 +81,9 @@ def run_flow(page: Any, base_url: str) -> None:
     page.get_by_role("button", name="Check invoice").click()
     page.wait_for_selector("#result:not([hidden])", timeout=15000)
     assert page.locator("#verdict").inner_text().startswith("Hold")
+    card = page.locator("#verdict").inner_text() + "\n".join(page.locator("#evidence li").all_inner_texts())
+    assert "**" not in card, card
+    assert page.locator("#evidence li").first.inner_text().startswith("Supplier: V-117")
     assert page.locator("#steps .step.k-tool").count() == 3
     assert page.locator("#line").get_attribute("data-outcome") == "hold"
     assert page.locator("#r-tools").inner_text() == "3"

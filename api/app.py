@@ -181,7 +181,12 @@ def create_app(
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         return response
 
-    page = (WEB / "index.html").read_text(encoding="utf-8").replace("__V__", asset_version())
+    page = (
+        (WEB / "index.html")
+        .read_text(encoding="utf-8")
+        .replace("__V__", asset_version())
+        .replace("__PUBLIC_URL__", server.server.public_url.rstrip("/"))  # link previews need absolute URLs
+    )
 
     @app.get("/", response_class=HTMLResponse)
     @app.get("/index.html", response_class=HTMLResponse)
