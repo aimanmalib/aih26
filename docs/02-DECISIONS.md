@@ -89,3 +89,16 @@ may have been pruned is not a rollback.
 
 **Undo:** the stream reads the same trace list as `GET /api/runs/<id>`, so polling that endpoint replaces SSE without server
 changes. Limits are config values. A shared store (Redis or SQLite) replaces the in-memory limiter if the service is scaled out.
+
+## D7 — The card shows plain text; the link preview is a capture of a real run (18 Dec 2026)
+
+- The first real run on the live page answered with Markdown bold around the decision line and evidence labels, and a bare
+  `Decision: PAY` borrowed the next line as its reason. The page now strips Markdown emphasis and reads the reason only from the
+  decision line; the prompt also asks for plain text. The trace keeps the model's raw text, so nothing the model said is hidden.
+- The link-preview image (`web/og.jpg`) is captured by `scripts/og_card.py` from the live page after a real check of the
+  Shree Forgings invoice. Preview tags take their absolute address from `public_url` in `config/server.toml`.
+
+**Why:** a prompt instruction alone does not stop a model from formatting, so the display has to tolerate it. A preview built from
+the product itself cannot drift into a mockup.
+
+**Undo:** remove the `plain()` call in `web/app.js`; delete the preview tags in `web/index.html`.
