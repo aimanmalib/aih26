@@ -9,7 +9,7 @@
 #   AIH26_ENV_FILE    file with the service's secrets (API keys, presenter token); required to deploy
 #   AIH26_HOST        public host name (default vouch.sasateguh.com)
 #   AIH26_BUILD_CMD   image build command taking `docker build` arguments (default: docker build)
-#   AIH26_NETWORK     Docker network shared with the proxy (default coolify)
+#   AIH26_NETWORK     Docker network shared with the reverse proxy; required to deploy
 #   AIH26_HEALTH_WAIT seconds to wait for a healthy container before rolling back (default 90)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -19,7 +19,7 @@ IMAGE=aih26
 HOLD=aih26-pegang-undur
 ENTRY=2026-agentic-ai-hackathon-2026
 HOST="${AIH26_HOST:-vouch.sasateguh.com}"
-NETWORK="${AIH26_NETWORK:-coolify}"
+NETWORK="${AIH26_NETWORK:-}"
 WAIT="${AIH26_HEALTH_WAIT:-90}"
 read -r -a BUILD <<<"${AIH26_BUILD_CMD:-docker build}"
 
@@ -45,6 +45,7 @@ status() {
 start() {  # start <image>
   local image="$1"
   : "${AIH26_ENV_FILE:?set AIH26_ENV_FILE to the file holding the service secrets}"
+  : "${NETWORK:?set AIH26_NETWORK to the Docker network the reverse proxy uses}"
   docker rm -f "$NAME" >/dev/null 2>&1 || true
   docker run -d --name "$NAME" --restart unless-stopped \
     --network "$NETWORK" \
