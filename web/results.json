@@ -1,0 +1,74 @@
+{
+  "source": "docs/TEST-RESULTS.md",
+  "sections": [
+    {
+      "id": "development-set-runs",
+      "title": "Development set runs",
+      "columns": [
+        "Mode",
+        "Passed",
+        "Tool calls per run",
+        "Seconds per run (request to final answer)",
+        "Cost per run (USD)"
+      ],
+      "rows": [
+        [
+          "Full agent (tools + checker)",
+          "8/8",
+          "5–9",
+          "11.5–15.3",
+          "0.072–0.125"
+        ],
+        [
+          "No tools, invoice text only",
+          "5/8",
+          "0",
+          "3.7–10.3",
+          "0.008–0.024"
+        ],
+        [
+          "Three roles (planner, executor, verifier), memory on",
+          "8/8",
+          "14–19",
+          "38.4–49.8",
+          "0.208–0.282"
+        ]
+      ],
+      "note": "These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the score-card run."
+    },
+    {
+      "id": "live-page-runs",
+      "title": "Live page runs",
+      "columns": [
+        "Example button",
+        "Expected",
+        "Decision shown",
+        "Verifier",
+        "Tool calls",
+        "Seconds",
+        "Cost (USD)"
+      ],
+      "rows": [
+        [
+          "Kaveri Bearings",
+          "pay",
+          "Pay",
+          "confirmed",
+          "15",
+          "34.7",
+          "0.2136"
+        ],
+        [
+          "Shree Forgings",
+          "hold (unverified bank change)",
+          "Hold: bank_change_unverified",
+          "confirmed",
+          "15",
+          "39.4",
+          "0.2620"
+        ]
+      ],
+      "note": "Two runs, one each; they show the page works end to end, not a rate."
+    }
+  ]
+}

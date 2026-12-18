@@ -163,6 +163,39 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 .figures dd { margin: 0; font: 600 20px/1.2 var(--mono); }
 .status { margin: calc(var(--u) * 1.5) 0 0; font-size: var(--small); color: var(--ink-2); }
 
+/* Tool switch: a plain checkbox in the signal colour; switching a tool off is a deliberate fault. */
+.switches { display: flex; flex-direction: column; gap: var(--u); }
+.switch { display: flex; gap: calc(var(--u) * 1.25); align-items: flex-start; font-size: 15px; font-weight: 500; letter-spacing: normal; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.switch input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--signal); cursor: pointer; }
+
+/* Measured tables read like a ledger page: ruled rows, figures in mono with even digits. */
+.proof, .video, .faq-wrap { padding-block: 0 var(--section); }
+.proof h2, .video h2, .faq-wrap h2 { font-size: var(--h2); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+.section-lede { color: var(--ink-2); max-width: 62ch; margin: calc(var(--u) * 1.5) 0 0; }
+.measured-list { display: grid; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 4); }
+.measured { margin: 0; min-width: 0; }
+.measured h3 { margin: 0 0 var(--u); font-size: var(--h3); letter-spacing: -0.01em; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.table-scroll:focus-visible { outline-offset: 2px; }
+.measured table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 1.5px solid var(--ink); }
+.measured th, .measured td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.measured thead th { font-size: var(--small); font-weight: 600; color: var(--ink-2); line-height: 1.3; min-width: 9ch; }
+.measured tbody th { font-weight: 600; min-width: 16ch; }
+.measured td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.measured figcaption { margin-top: calc(var(--u) * 1.5); color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+.more { display: inline-block; margin-top: calc(var(--u) * 3); color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+.secondary { display: inline-block; margin-top: calc(var(--u) * 2); font: 700 17px/1 var(--display); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; padding: 14px 22px; text-decoration: none; }
+.secondary:hover { background: var(--signal-soft); }
+
+/* FAQ: native disclosure; a drawn plus that turns into a minus when open. */
+.faq { margin-top: calc(var(--u) * 3); border-top: 1.5px solid var(--ink); max-width: 860px; }
+.qa { margin: 0; border-bottom: 1px solid var(--rule); }
+.qa summary { list-style: none; display: flex; justify-content: space-between; gap: calc(var(--u) * 2); padding: calc(var(--u) * 2) 0; font: 700 19px/1.3 var(--display); color: var(--ink); overflow-wrap: normal; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: ""; flex: none; width: 14px; height: 14px; margin-top: 5px; background: linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 14px no-repeat; }
+.qa[open] summary::after { background: linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat; }
+.qa p { margin: 0 0 calc(var(--u) * 2.5); color: var(--ink-2); max-width: 68ch; }
+
 .foot { border-top: 1px solid var(--rule); padding-block: calc(var(--u) * 3) calc(var(--u) * 5); color: var(--ink-2); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--u); }
 .foot p { margin: 0; }
 
@@ -170,6 +203,19 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 
 @media (max-width: 860px) {
   .work { grid-template-columns: minmax(0, 1fr); }
+}
+/* On a phone each measured row becomes its own short ledger entry: the row name, then label and figure pairs. */
+@media (max-width: 640px) {
+  .measured thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .measured table, .measured tbody, .measured tr, .measured tbody th, .measured td { display: block; }
+  .measured tr { padding-block: calc(var(--u) * 1.5); border-bottom: 1px solid var(--rule); }
+  .measured tbody th, .measured td { border: 0; padding: 2px 0; min-width: 0; }
+  .measured tbody th { font-size: 17px; padding-bottom: 6px; }
+  .measured td { display: flex; justify-content: space-between; gap: calc(var(--u) * 2); white-space: normal; }
+  .measured td { text-align: right; }
+  .measured td::before { content: attr(data-label); flex: 1 1 auto; min-width: 0; white-space: normal; text-align: left; font-family: var(--display); color: var(--ink-2); font-size: 14px; }
+  .measured td { padding-right: 2px; }
+  .measured td.num { white-space: nowrap; }
 }
 @media (max-width: 480px) {
   .gate-name { font-size: 11px; }

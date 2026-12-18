@@ -47,6 +47,10 @@ def main(out: Path) -> None:
                 page.wait_for_selector("#result:not([hidden])")
                 page.wait_for_timeout(1300)
                 page.screenshot(path=str(out / f"{name}-{scheme}-result.png"), full_page=True)
+                # The measured tables and the FAQ (first question open), each as its own picture.
+                page.locator("#faq details summary").first.click()
+                page.locator(".proof").screenshot(path=str(out / f"{name}-{scheme}-measured.png"))
+                page.locator(".faq-wrap").screenshot(path=str(out / f"{name}-{scheme}-faq.png"))
                 # The verifier rejects the Sharma Auto decision twice in the script, so a person takes over.
                 page.get_by_role("button", name="Sharma Auto").click()
                 page.get_by_role("button", name="Check invoice").click()

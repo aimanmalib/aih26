@@ -23,6 +23,15 @@ memory_path = "state/memory-web.json"   # inside the container; a restart starts
 # outcome, reason code) and drop the free-text detail a visitor's invoice could have put there.
 memory_keeps_detail = false
 
+[page]
+# Tools a visitor may switch off for one run, to watch the agent work around a missing tool (it falls back to
+# the tool's named fallback, or decides without it). Names must be tools of the domain above.
+switchable_tools = ["get_purchase_order"]
+# Demo video shown on the page; empty = the video section is hidden.
+video_url = ""
+# Sections of docs/TEST-RESULTS.md copied to web/results.json for the page (scripts/page_results.py).
+results_sections = ["Development set runs", "Live page runs"]
+
 [rate_limit]
 # The public page calls a real model, so runs are limited per visitor and per day.
 runs_per_ip_per_hour = 6

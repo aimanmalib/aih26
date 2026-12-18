@@ -44,7 +44,7 @@
 <main>
   <section class="hero">
     <h1 data-i18n="hero.title">Checks before it pays.</h1>
-    <p class="lede" data-i18n="hero.lede">Paste a supplier invoice. Vouch finds the supplier, checks the GSTIN and the bank account, and tells you whether to pay, hold or ask a person, showing every step.</p>
+    <p class="lede" data-i18n="hero.lede">For the accounts-payable lead who clears forty supplier invoices a week alone. Paste one: Vouch finds the supplier, checks the GSTIN and the bank account, and decides to pay, hold or ask a person, showing every step.</p>
     <div class="line" id="line" data-stage="idle" aria-hidden="true">
       <div class="rail"></div>
       <div class="gate" data-gate="match"><span class="post"></span><span class="gate-name" data-i18n="gate.match">Supplier</span></div>
@@ -63,6 +63,7 @@
       <p class="examples-label" id="examples-label" data-i18n="input.examples">Try an invoice</p>
       <div class="examples" id="examples" role="group" aria-labelledby="examples-label"></div>
       <textarea id="input" name="input" rows="7" data-i18n-attr="placeholder:input.placeholder" placeholder="Invoice number, supplier, GSTIN, amount, bank account…"></textarea>
+      <div class="switches" id="tool-switch" role="group" data-i18n-attr="aria-label:tool.group" aria-label="Tool switch" hidden></div>
       <p class="error" id="error" role="alert" hidden></p>
       <button class="primary" id="run" type="submit" data-i18n="input.run">Check invoice</button>
     </form>
@@ -85,6 +86,23 @@
         <p class="status" id="r-status"></p>
       </article>
     </section>
+  </section>
+
+  <section class="proof" aria-labelledby="proof-title">
+    <h2 id="proof-title" data-i18n="proof.title">Measured so far</h2>
+    <p class="section-lede" data-i18n="proof.lede">Every figure here is copied from the test results file in the source code. Nothing on this page is typed in by hand, and the numbers stay as measured.</p>
+    <div class="measured-list" id="proof-tables"></div>
+    <a class="more" href="https://github.com/aimanmalib/aih26/blob/main/docs/TEST-RESULTS.md" data-i18n="proof.more">Read the full test results</a>
+  </section>
+
+  <section class="video" id="video" aria-labelledby="video-title" hidden>
+    <h2 id="video-title" data-i18n="video.title">See a full run</h2>
+    <a class="secondary" id="video-link" href="#" data-i18n="video.watch">Watch the demo video</a>
+  </section>
+
+  <section class="faq-wrap" aria-labelledby="faq-title">
+    <h2 id="faq-title" data-i18n="faq.title">Questions and limits</h2>
+    <div class="faq" id="faq"></div>
   </section>
 </main>
 

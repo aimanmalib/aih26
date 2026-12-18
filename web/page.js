@@ -1,0 +1,90 @@
+// The parts of the page around the live run: the tool switch, the measured tables, the video link and the FAQ.
+// Text comes from web/i18n; figures come from web/results.json, which is copied from docs/TEST-RESULTS.md.
+
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+// One checkbox per tool the server lets a visitor switch off ([page] switchable_tools).
+export function renderToolSwitch(box, tools, t, has) {
+  const ticked = new Set([...box.querySelectorAll("input:checked")].map((i) => i.value));
+  box.replaceChildren(
+    ...tools.map((name) => {
+      const label = el("label", "switch");
+      const input = el("input");
+      input.type = "checkbox";
+      input.name = "tool_off";
+      input.value = name;
+      input.checked = ticked.has(name);
+      const key = `tool.off.${name}`;
+      label.append(input, el("span", "", has(key) ? t(key) : t("tool.off", { name })));
+      return label;
+    }),
+  );
+  box.hidden = tools.length === 0;
+}
+
+export function toolOff(box) {
+  return box.querySelector("input:checked")?.value || null;
+}
+
+const NUMERIC = /^[\d.,/–\-$₹% ]+$/;
+let results = null;
+export async function loadResults(version) {
+  const res = await fetch(`/results.json?v=${version}`);
+  results = res.ok ? await res.json() : { sections: [] };
+}
+
+export function renderProof(box, t, has) {
+  if (!results) return;
+  box.replaceChildren(
+    ...results.sections.map((s) => {
+      const fig = el("figure", "measured");
+      const titleKey = `proof.section.${s.id}`;
+      fig.append(el("h3", "", has(titleKey) ? t(titleKey) : s.title));
+      const scroll = el("div", "table-scroll");
+      scroll.tabIndex = 0;
+      scroll.setAttribute("role", "region");
+      scroll.setAttribute("aria-label", s.title);
+      const table = el("table");
+      const head = el("tr");
+      s.columns.forEach((c) => head.append(Object.assign(el("th", "", c), { scope: "col" })));
+      table.append(el("thead"), el("tbody"));
+      table.tHead.append(head);
+      s.rows.forEach((row) => {
+        const tr = el("tr");
+        row.forEach((cell, i) => {
+          if (i === 0) return tr.append(Object.assign(el("th", "", cell), { scope: "row" }));
+          // Figures are set in mono with even digits; words stay in the text face.
+          const td = el("td", NUMERIC.test(cell) ? "num" : "", cell);
+          td.dataset.label = s.columns[i];
+          tr.append(td);
+        });
+        table.tBodies[0].append(tr);
+      });
+      scroll.append(table);
+      fig.append(scroll);
+      if (s.note) fig.append(el("figcaption", "", s.note));
+      return fig;
+    }),
+  );
+}
+
+export function renderVideo(section, link, url) {
+  section.hidden = !url;
+  if (url) link.href = url;
+}
+
+// FAQ entries are the i18n keys faq.1.q / faq.1.a, faq.2.q / faq.2.a, ... in order.
+export function renderFaq(box, t, has) {
+  const items = [];
+  for (let n = 1; has(`faq.${n}.q`); n++) {
+    const d = el("details", "qa");
+    d.append(el("summary", "", t(`faq.${n}.q`)), el("p", "", t(`faq.${n}.a`)));
+    items.push(d);
+  }
+  box.replaceChildren(...items);
+}

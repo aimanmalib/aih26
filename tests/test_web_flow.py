@@ -7,11 +7,13 @@ gate never passes on a skip.
 
 from __future__ import annotations
 
+import json
 import os
 import socket
 import threading
 import time
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -75,13 +77,39 @@ def no_sideways_scroll(page: Any) -> bool:
     return True
 
 
+RESULTS_JSON = Path(__file__).resolve().parent.parent / "web" / "results.json"
+RESULTS = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+
+
+def check_page_sections(page: Any) -> None:
+    """Measured tables come from web/results.json (copied from TEST-RESULTS.md); the FAQ renders."""
+    figures = page.locator("#proof-tables figure.measured")
+    assert figures.count() == len(RESULTS["sections"])
+    first = RESULTS["sections"][0]
+    assert figures.first.locator("tbody tr").count() == len(first["rows"])
+    assert figures.first.locator("tbody tr").first.locator("td").first.inner_text() == first["rows"][0][1]
+    assert figures.first.locator("figcaption").inner_text() == first["note"]
+    faq = page.locator("#faq details.qa")
+    assert faq.count() >= 5
+    faq.last.locator("summary").click()
+    assert faq.last.locator("p").is_visible()
+    assert page.locator("#video").is_hidden()  # no video URL in config yet
+    assert no_sideways_scroll(page)
+
+
 def run_flow(page: Any, base_url: str) -> None:
     page.goto(base_url)
     page.wait_for_selector("body[data-ready='1']")
     assert no_sideways_scroll(page)
+    check_page_sections(page)
     page.get_by_role("button", name="Shree Forgings").click()
     assert "SF/1187" in page.locator("#input").input_value()
-    page.get_by_role("button", name="Check invoice").click()
+    switch = page.locator("#tool-switch input[type=checkbox]")
+    assert switch.count() == 1
+    switch.check()
+    with page.expect_request("**/api/run") as req:
+        page.get_by_role("button", name="Check invoice").click()
+    assert json.loads(req.value.post_data or "{}")["tool_off"] == "get_purchase_order"
     page.wait_for_selector("#result:not([hidden])", timeout=15000)
     # The title names the reason in words, never the internal reason code; the model's detail sits below it.
     assert page.locator("#verdict").inner_text() == "Hold: bank details changed without a call-back"
@@ -112,6 +140,8 @@ def run_flow(page: Any, base_url: str) -> None:
     assert not {"thinks", "calls", "finished", "confirms the decision"} & set(verbs), verbs
     assert page.locator("#steps .role-head strong").first.inner_text() == "Perancang"
     assert page.locator("#r-status").inner_text() == "Status larian: selesai"
+    assert page.locator("#proof-title").inner_text() == "Diukur setakat ini"
+    assert page.locator("#proof-tables h3").first.inner_text() == "Lapan invois latihan"
 
 
 def test_pay_decision_keeps_the_reason_on_its_own_line(base_url: str) -> None:

@@ -23,10 +23,21 @@ async function loadLang(code) {
     el.setAttribute(attr, t(key));
   });
   document.title = t("meta.title");
+  renderPage();
   updateCount();
   renderSteps();
   refreshResultLabels();
   if ($("form").getAttribute("aria-busy") === "true") busy(true);
+}
+
+const has = (key) => key in dict;
+let page = null; // web/page.js, imported with this file's version so a cached copy never outlives a deploy
+function renderPage() {
+  if (!page) return;
+  page.renderToolSwitch($("tool-switch"), meta.switchable_tools || [], t, has);
+  page.renderProof($("proof-tables"), t, has);
+  page.renderFaq($("faq"), t, has);
+  page.renderVideo($("video"), $("video-link"), meta.video_url);
 }
 
 function updateCount() {
@@ -293,7 +304,7 @@ async function run(ev) {
     res = await fetch("/api/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ input: text }),
+      body: JSON.stringify({ input: text, tool_off: page.toolOff($("tool-switch")) }),
     });
   } catch {
     busy(false);
@@ -327,6 +338,8 @@ async function run(ev) {
 async function init() {
   meta = await (await fetch("/api/meta")).json();
   $("input").maxLength = meta.max_input_chars;
+  page = await import(`./page.js?v=${VERSION}`);
+  await page.loadResults(VERSION);
   await loadLang(lang);
   renderExamples();
   $("input").addEventListener("input", updateCount);
