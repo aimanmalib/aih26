@@ -1,0 +1,112 @@
+"""Memory store rules and the self-running inbox mode (scripted models, temporary folders)."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+from domains import load_domain
+from engine.autorun import Autorun
+from engine.config import AgentConfig, AutorunSettings, MemorySettings
+from engine.fake_client import FakeClient, call, say
+from engine.memory import MemoryStore, Note, words
+from engine.messages import Message, ModelReply
+
+
+def store(tmp_path: Path, **kw: Any) -> MemoryStore:
+    return MemoryStore(MemorySettings(path=str(tmp_path / "m.json"), **kw))
+
+
+def test_recall_needs_shared_words_and_ranks_best_first(tmp_path: Path) -> None:
+    mem = store(tmp_path, min_overlap=2, max_recall=2)
+    mem.remember(
+        [
+            Note(
+                key="vendor:V-1", text="invoice A-1 from Kaveri Bearings was paid", tags=["Kaveri Bearings"]
+            ),
+            Note(key="vendor:V-2", text="invoice B-9 from Shree Forgings was held", tags=["Shree Forgings"]),
+            Note(
+                key="vendor:V-1", text="invoice A-2 from Kaveri Bearings was held", tags=["KBPL/26-27/0418"]
+            ),
+        ]
+    )
+    got = mem.recall("Kaveri Bearings invoice KBPL/26-27/0418")
+    assert [n.text for n in got] == [
+        "invoice A-2 from Kaveri Bearings was held",
+        "invoice A-1 from Kaveri Bearings was paid",
+    ]
+    assert mem.recall("Shree") == []  # one shared word is below min_overlap
+
+
+def test_oldest_notes_drop_beyond_the_cap(tmp_path: Path) -> None:
+    mem = store(tmp_path, max_notes=3)
+    mem.remember([Note(key=f"k{i}", text=f"note {i}") for i in range(5)])
+    assert [n.key for n in mem.notes()] == ["k2", "k3", "k4"]
+    assert json.loads((tmp_path / "m.json").read_text())[0]["key"] == "k2"
+    assert not list(tmp_path.glob(".memory-*"))  # the temporary file was renamed into place
+
+
+def test_words_ignore_filler_and_keep_codes() -> None:
+    assert words("Tax invoice KBPL/26-27/0418 from Kaveri Pvt Ltd") == {"tax", "kbpl/26-27/0418", "kaveri"}
+
+
+TASKS = {
+    "a-kaveri.txt": "Tax invoice KBPL/26-27/0418 from Kaveri Bearings, Coimbatore. Total 1,00,064.00.",
+    "b-kaveri-again.txt": "Tax invoice KBPL/26-27/0418 from Kaveri Bearings, Coimbatore. Total 1,00,064.00.",
+}
+
+
+def scripted(code: str, verdict: str) -> dict[str, list[FakeClient]]:
+    def executor(messages: Sequence[Message]) -> ModelReply:
+        if sum(1 for m in messages if m.role == "assistant") == 0:
+            args = {"vendor_id": "V-122", "invoice_number": "KBPL/26-27/0418", "detail": "checked"}
+            if code == "over_limit":
+                return call("request_approval", reason_code=code, **args)
+            return call("hold_invoice", reason_code=code, **args)
+        return say("Decision: done")
+
+    return {
+        "planner": [FakeClient([say("Plan:\n1. search_vendors\n2. get_vendor")])],
+        "executor": [FakeClient(executor)],
+        "verifier": [FakeClient([say(verdict)])],
+    }
+
+
+def test_inbox_runs_without_a_person_and_queues_only_approvals(config: AgentConfig, tmp_path: Path) -> None:
+    settings = AutorunSettings(
+        inbox=str(tmp_path / "inbox"),
+        outbox=str(tmp_path / "outbox.jsonl"),
+        approvals=str(tmp_path / "approvals.jsonl"),
+    )
+    (tmp_path / "inbox").mkdir()
+    for name, text in TASKS.items():
+        (tmp_path / "inbox" / name).write_text(text, encoding="utf-8")
+    (tmp_path / "inbox" / "notes.md").write_text("not a task", encoding="utf-8")
+    domain = load_domain("payables")
+    mem = store(tmp_path)
+    scripts = iter(
+        [scripted("bank_mismatch", "Verdict: CONFIRM"), scripted("over_limit", "Verdict: CONFIRM")]
+    )
+    runner = Autorun(
+        settings=settings,
+        make_crew=lambda world: domain.crew(world, config, next(scripts), mem),
+        new_state=domain.new_world,
+        decisions=lambda world: list(world["decisions"]),
+        needs_person=lambda d: d["status"] == "approval_requested",
+    )
+
+    rows = runner.once()
+
+    assert [r["file"] for r in rows] == ["a-kaveri.txt", "b-kaveri-again.txt"]
+    assert [r["recalled"] for r in rows] == [0, 1]  # the second run remembers the first
+    outbox = [json.loads(x) for x in (tmp_path / "outbox.jsonl").read_text().splitlines()]
+    assert [r["decisions"][0]["status"] for r in outbox] == ["held", "approval_requested"]
+    approvals = [json.loads(x) for x in (tmp_path / "approvals.jsonl").read_text().splitlines()]
+    assert [(a["file"], a["decision"]["reason_code"]) for a in approvals] == [
+        ("b-kaveri-again.txt", "over_limit")
+    ]
+    assert sorted(p.name for p in (tmp_path / "inbox" / "done").iterdir()) == sorted(TASKS)
+    assert runner.pending() == [] and (tmp_path / "inbox" / "notes.md").exists()
+    assert runner.watch(rounds=2, sleep=lambda _: None) == 0
