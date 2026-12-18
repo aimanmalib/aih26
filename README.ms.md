@@ -76,7 +76,10 @@ had kelulusan yang patut dihantar kepada manusia. Garis asas tanpa alat: 17/32, 
 Selepas pembaikan keputusan D19 (angka polisi sebagai alat; diuji pada senario pembangunan baharu), satu laluan lagi tiga
 peranan dengan memori lulus 32/32. Kos model (token sahaja) pada kadar rujukan USD/INR FBIL bertarikh 11 Dis 2026
 (₹92.7024 sedolar AS): tiga peranan ₹24.57 setiap invois (USD 0.265), satu ejen ₹8.81 (USD 0.095). Dengan 20 larian serentak
-masa ekor perlahan tiga peranan naik dari 55.7 s (8 serentak) ke 85.2 s; barisan penuh dijawab `503`. Semua angka:
+masa ekor perlahan tiga peranan naik dari 55.7 s (8 serentak) ke 85.2 s; barisan penuh dijawab `503`. Kepekaan: 58 bayaran
+yang direkod laluan itu diuji semula pada penyemak yang sama dengan 200 tarikan bersemai dalam ±20% setiap angka polisi,
+satu demi satu dan serentak; 0 daripada 1000 tarikan mengubah keputusan, dan ambang terdekat ialah H26 (had kelulusan naik
+23.9% akan membayar invois yang patut dihantar kepada manusia). Semua angka:
 [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) (Bahasa Inggeris).
 
 ## Cara satu invois diproses

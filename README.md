@@ -139,6 +139,10 @@ scenarios, run with the real model on 18 Dec 2026:
 - In rupees, at the FBIL USD/INR reference rate of 11 Dec 2026 (₹92.7024 per US dollar, set in `config/server.toml`): the
   three roles cost ₹24.57 per invoice (USD 0.265; ₹26.61 on the third pass), one agent ₹8.81 (USD 0.095). Model tokens
   only, no hosting; the full table is "Cost in rupees" in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md).
+- Sensitivity: the 58 payments those passes recorded (with the checker on and off) were put to the same checker again under
+  200 seeded draws within ±20% of each policy number, alone and all together. 0 of 1000 draws changed a verdict; the nearest
+  threshold is H26, where an approval limit raised by 23.9% would pay an invoice that should go to a person. Method and
+  tables: "Sensitivity of the checker's limits" in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md); `make verify` reruns it.
 
 Each run is logged in [`replay/scorecard/`](replay/scorecard/) and the tables are written from those logs. To replay the
 score card without a key: `make verify` (or `uv run python -m scripts.verify`). It checks the frozen scenarios against their

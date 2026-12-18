@@ -9,7 +9,8 @@ It checks, in order, and exits 1 on the first kind of mismatch it reports:
 3. the score-card tables in docs/TEST-RESULTS.md are exactly what the logs give;
 4. web/results.json (what the page shows) is exactly what docs/TEST-RESULTS.md gives;
 5. every figure in the README sections named in config/verify.toml appears in docs/TEST-RESULTS.md;
-6. the 'Pay only if' line in each document named in config/verify.toml [pay_rule] matches policy.toml.
+6. the 'Pay only if' line in each document named in config/verify.toml [pay_rule] matches policy.toml;
+7. the sensitivity tables in docs/TEST-RESULTS.md are what a fresh seeded run of scripts/sensitivity.py gives.
 No model is called: the runs are replayed from what they recorded, not run again.
 """
 
@@ -22,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from domains.payables.scorer import decision_from_answer, digest, load_scenarios, scenario_files, score
-from scripts import page_results, pay_rule, scorecard
+from scripts import page_results, pay_rule, scorecard, sensitivity
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "verify.toml"
@@ -128,6 +129,14 @@ def main() -> int:
             )
         )
     checks.append(("the 'Pay only if' line matches domains/payables/policy.toml", pay_rule.problems()))
+    checks.append(
+        (
+            "the ±20% sensitivity tables match a fresh run of the checker",
+            []
+            if sensitivity.render(doc) == doc
+            else ["docs/TEST-RESULTS.md (run: python -m scripts.sensitivity)"],
+        )
+    )
     failed = 0
     for name, problems in checks:
         print(f"{'FAIL' if problems else 'ok  '}  {name}")

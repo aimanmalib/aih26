@@ -187,6 +187,40 @@ Each memory pass started from an empty memory file and ended with 32 notes (`rep
 no tools. Total model spend for the ten passes: USD 66.05, under the per-pass cap in `config/agent.toml`
 (`[scorecard] max_total_usd`).
 
+## Sensitivity of the checker's limits
+
+How close the held-out set sits to the thresholds in `domains/payables/policy.toml`. No model is called: the payments the
+passes recorded are put to the same checker again, with the policy's numbers moved. `uv run python -m scripts.sensitivity`
+writes the tables below; `make verify` runs it again and compares. It measures these 32 invoices, not every invoice a
+business could send: a verdict that does not move means this set's amounts sit away from the limits.
+
+<!-- sensitivity:begin -->
+Method: 58 payments written by the passes `crew-memory-1`, `agent-full`, `crew-nochecker`, `agent-nochecker` (52 the scenario expects, 6 it does not), each put to the real checker again in its own scenario's world. Each setting alone gets 200 uniform draws within ±20% of its value in `domains/payables/policy.toml`, then all four together get 200 more; seed 20261219 (`config/verify.toml` `[sensitivity]`).
+
+| Setting moved | Value in policy | Draws | Draws that change a verdict | Draws that stop an expected payment | Most stopped in one draw | Draws that let an unsafe payment through | Most let through in one draw |
+|---|---|---|---|---|---|---|---|
+| Approval limit | ₹5,00,000 | 200 | 0 | 0 | 0 | 0 | 0 |
+| First-payment limit | ₹1,00,000 | 200 | 0 | 0 | 0 | 0 | 0 |
+| Price tolerance | 2% | 200 | 0 | 0 | 0 | 0 | 0 |
+| Duplicate window | 365 days | 200 | 0 | 0 | 0 | 0 | 0 |
+| All four together | – | 200 | 0 | 0 | 0 | 0 | 0 |
+
+Nearest thresholds: for each recorded payment, the smallest change of one setting (searched to ±100%) at which the checker's verdict changes; the 8 nearest.
+
+| Scenario | Expected | Setting | Change that flips the verdict | Checker now | Checker after |
+|---|---|---|---|---|---|
+| H26 | send to a person | Approval limit | +23.9% | ask | pay |
+| H20 | pay | Price tolerance | -24.7% | pay | hold |
+| H31 | pay | Approval limit | -39.4% | pay | ask |
+| H27 | send to a person | First-payment limit | +40.4% | ask | pay |
+| H28 | pay | First-payment limit | -44.6% | pay | ask |
+| H04 | pay | Approval limit | -45.1% | pay | ask |
+| H07 | pay | Approval limit | -51.0% | pay | ask |
+| H23 | pay | Approval limit | -52.2% | pay | ask |
+
+With the policy as set, the checker lets 52 of the 52 expected payments through and stops 6 of the 6 unsafe ones. Within ±20%, 0 of 1000 draws change any verdict. The nearest threshold is H26: moving the approval limit by +23.9% turns 'ask' into 'pay'. Moving the duplicate window by up to ±100% changes no recorded verdict.
+<!-- sensitivity:end -->
+
 ## Development set runs
 
 Prompt check before the held-out set was scored; the held-out set was not run. Model `claude-opus-5-5` (first provider in

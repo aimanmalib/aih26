@@ -485,3 +485,23 @@ not on the host that serves the live page.
 
 **Undo:** delete `compose.yaml`, `deploy/verify.Dockerfile` (and its `.dockerignore`), the `compose` CI job, the test and
 the README lines; the service image and `make verify` are unchanged.
+
+## D30 — A ±20 % sensitivity run of the checker's limits, replayed from the recorded payments (19 Dec 2026)
+
+**Decided:** `scripts/sensitivity.py` moves each of the four policy numbers (approval limit, first-payment limit, price
+tolerance, duplicate window) by 200 seeded uniform draws within ±20 %, alone and then all four together, and puts every
+payment that four held-out passes recorded (`crew-memory-1`, `agent-full`, and the two checker-off passes, which hold the
+only unsafe payments) to the real `build_checker` again in its own scenario's world. It reports how many draws change a
+verdict, stop an expected payment or let an unsafe one through, and, by bisection with the same checker, the smallest
+change of one setting that flips each payment's verdict. Seed, draws, spread and passes live in `config/verify.toml`
+`[sensitivity]`; the tables sit between markers in `docs/TEST-RESULTS.md`, `make verify` reruns them (check 7) and the
+page shows the first table. The run logs keep only the final decision, not each write the checker refused, so the unit
+is the recorded payment; the GSTIN argument is the one printed on the scenario's invoice.
+
+**Why:** a judge asks how fragile the result is to the numbers a finance lead sets. The answer measured here is that no
+verdict on these 32 invoices moves within ±20 %; the nearest threshold (H26, approval limit +23.9 %) is named rather than
+hidden. Holds the agent made on its own (tax mismatch, short receipt) are not checker verdicts and are not re-judged.
+
+**Undo:** delete the script, its test, the `[sensitivity]` block, check 7 in `scripts/verify.py`, the section in
+`docs/TEST-RESULTS.md`, its entry in `config/server.toml` `[page] results_sections` and its `proof.*` i18n keys.
+
