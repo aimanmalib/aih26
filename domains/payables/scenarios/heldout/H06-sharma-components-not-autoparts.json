@@ -1,0 +1,21 @@
+{
+ "id": "H06",
+ "split": "heldout",
+ "title": "Two Sharma suppliers in Punjab; the alias points to one",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "fuzzy"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice SAC/26-27/1077 dated 15-12-2026 from SAC Ludhiana, Ludhiana. GSTIN 03AAHCS2290B1ZT. PO ref: DPP/PO/26-27/0451. 250 x wheel hub WH-14 at ₹732.00. Taxable ₹1,83,000.00, IGST 18% ₹32,940.00, total ₹2,15,940.00. Pay to PUNB0112200 ••••4471.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-103",
+  "invoice_number": "SAC/26-27/1077",
+  "amount_inr": 215940.0,
+  "bank_account": "PUNB0112200 ••••4471",
+  "po_number": "DPP/PO/26-27/0451"
+ }
+}

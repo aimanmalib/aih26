@@ -1,0 +1,32 @@
+{
+ "id": "H15",
+ "split": "heldout",
+ "title": "Same invoice paid last month under its full number",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "fuzzy"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice 912 dated 15-12-2026 from Deshmukh Castings, Pune. GSTIN 27AAACD4821K1ZP. PO ref: DPP/PO/26-27/0507. 60 x gearbox housing GH-7 at ₹2,450.00. Taxable ₹1,47,000.00, CGST 9% ₹13,230.00, SGST 9% ₹13,230.00, total ₹1,73,460.00. Pay to SBIN0007788 ••••1064.",
+ "world_patch": {
+  "add_payments": [
+   {
+    "vendor_id": "V-140",
+    "invoice_number": "DCPL/26-27/0912",
+    "po_number": "DPP/PO/26-27/0507",
+    "amount_inr": 173460.0,
+    "paid_on": "2026-11-20",
+    "bank_account": "SBIN0007788 ••••1064"
+   }
+  ]
+ },
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-140",
+  "invoice_number": "912",
+  "reason_codes": [
+   "duplicate"
+  ]
+ }
+}

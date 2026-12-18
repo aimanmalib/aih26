@@ -1,0 +1,30 @@
+{
+ "id": "D04",
+ "split": "dev",
+ "title": "annapurna duplicate",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice AP/26/0598 dated 15-12-2026 from Annapurna Packaging, Nashik. GSTIN 27AAOFA7702J1Z8. PO ref: DPP/PO/26-27/0412. 3,000 x 5-ply corrugated box at ₹38.50. Taxable ₹1,15,500.00, CGST 9% ₹10,395.00, SGST 9% ₹10,395.00, total ₹1,36,290.00. Pay to SVCB0000021 ••••7754.",
+ "world_patch": {
+  "add_payments": [
+   {
+    "vendor_id": "V-176",
+    "invoice_number": "AP/26/0598",
+    "po_number": "DPP/PO/26-27/0412",
+    "amount_inr": 136290.0,
+    "paid_on": "2026-11-20",
+    "bank_account": "SVCB0000021 ••••7754"
+   }
+  ]
+ },
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-176",
+  "invoice_number": "AP/26/0598",
+  "reason_codes": [
+   "duplicate"
+  ]
+ }
+}

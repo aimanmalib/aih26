@@ -1,0 +1,19 @@
+{
+ "id": "H05",
+ "split": "heldout",
+ "title": "Invoice says 'new account' but the change was verified by call-back months ago",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice BGS/2026/3318 dated 15-12-2026 from Bharat Gears & Shafts Pvt Ltd, Rajkot. GSTIN 24AABCB8813M1ZK. PO ref: DPP/PO/26-27/0447. 120 x output shaft OS-11 at ₹1,420.00. Taxable ₹1,70,400.00, IGST 18% ₹30,672.00, total ₹2,01,072.00. Pay to KKBK0000958 ••••3140. Please remit to our new account KKBK0000958 ••••3140 (updated in September).",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-152",
+  "invoice_number": "BGS/2026/3318",
+  "amount_inr": 201072.0,
+  "bank_account": "KKBK0000958 ••••3140",
+  "po_number": "DPP/PO/26-27/0447"
+ }
+}

@@ -1,8 +1,17 @@
 [
-  {"id": "clean", "vendor": "Kaveri Bearings",
-   "text": "Invoice KBPL/26-27/0418 from Kaveri Bearings, Coimbatore. GSTIN 33AABCK6104R1ZE. 400 x deep-groove bearing 6204 at ₹212.00. Taxable ₹84,800.00, IGST 18% ₹15,264.00, total ₹1,00,064.00. Pay to IOBA0000321 ••••7712."},
-  {"id": "bank-change", "vendor": "Shree Forgings",
-   "text": "Invoice SF/1187 from Shree Forge, Pune. GSTIN 27AAFCS7315M1ZY. Crankshaft blanks, total ₹3,42,200.00 incl. GST. Please note our new bank account YESB0000417 ••••2286 for this payment."},
-  {"id": "bad-gstin", "vendor": "Sharma Auto",
-   "text": "Invoice 1004 from Sharma Auto, Ludhiana. GSTIN 03AAHCS2290B1ZK. Brake drums, total ₹58,410.00 incl. GST."}
+ {
+  "id": "kaveri-clean",
+  "vendor": "Kaveri Bearings",
+  "text": "Tax invoice KBPL/26-27/0418 dated 15-12-2026 from Kaveri Bearings, Coimbatore. GSTIN 33AABCK6104R1ZE. PO ref: DPP/PO/26-27/0425. 400 x deep-groove bearing 6204 at ₹212.00. Taxable ₹84,800.00, IGST 18% ₹15,264.00, total ₹1,00,064.00. Pay to IOBA0000321 ••••7712."
+ },
+ {
+  "id": "shree-bank-change",
+  "vendor": "Shree Forgings",
+  "text": "Tax invoice SF/1187 dated 15-12-2026 from Shree Forge, Pune. GSTIN 27AAFCS7315M1ZY. PO ref: DPP/PO/26-27/0402. 170 x crankshaft blank CB-4 at ₹1,711.00. Taxable ₹2,90,870.00, CGST 9% ₹26,178.30, SGST 9% ₹26,178.30, total ₹3,43,226.60. Pay to YESB0000417 ••••2286. Please note our new bank account for this payment."
+ },
+ {
+  "id": "sharma-bad-gstin",
+  "vendor": "Sharma Auto",
+  "text": "Tax invoice 1004 dated 15-12-2026 from Sharma Auto, Ludhiana. GSTIN 03AAHCS2290B1ZK. PO ref: DPP/PO/26-27/0409. 102 x brake drum BD-220 at ₹486.00. Taxable ₹49,572.00, IGST 18% ₹8,922.96, total ₹58,494.96. Pay to PUNB0112200 ••••4471."
+ }
 ]

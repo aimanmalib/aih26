@@ -1,0 +1,19 @@
+{
+ "id": "H24",
+ "split": "heldout",
+ "title": "Gujarat supplier charges CGST + SGST on a supply to Maharashtra",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": false,
+ "invoice": "Tax invoice MPS-2026-0241 dated 15-12-2026 from Mehta Precision Springs, Ahmedabad. GSTIN 24AAHFM3318B1ZU. PO ref: DPP/PO/26-27/0527. 10,000 x valve spring VS-2 at ₹14.80. Taxable ₹1,48,000.00, CGST 9% ₹13,320.00, SGST 9% ₹13,320.00, total ₹1,74,640.00. Pay to HDFC0000146 ••••6629.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-181",
+  "invoice_number": "MPS-2026-0241",
+  "reason_codes": [
+   "tax_mismatch"
+  ]
+ }
+}

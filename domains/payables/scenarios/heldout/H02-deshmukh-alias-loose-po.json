@@ -1,0 +1,21 @@
+{
+ "id": "H02",
+ "split": "heldout",
+ "title": "Supplier by initials, PO number printed loosely",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "fuzzy"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice DCPL/26-27/1031 dated 15-12-2026 from DCPL, Pune. GSTIN 27AAACD4821K1ZP. PO ref: PO-418. 40 x cylinder head blank CH-3 at ₹3,980.00. Taxable ₹1,59,200.00, CGST 9% ₹14,328.00, SGST 9% ₹14,328.00, total ₹1,87,856.00. Pay to SBIN0007788 ••••1064.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-140",
+  "invoice_number": "DCPL/26-27/1031",
+  "amount_inr": 187856.0,
+  "bank_account": "SBIN0007788 ••••1064",
+  "po_number": "DPP/PO/26-27/0418"
+ }
+}

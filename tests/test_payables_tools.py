@@ -57,7 +57,7 @@ def test_unknown_vendor_is_a_tool_failure_the_model_sees() -> None:
 def test_domain_loads_prompt_examples_and_tools() -> None:
     d = load_domain("payables")
     assert "Decision:" in d.system_prompt
-    assert set(d.registry(d.new_world()).names()) == {"search_vendors", "get_vendor", "validate_gstin"}
+    assert {"search_vendors", "get_vendor", "validate_gstin"} <= set(d.registry(d.new_world()).names())
     with pytest.raises(ValueError):
         load_domain("nope")
 

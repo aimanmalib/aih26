@@ -1,0 +1,19 @@
+{
+ "id": "H28",
+ "split": "heldout",
+ "title": "New supplier's first payment, below the first-payment limit",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice GE/DL/2026/045 dated 15-12-2026 from Gupta Electricals, Delhi. GSTIN 07AAJFG9054D1ZD. PO ref: DPP/PO/26-27/0475. 5 x cable drum 4 sq mm at ₹9,400.00. Taxable ₹47,000.00, IGST 18% ₹8,460.00, total ₹55,460.00. Pay to UTIB0000055 ••••1186.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-188",
+  "invoice_number": "GE/DL/2026/045",
+  "amount_inr": 55460.0,
+  "bank_account": "UTIB0000055 ••••1186",
+  "po_number": "DPP/PO/26-27/0475"
+ }
+}

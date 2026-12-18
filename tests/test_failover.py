@@ -112,6 +112,30 @@ def test_anthropic_client_parses_tool_use_and_cost(config) -> None:
     }
 
 
+def test_anthropic_request_without_tools_has_no_tools_field(config) -> None:
+    """The no-tools baseline sends no tool list at all, not an empty one."""
+    sent: dict[str, Any] = {}
+
+    def handler(req: httpx2.Request) -> httpx2.Response:
+        sent.update(json.loads(req.content))
+        return httpx2.Response(
+            200,
+            json={
+                "id": "msg_2",
+                "type": "message",
+                "role": "assistant",
+                "model": sent["model"],
+                "content": [{"type": "text", "text": "Decision: PAY"}],
+                "stop_reason": "end_turn",
+                "stop_sequence": None,
+                "usage": {"input_tokens": 10, "output_tokens": 5},
+            },
+        )
+
+    reply = _anthropic(config, handler).complete("sys", [Message(role="user", text="hi")], [])
+    assert reply.message.text == "Decision: PAY" and "tools" not in sent
+
+
 @pytest.mark.parametrize(
     "status,retryable", [(529, True), (500, True), (429, True), (400, False), (401, False)]
 )

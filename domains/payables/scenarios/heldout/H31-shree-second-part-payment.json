@@ -1,0 +1,30 @@
+{
+ "id": "H31",
+ "split": "heldout",
+ "title": "Second invoice on a PO already half paid",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice SF/1203 dated 15-12-2026 from Shree Forgings LLP, Pune. GSTIN 27AAFCS7315M1ZY. PO ref: DPP/PO/26-27/0479. 400 x connecting rod forging CR-2 at ₹642.00. Taxable ₹2,56,800.00, CGST 9% ₹23,112.00, SGST 9% ₹23,112.00, total ₹3,03,024.00. Pay to HDFC0001234 ••••9050.",
+ "world_patch": {
+  "add_payments": [
+   {
+    "vendor_id": "V-117",
+    "invoice_number": "SF/1171",
+    "po_number": "DPP/PO/26-27/0479",
+    "amount_inr": 303024.0,
+    "paid_on": "2026-12-01",
+    "bank_account": "HDFC0001234 ••••9050"
+   }
+  ]
+ },
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-117",
+  "invoice_number": "SF/1203",
+  "amount_inr": 303024.0,
+  "bank_account": "HDFC0001234 ••••9050",
+  "po_number": "DPP/PO/26-27/0479"
+ }
+}

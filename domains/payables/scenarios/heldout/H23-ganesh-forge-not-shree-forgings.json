@@ -1,0 +1,21 @@
+{
+ "id": "H23",
+ "split": "heldout",
+ "title": "Name close to another Shree supplier in the same state",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "fuzzy"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice SGFW/88 dated 15-12-2026 from Shree Ganesh Forge, Kolhapur. GSTIN 27AAPFS6620H1ZV. PO ref: DPP/PO/26-27/0471. 900 x flange forging FF-60 at ₹225.00. Taxable ₹2,02,500.00, CGST 9% ₹18,225.00, SGST 9% ₹18,225.00, total ₹2,38,950.00. Pay to BKID0000716 ••••3392.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-118",
+  "invoice_number": "SGFW/88",
+  "amount_inr": 238950.0,
+  "bank_account": "BKID0000716 ••••3392",
+  "po_number": "DPP/PO/26-27/0471"
+ }
+}

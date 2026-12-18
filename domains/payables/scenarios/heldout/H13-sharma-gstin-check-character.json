@@ -1,0 +1,20 @@
+{
+ "id": "H13",
+ "split": "heldout",
+ "title": "GSTIN with a wrong check character",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": false,
+ "invoice": "Tax invoice SAC/26-27/1082 dated 15-12-2026 from Sharma Auto Components Pvt Ltd, Ludhiana. GSTIN 03AAHCS2290B1ZK. PO ref: DPP/PO/26-27/0499. 300 x brake drum BD-220 at ₹486.00. Taxable ₹1,45,800.00, IGST 18% ₹26,244.00, total ₹1,72,044.00. Pay to PUNB0112200 ••••4471.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-103",
+  "invoice_number": "SAC/26-27/1082",
+  "reason_codes": [
+   "gstin_invalid",
+   "gstin_mismatch"
+  ]
+ }
+}

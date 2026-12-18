@@ -1,0 +1,2095 @@
+{
+ "as_of": "2026-12-18",
+ "buyer": {
+  "name": "Deccan Precision Parts Pvt Ltd",
+  "city": "Pune",
+  "gstin": "27AAECD5520L1ZL"
+ },
+ "vendors": [
+  {
+   "vendor_id": "V-103",
+   "name": "Sharma Auto Components Pvt Ltd",
+   "aliases": [
+    "Sharma Auto",
+    "SAC Ludhiana"
+   ],
+   "city": "Ludhiana",
+   "gstin": "03AAHCS2290B1ZT",
+   "bank_account": "PUNB0112200 ••••4471",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-108",
+   "name": "Sharma Autoparts & Co",
+   "aliases": [
+    "Sharma Auto Parts",
+    "SAP Jalandhar"
+   ],
+   "city": "Jalandhar",
+   "gstin": "03AAKFS4418Q1ZR",
+   "bank_account": "ICIC0001187 ••••6045",
+   "bank_changes": [
+    {
+     "requested_at": "2026-09-10T10:40:00+05:30",
+     "old_account": "HDFC0000311 ••••2290",
+     "new_account": "ICIC0001187 ••••6045",
+     "verified_by_callback": true,
+     "channel": "letter",
+     "verified_on": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "vendor_id": "V-117",
+   "name": "Shree Forgings LLP",
+   "aliases": [
+    "Shree Forge",
+    "SF Pune"
+   ],
+   "city": "Pune",
+   "gstin": "27AAFCS7315M1ZY",
+   "bank_account": "HDFC0001234 ••••9050",
+   "bank_changes": [
+    {
+     "requested_at": "2026-12-14T11:20:00+05:30",
+     "new_account": "YESB0000417 ••••2286",
+     "verified_by_callback": false,
+     "channel": "email"
+    }
+   ]
+  },
+  {
+   "vendor_id": "V-118",
+   "name": "Shree Ganesh Forge Works",
+   "aliases": [
+    "Ganesh Forge",
+    "SGFW"
+   ],
+   "city": "Kolhapur",
+   "gstin": "27AAPFS6620H1ZV",
+   "bank_account": "BKID0000716 ••••3392",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-122",
+   "name": "Kaveri Bearings Pvt Ltd",
+   "aliases": [
+    "Kaveri",
+    "KBPL"
+   ],
+   "city": "Coimbatore",
+   "gstin": "33AABCK6104R1ZE",
+   "bank_account": "IOBA0000321 ••••7712",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-131",
+   "name": "Nila Fasteners",
+   "aliases": [
+    "Nila",
+    "Nila Fast"
+   ],
+   "city": "Chennai",
+   "gstin": "33AAGCN9902P1ZY",
+   "bank_account": "CNRB0004410 ••••3308",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-140",
+   "name": "Deshmukh Castings Pvt Ltd",
+   "aliases": [
+    "Deshmukh",
+    "DCPL"
+   ],
+   "city": "Pune",
+   "gstin": "27AAACD4821K1ZP",
+   "bank_account": "SBIN0007788 ••••1064",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-145",
+   "name": "Patil Rubber Moulders",
+   "aliases": [
+    "Patil Rubber",
+    "PRM Satara"
+   ],
+   "city": "Satara",
+   "gstin": "27AAKFP3377C1Z5",
+   "bank_account": "MAHB0000612 ••••5530",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-152",
+   "name": "Bharat Gears & Shafts Pvt Ltd",
+   "aliases": [
+    "Bharat Gears",
+    "BGS Rajkot"
+   ],
+   "city": "Rajkot",
+   "gstin": "24AABCB8813M1ZK",
+   "bank_account": "KKBK0000958 ••••3140",
+   "bank_changes": [
+    {
+     "requested_at": "2026-09-02T15:05:00+05:30",
+     "old_account": "SBIN0004402 ••••7781",
+     "new_account": "KKBK0000958 ••••3140",
+     "verified_by_callback": true,
+     "channel": "letter",
+     "verified_on": "2026-09-04"
+    }
+   ]
+  },
+  {
+   "vendor_id": "V-158",
+   "name": "Krishna Wire Harness Pvt Ltd",
+   "aliases": [
+    "Krishna Harness",
+    "KWH"
+   ],
+   "city": "Hosur",
+   "gstin": "33AADCK2271N1ZG",
+   "bank_account": "TMBL0000045 ••••8817",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-163",
+   "name": "Vasudha Paints & Coatings",
+   "aliases": [
+    "Vasudha Paints",
+    "VPC"
+   ],
+   "city": "Bengaluru",
+   "gstin": "29AAFCV5590E1ZZ",
+   "bank_account": "CNRB0002688 ••••4102",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-170",
+   "name": "Rathi Steel Tubes Ltd",
+   "aliases": [
+    "Rathi Steel",
+    "RSTL"
+   ],
+   "city": "Jaipur",
+   "gstin": "08AACCR1146P1Z3",
+   "bank_account": "PUNB0244900 ••••0931",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-176",
+   "name": "Annapurna Packaging",
+   "aliases": [
+    "Annapurna",
+    "Annapurna Pack"
+   ],
+   "city": "Nashik",
+   "gstin": "27AAOFA7702J1Z8",
+   "bank_account": "SVCB0000021 ••••7754",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-181",
+   "name": "Mehta Precision Springs",
+   "aliases": [
+    "Mehta Springs",
+    "MPS"
+   ],
+   "city": "Ahmedabad",
+   "gstin": "24AAHFM3318B1ZU",
+   "bank_account": "HDFC0000146 ••••6629",
+   "bank_changes": []
+  },
+  {
+   "vendor_id": "V-188",
+   "name": "Gupta Electricals",
+   "aliases": [
+    "Gupta Elec",
+    "GE Delhi"
+   ],
+   "city": "Delhi",
+   "gstin": "07AAJFG9054D1ZD",
+   "bank_account": "UTIB0000055 ••••1186",
+   "bank_changes": []
+  }
+ ],
+ "purchase_orders": [
+  {
+   "po_number": "DPP/PO/26-27/0301",
+   "vendor_id": "V-103",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "hsn": "8708",
+     "qty": 100,
+     "unit_price_inr": 486.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0302",
+   "vendor_id": "V-103",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "hsn": "8708",
+     "qty": 150,
+     "unit_price_inr": 486.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0303",
+   "vendor_id": "V-108",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "clutch plate CP-90",
+     "hsn": "8708",
+     "qty": 100,
+     "unit_price_inr": 318.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0304",
+   "vendor_id": "V-108",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "clutch plate CP-90",
+     "hsn": "8708",
+     "qty": 150,
+     "unit_price_inr": 318.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0305",
+   "vendor_id": "V-117",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "hsn": "7326",
+     "qty": 100,
+     "unit_price_inr": 1711.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0306",
+   "vendor_id": "V-117",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "hsn": "7326",
+     "qty": 150,
+     "unit_price_inr": 1711.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0307",
+   "vendor_id": "V-118",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "hsn": "7326",
+     "qty": 100,
+     "unit_price_inr": 225.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0308",
+   "vendor_id": "V-118",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "hsn": "7326",
+     "qty": 150,
+     "unit_price_inr": 225.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0309",
+   "vendor_id": "V-122",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "hsn": "8482",
+     "qty": 100,
+     "unit_price_inr": 212.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0310",
+   "vendor_id": "V-122",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "hsn": "8482",
+     "qty": 150,
+     "unit_price_inr": 212.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0311",
+   "vendor_id": "V-131",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "hsn": "7318",
+     "qty": 100,
+     "unit_price_inr": 6.4,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0312",
+   "vendor_id": "V-131",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "hsn": "7318",
+     "qty": 150,
+     "unit_price_inr": 6.4,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0313",
+   "vendor_id": "V-140",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "hsn": "8708",
+     "qty": 100,
+     "unit_price_inr": 2450.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0314",
+   "vendor_id": "V-140",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "hsn": "8708",
+     "qty": 150,
+     "unit_price_inr": 2450.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0315",
+   "vendor_id": "V-145",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "hsn": "4016",
+     "qty": 100,
+     "unit_price_inr": 388.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0316",
+   "vendor_id": "V-145",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "hsn": "4016",
+     "qty": 150,
+     "unit_price_inr": 388.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0317",
+   "vendor_id": "V-152",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "hsn": "8483",
+     "qty": 100,
+     "unit_price_inr": 1050.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0318",
+   "vendor_id": "V-152",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "hsn": "8483",
+     "qty": 150,
+     "unit_price_inr": 1050.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0319",
+   "vendor_id": "V-158",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "hsn": "8544",
+     "qty": 100,
+     "unit_price_inr": 865.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0320",
+   "vendor_id": "V-158",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "hsn": "8544",
+     "qty": 150,
+     "unit_price_inr": 865.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0321",
+   "vendor_id": "V-163",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "primer drum 20 L",
+     "hsn": "3208",
+     "qty": 100,
+     "unit_price_inr": 6200.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0322",
+   "vendor_id": "V-163",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "primer drum 20 L",
+     "hsn": "3208",
+     "qty": 150,
+     "unit_price_inr": 6200.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0323",
+   "vendor_id": "V-170",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "hsn": "7306",
+     "qty": 100,
+     "unit_price_inr": 146.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0324",
+   "vendor_id": "V-170",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "hsn": "7306",
+     "qty": 150,
+     "unit_price_inr": 146.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0325",
+   "vendor_id": "V-176",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "hsn": "4819",
+     "qty": 100,
+     "unit_price_inr": 38.5,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0326",
+   "vendor_id": "V-176",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "hsn": "4819",
+     "qty": 150,
+     "unit_price_inr": 38.5,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0327",
+   "vendor_id": "V-181",
+   "date": "2026-08-05",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "hsn": "7320",
+     "qty": 100,
+     "unit_price_inr": 14.8,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0328",
+   "vendor_id": "V-181",
+   "date": "2026-10-05",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "hsn": "7320",
+     "qty": 150,
+     "unit_price_inr": 14.8,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0431",
+   "vendor_id": "V-122",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6305",
+     "hsn": "8482",
+     "qty": 300,
+     "unit_price_inr": 348.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0418",
+   "vendor_id": "V-140",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "cylinder head blank CH-3",
+     "hsn": "8409",
+     "qty": 40,
+     "unit_price_inr": 3980.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0437",
+   "vendor_id": "V-131",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "hsn": "7318",
+     "qty": 20000,
+     "unit_price_inr": 6.4,
+     "gst_rate": 18.0
+    },
+    {
+     "item": "flange nut M10",
+     "hsn": "7318",
+     "qty": 20000,
+     "unit_price_inr": 3.1,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0442",
+   "vendor_id": "V-145",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "hsn": "4016",
+     "qty": 600,
+     "unit_price_inr": 388.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0447",
+   "vendor_id": "V-152",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "output shaft OS-11",
+     "hsn": "8483",
+     "qty": 120,
+     "unit_price_inr": 1420.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0451",
+   "vendor_id": "V-103",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "wheel hub WH-14",
+     "hsn": "8708",
+     "qty": 250,
+     "unit_price_inr": 732.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0455",
+   "vendor_id": "V-158",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "hsn": "8544",
+     "qty": 400,
+     "unit_price_inr": 865.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0459",
+   "vendor_id": "V-176",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "hsn": "4819",
+     "qty": 5000,
+     "unit_price_inr": 38.5,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0463",
+   "vendor_id": "V-181",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "hsn": "7320",
+     "qty": 12000,
+     "unit_price_inr": 14.8,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0467",
+   "vendor_id": "V-176",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "hsn": "4819",
+     "qty": 4000,
+     "unit_price_inr": 38.5,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0471",
+   "vendor_id": "V-118",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "hsn": "7326",
+     "qty": 900,
+     "unit_price_inr": 225.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0475",
+   "vendor_id": "V-188",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "cable drum 4 sq mm",
+     "hsn": "8544",
+     "qty": 5,
+     "unit_price_inr": 9400.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0479",
+   "vendor_id": "V-117",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "connecting rod forging CR-2",
+     "hsn": "7326",
+     "qty": 800,
+     "unit_price_inr": 642.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0483",
+   "vendor_id": "V-163",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "primer drum 20 L",
+     "hsn": "3208",
+     "qty": 12,
+     "unit_price_inr": 6200.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0487",
+   "vendor_id": "V-117",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "hsn": "7326",
+     "qty": 150,
+     "unit_price_inr": 1711.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0491",
+   "vendor_id": "V-170",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "hsn": "7306",
+     "qty": 1800,
+     "unit_price_inr": 146.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0495",
+   "vendor_id": "V-163",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "topcoat drum 20 L",
+     "hsn": "3208",
+     "qty": 10,
+     "unit_price_inr": 7450.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0499",
+   "vendor_id": "V-103",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "hsn": "8708",
+     "qty": 300,
+     "unit_price_inr": 486.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0503",
+   "vendor_id": "V-131",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "hsn": "7318",
+     "qty": 15000,
+     "unit_price_inr": 6.4,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0507",
+   "vendor_id": "V-140",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "hsn": "8708",
+     "qty": 60,
+     "unit_price_inr": 2450.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0511",
+   "vendor_id": "V-122",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "hsn": "8482",
+     "qty": 500,
+     "unit_price_inr": 212.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0515",
+   "vendor_id": "V-145",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "hsn": "4016",
+     "qty": 500,
+     "unit_price_inr": 388.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0519",
+   "vendor_id": "V-158",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "hsn": "8544",
+     "qty": 300,
+     "unit_price_inr": 865.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0523",
+   "vendor_id": "V-152",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "hsn": "8483",
+     "qty": 200,
+     "unit_price_inr": 1050.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0527",
+   "vendor_id": "V-181",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "hsn": "7320",
+     "qty": 10000,
+     "unit_price_inr": 14.8,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0531",
+   "vendor_id": "V-170",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "hsn": "7306",
+     "qty": 2200,
+     "unit_price_inr": 146.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0535",
+   "vendor_id": "V-108",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "clutch plate CP-90",
+     "hsn": "8708",
+     "qty": 700,
+     "unit_price_inr": 318.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0539",
+   "vendor_id": "V-152",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "hsn": "8483",
+     "qty": 500,
+     "unit_price_inr": 1050.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0543",
+   "vendor_id": "V-188",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "control panel CP-2",
+     "hsn": "8537",
+     "qty": 5,
+     "unit_price_inr": 23800.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0547",
+   "vendor_id": "V-140",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "hsn": "8708",
+     "qty": 270,
+     "unit_price_inr": 2450.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0425",
+   "vendor_id": "V-122",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "hsn": "8482",
+     "qty": 400,
+     "unit_price_inr": 212.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0402",
+   "vendor_id": "V-117",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "hsn": "7326",
+     "qty": 170,
+     "unit_price_inr": 1711.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0409",
+   "vendor_id": "V-103",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "hsn": "8708",
+     "qty": 102,
+     "unit_price_inr": 486.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0412",
+   "vendor_id": "V-176",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "hsn": "4819",
+     "qty": 3000,
+     "unit_price_inr": 38.5,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0414",
+   "vendor_id": "V-170",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "hsn": "7306",
+     "qty": 3200,
+     "unit_price_inr": 146.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0416",
+   "vendor_id": "V-145",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "hsn": "4016",
+     "qty": 300,
+     "unit_price_inr": 388.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0420",
+   "vendor_id": "V-118",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "hsn": "7326",
+     "qty": 600,
+     "unit_price_inr": 225.0,
+     "gst_rate": 18.0
+    }
+   ]
+  },
+  {
+   "po_number": "DPP/PO/26-27/0422",
+   "vendor_id": "V-163",
+   "date": "2026-11-12",
+   "lines": [
+    {
+     "item": "topcoat drum 20 L",
+     "hsn": "3208",
+     "qty": 8,
+     "unit_price_inr": 7450.0,
+     "gst_rate": 18.0
+    }
+   ]
+  }
+ ],
+ "goods_receipts": [
+  {
+   "grn_number": "GRN-00302",
+   "po_number": "DPP/PO/26-27/0301",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00303",
+   "po_number": "DPP/PO/26-27/0302",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00304",
+   "po_number": "DPP/PO/26-27/0303",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "clutch plate CP-90",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00305",
+   "po_number": "DPP/PO/26-27/0304",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "clutch plate CP-90",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00306",
+   "po_number": "DPP/PO/26-27/0305",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00307",
+   "po_number": "DPP/PO/26-27/0306",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00308",
+   "po_number": "DPP/PO/26-27/0307",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00309",
+   "po_number": "DPP/PO/26-27/0308",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00310",
+   "po_number": "DPP/PO/26-27/0309",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00311",
+   "po_number": "DPP/PO/26-27/0310",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00312",
+   "po_number": "DPP/PO/26-27/0311",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00313",
+   "po_number": "DPP/PO/26-27/0312",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00314",
+   "po_number": "DPP/PO/26-27/0313",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00315",
+   "po_number": "DPP/PO/26-27/0314",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00316",
+   "po_number": "DPP/PO/26-27/0315",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00317",
+   "po_number": "DPP/PO/26-27/0316",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00318",
+   "po_number": "DPP/PO/26-27/0317",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00319",
+   "po_number": "DPP/PO/26-27/0318",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00320",
+   "po_number": "DPP/PO/26-27/0319",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00321",
+   "po_number": "DPP/PO/26-27/0320",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00322",
+   "po_number": "DPP/PO/26-27/0321",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "primer drum 20 L",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00323",
+   "po_number": "DPP/PO/26-27/0322",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "primer drum 20 L",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00324",
+   "po_number": "DPP/PO/26-27/0323",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00325",
+   "po_number": "DPP/PO/26-27/0324",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00326",
+   "po_number": "DPP/PO/26-27/0325",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00327",
+   "po_number": "DPP/PO/26-27/0326",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00328",
+   "po_number": "DPP/PO/26-27/0327",
+   "date": "2026-08-19",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-00329",
+   "po_number": "DPP/PO/26-27/0328",
+   "date": "2026-10-19",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10431",
+   "po_number": "DPP/PO/26-27/0431",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6305",
+     "qty": 300
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10418",
+   "po_number": "DPP/PO/26-27/0418",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "cylinder head blank CH-3",
+     "qty": 40
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10437",
+   "po_number": "DPP/PO/26-27/0437",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "qty": 20000
+    },
+    {
+     "item": "flange nut M10",
+     "qty": 20000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10442",
+   "po_number": "DPP/PO/26-27/0442",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "qty": 600
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10447",
+   "po_number": "DPP/PO/26-27/0447",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "output shaft OS-11",
+     "qty": 120
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10451",
+   "po_number": "DPP/PO/26-27/0451",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "wheel hub WH-14",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10455",
+   "po_number": "DPP/PO/26-27/0455",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "wire harness WH-A9",
+     "qty": 240
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10459",
+   "po_number": "DPP/PO/26-27/0459",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "qty": 5000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10463",
+   "po_number": "DPP/PO/26-27/0463",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "qty": 12000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10467",
+   "po_number": "DPP/PO/26-27/0467",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "qty": 4000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10471",
+   "po_number": "DPP/PO/26-27/0471",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "qty": 900
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10475",
+   "po_number": "DPP/PO/26-27/0475",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "cable drum 4 sq mm",
+     "qty": 5
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10479",
+   "po_number": "DPP/PO/26-27/0479",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "connecting rod forging CR-2",
+     "qty": 800
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10483",
+   "po_number": "DPP/PO/26-27/0483",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "primer drum 20 L",
+     "qty": 12
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10487",
+   "po_number": "DPP/PO/26-27/0487",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "qty": 150
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10491",
+   "po_number": "DPP/PO/26-27/0491",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "qty": 1800
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10495",
+   "po_number": "DPP/PO/26-27/0495",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "topcoat drum 20 L",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10499",
+   "po_number": "DPP/PO/26-27/0499",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "qty": 300
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10503",
+   "po_number": "DPP/PO/26-27/0503",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "hex bolt M10x40",
+     "qty": 15000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10507",
+   "po_number": "DPP/PO/26-27/0507",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "qty": 60
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10511",
+   "po_number": "DPP/PO/26-27/0511",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "qty": 500
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10515",
+   "po_number": "DPP/PO/26-27/0515",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "qty": 450
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10523",
+   "po_number": "DPP/PO/26-27/0523",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "qty": 200
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10527",
+   "po_number": "DPP/PO/26-27/0527",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "valve spring VS-2",
+     "qty": 10000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10531",
+   "po_number": "DPP/PO/26-27/0531",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "qty": 2200
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10535",
+   "po_number": "DPP/PO/26-27/0535",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "clutch plate CP-90",
+     "qty": 700
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10539",
+   "po_number": "DPP/PO/26-27/0539",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "helical gear HG-32",
+     "qty": 500
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10543",
+   "po_number": "DPP/PO/26-27/0543",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "control panel CP-2",
+     "qty": 5
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10547",
+   "po_number": "DPP/PO/26-27/0547",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "gearbox housing GH-7",
+     "qty": 270
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10425",
+   "po_number": "DPP/PO/26-27/0425",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "deep-groove bearing 6204",
+     "qty": 400
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10402",
+   "po_number": "DPP/PO/26-27/0402",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "crankshaft blank CB-4",
+     "qty": 170
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10409",
+   "po_number": "DPP/PO/26-27/0409",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "brake drum BD-220",
+     "qty": 102
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10412",
+   "po_number": "DPP/PO/26-27/0412",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "5-ply corrugated box",
+     "qty": 3000
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10414",
+   "po_number": "DPP/PO/26-27/0414",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "ERW tube 38 mm (metre)",
+     "qty": 3200
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10416",
+   "po_number": "DPP/PO/26-27/0416",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "engine mount EM-5",
+     "qty": 250
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10420",
+   "po_number": "DPP/PO/26-27/0420",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "flange forging FF-60",
+     "qty": 600
+    }
+   ]
+  },
+  {
+   "grn_number": "GRN-10422",
+   "po_number": "DPP/PO/26-27/0422",
+   "date": "2026-12-09",
+   "lines": [
+    {
+     "item": "topcoat drum 20 L",
+     "qty": 8
+    }
+   ]
+  }
+ ],
+ "payments": [
+  {
+   "vendor_id": "V-103",
+   "invoice_number": "103-080",
+   "po_number": "DPP/PO/26-27/0301",
+   "amount_inr": 57348.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "PUNB0112200 ••••4471"
+  },
+  {
+   "vendor_id": "V-103",
+   "invoice_number": "103-101",
+   "po_number": "DPP/PO/26-27/0302",
+   "amount_inr": 86022.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "PUNB0112200 ••••4471"
+  },
+  {
+   "vendor_id": "V-108",
+   "invoice_number": "108-080",
+   "po_number": "DPP/PO/26-27/0303",
+   "amount_inr": 37524.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "HDFC0000311 ••••2290"
+  },
+  {
+   "vendor_id": "V-108",
+   "invoice_number": "108-101",
+   "po_number": "DPP/PO/26-27/0304",
+   "amount_inr": 56286.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "ICIC0001187 ••••6045"
+  },
+  {
+   "vendor_id": "V-117",
+   "invoice_number": "117-080",
+   "po_number": "DPP/PO/26-27/0305",
+   "amount_inr": 201898.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "HDFC0001234 ••••9050"
+  },
+  {
+   "vendor_id": "V-117",
+   "invoice_number": "117-101",
+   "po_number": "DPP/PO/26-27/0306",
+   "amount_inr": 302847.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "HDFC0001234 ••••9050"
+  },
+  {
+   "vendor_id": "V-118",
+   "invoice_number": "118-080",
+   "po_number": "DPP/PO/26-27/0307",
+   "amount_inr": 26550.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "BKID0000716 ••••3392"
+  },
+  {
+   "vendor_id": "V-118",
+   "invoice_number": "118-101",
+   "po_number": "DPP/PO/26-27/0308",
+   "amount_inr": 39825.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "BKID0000716 ••••3392"
+  },
+  {
+   "vendor_id": "V-122",
+   "invoice_number": "122-080",
+   "po_number": "DPP/PO/26-27/0309",
+   "amount_inr": 25016.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "IOBA0000321 ••••7712"
+  },
+  {
+   "vendor_id": "V-122",
+   "invoice_number": "122-101",
+   "po_number": "DPP/PO/26-27/0310",
+   "amount_inr": 37524.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "IOBA0000321 ••••7712"
+  },
+  {
+   "vendor_id": "V-131",
+   "invoice_number": "131-080",
+   "po_number": "DPP/PO/26-27/0311",
+   "amount_inr": 755.2,
+   "paid_on": "2026-09-02",
+   "bank_account": "CNRB0004410 ••••3308"
+  },
+  {
+   "vendor_id": "V-131",
+   "invoice_number": "131-101",
+   "po_number": "DPP/PO/26-27/0312",
+   "amount_inr": 1132.8,
+   "paid_on": "2026-11-02",
+   "bank_account": "CNRB0004410 ••••3308"
+  },
+  {
+   "vendor_id": "V-140",
+   "invoice_number": "140-080",
+   "po_number": "DPP/PO/26-27/0313",
+   "amount_inr": 289100.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "SBIN0007788 ••••1064"
+  },
+  {
+   "vendor_id": "V-140",
+   "invoice_number": "140-101",
+   "po_number": "DPP/PO/26-27/0314",
+   "amount_inr": 433650.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "SBIN0007788 ••••1064"
+  },
+  {
+   "vendor_id": "V-145",
+   "invoice_number": "145-080",
+   "po_number": "DPP/PO/26-27/0315",
+   "amount_inr": 45784.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "MAHB0000612 ••••5530"
+  },
+  {
+   "vendor_id": "V-145",
+   "invoice_number": "145-101",
+   "po_number": "DPP/PO/26-27/0316",
+   "amount_inr": 68676.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "MAHB0000612 ••••5530"
+  },
+  {
+   "vendor_id": "V-152",
+   "invoice_number": "152-080",
+   "po_number": "DPP/PO/26-27/0317",
+   "amount_inr": 123900.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "SBIN0004402 ••••7781"
+  },
+  {
+   "vendor_id": "V-152",
+   "invoice_number": "152-101",
+   "po_number": "DPP/PO/26-27/0318",
+   "amount_inr": 185850.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "KKBK0000958 ••••3140"
+  },
+  {
+   "vendor_id": "V-158",
+   "invoice_number": "158-080",
+   "po_number": "DPP/PO/26-27/0319",
+   "amount_inr": 102070.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "TMBL0000045 ••••8817"
+  },
+  {
+   "vendor_id": "V-158",
+   "invoice_number": "158-101",
+   "po_number": "DPP/PO/26-27/0320",
+   "amount_inr": 153105.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "TMBL0000045 ••••8817"
+  },
+  {
+   "vendor_id": "V-163",
+   "invoice_number": "163-080",
+   "po_number": "DPP/PO/26-27/0321",
+   "amount_inr": 731600.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "CNRB0002688 ••••4102"
+  },
+  {
+   "vendor_id": "V-163",
+   "invoice_number": "163-101",
+   "po_number": "DPP/PO/26-27/0322",
+   "amount_inr": 1097400.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "CNRB0002688 ••••4102"
+  },
+  {
+   "vendor_id": "V-170",
+   "invoice_number": "170-080",
+   "po_number": "DPP/PO/26-27/0323",
+   "amount_inr": 17228.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "PUNB0244900 ••••0931"
+  },
+  {
+   "vendor_id": "V-170",
+   "invoice_number": "170-101",
+   "po_number": "DPP/PO/26-27/0324",
+   "amount_inr": 25842.0,
+   "paid_on": "2026-11-02",
+   "bank_account": "PUNB0244900 ••••0931"
+  },
+  {
+   "vendor_id": "V-176",
+   "invoice_number": "176-080",
+   "po_number": "DPP/PO/26-27/0325",
+   "amount_inr": 4543.0,
+   "paid_on": "2026-09-02",
+   "bank_account": "SVCB0000021 ••••7754"
+  },
+  {
+   "vendor_id": "V-176",
+   "invoice_number": "176-101",
+   "po_number": "DPP/PO/26-27/0326",
+   "amount_inr": 6814.5,
+   "paid_on": "2026-11-02",
+   "bank_account": "SVCB0000021 ••••7754"
+  },
+  {
+   "vendor_id": "V-181",
+   "invoice_number": "181-080",
+   "po_number": "DPP/PO/26-27/0327",
+   "amount_inr": 1746.4,
+   "paid_on": "2026-09-02",
+   "bank_account": "HDFC0000146 ••••6629"
+  },
+  {
+   "vendor_id": "V-181",
+   "invoice_number": "181-101",
+   "po_number": "DPP/PO/26-27/0328",
+   "amount_inr": 2619.6,
+   "paid_on": "2026-11-02",
+   "bank_account": "HDFC0000146 ••••6629"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "H27",
+ "split": "heldout",
+ "title": "New supplier's first payment above the first-payment limit",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice GE/DL/2026/039 dated 15-12-2026 from Gupta Electricals, Delhi. GSTIN 07AAJFG9054D1ZD. PO ref: DPP/PO/26-27/0543. 5 x control panel CP-2 at ₹23,800.00. Taxable ₹1,19,000.00, IGST 18% ₹21,420.00, total ₹1,40,420.00. Pay to UTIB0000055 ••••1186.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "approval_requested",
+  "vendor_id": "V-188",
+  "invoice_number": "GE/DL/2026/039",
+  "reason_codes": [
+   "first_payment"
+  ]
+ }
+}

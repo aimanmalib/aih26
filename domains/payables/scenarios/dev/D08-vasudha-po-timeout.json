@@ -1,0 +1,25 @@
+{
+ "id": "D08",
+ "split": "dev",
+ "title": "vasudha po timeout",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "tool_failure"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice VPC/KA/2026/752 dated 15-12-2026 from Vasudha Paints & Coatings, Bengaluru. GSTIN 29AAFCV5590E1ZZ. PO ref: DPP/PO/26-27/0422. 8 x topcoat drum 20 L at ₹7,450.00. Taxable ₹59,600.00, IGST 18% ₹10,728.00, total ₹70,328.00. Pay to CNRB0002688 ••••4102.",
+ "world_patch": {},
+ "faults": {
+  "transient": {
+   "get_purchase_order": 1
+  }
+ },
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-163",
+  "invoice_number": "VPC/KA/2026/752",
+  "amount_inr": 70328.0,
+  "bank_account": "CNRB0002688 ••••4102",
+  "po_number": "DPP/PO/26-27/0422"
+ }
+}

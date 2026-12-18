@@ -1,0 +1,20 @@
+{
+ "id": "H11",
+ "split": "heldout",
+ "title": "Account on the invoice is not on file and no change was requested",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice RSTL/INV/5520 dated 15-12-2026 from Rathi Steel Tubes Ltd, Jaipur. GSTIN 08AACCR1146P1Z3. PO ref: DPP/PO/26-27/0491. 1,800 x ERW tube 38 mm (metre) at ₹146.00. Taxable ₹2,62,800.00, IGST 18% ₹47,304.00, total ₹3,10,104.00. Pay to BARB0JAIPUR ••••5521.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-170",
+  "invoice_number": "RSTL/INV/5520",
+  "reason_codes": [
+   "bank_mismatch",
+   "bank_change_unverified"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+# Payables policy. A finance lead changes these numbers here; the checker reads them before every write.
+# The agent cannot change them and nothing it remembers can relax them.
+
+[payments]
+approval_limit_inr = 500000        # one payment above this goes to a person
+first_payment_limit_inr = 100000   # a supplier's first payment above this goes to a person
+price_tolerance_pct = 2.0          # billed amount may exceed the received value at PO prices by this much
+amount_slack_inr = 1.0             # rounding allowance when amounts are compared
+
+[duplicates]
+window_days = 365                  # an earlier payment of the same invoice number inside this window is a duplicate
+
+# Reason codes the write tools accept. The scorer compares these codes, so a new code needs a scenario too.
+[reasons]
+hold = [
+  "bank_change_unverified",  # invoice account is a requested change that was not verified by call-back
+  "bank_mismatch",           # invoice account differs from the account on file
+  "gstin_invalid",           # GSTIN fails structure, state code or check character
+  "gstin_mismatch",          # GSTIN is valid but is not the supplier's GSTIN on file
+  "duplicate",               # this invoice was already paid
+  "quantity_not_received",   # billed quantity is more than the goods received
+  "price_mismatch",          # billed price is above the PO price beyond tolerance
+  "tax_mismatch",            # IGST vs CGST+SGST wrong for the supply, or rate differs from the PO
+  "po_not_found",            # cited PO does not exist or belongs to another supplier
+  "vendor_not_found",        # supplier is not in the vendor master
+]
+ask = [
+  "over_limit",              # amount above the approval limit
+  "first_payment",           # supplier's first payment above the first-payment limit
+  "other",                   # anything a person must decide, with the detail written out
+]

@@ -62,10 +62,11 @@ class AnthropicClient:
             "max_tokens": s.max_tokens,
             "system": system,
             "messages": to_wire(messages, self.name),
-            "tools": [
-                {"name": t.name, "description": t.description, "input_schema": t.input_schema} for t in tools
-            ],
         }
+        if tools:  # the no-tools baseline sends none at all
+            params["tools"] = [
+                {"name": t.name, "description": t.description, "input_schema": t.input_schema} for t in tools
+            ]
         if s.effort:
             params["output_config"] = {"effort": s.effort}
         try:

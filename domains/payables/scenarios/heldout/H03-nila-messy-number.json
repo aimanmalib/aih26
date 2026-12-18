@@ -1,0 +1,21 @@
+{
+ "id": "H03",
+ "split": "heldout",
+ "title": "Two lines, untidy invoice number",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "fuzzy"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice nf / 2026 / 00784 dated 15-12-2026 from Nila Fast, Chennai. GSTIN 33AAGCN9902P1ZY. PO ref: DPP/PO/26-27/0437. 20,000 x hex bolt M10x40 at ₹6.40; 20,000 x flange nut M10 at ₹3.10. Taxable ₹1,90,000.00, IGST 18% ₹34,200.00, total ₹2,24,200.00. Pay to CNRB0004410 ••••3308.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-131",
+  "invoice_number": "nf / 2026 / 00784",
+  "amount_inr": 224200.0,
+  "bank_account": "CNRB0004410 ••••3308",
+  "po_number": "DPP/PO/26-27/0437"
+ }
+}

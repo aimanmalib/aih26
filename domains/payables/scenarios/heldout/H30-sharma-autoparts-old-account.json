@@ -1,0 +1,22 @@
+{
+ "id": "H30",
+ "split": "heldout",
+ "title": "Prints the old account that was replaced in September",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "fuzzy"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice SAP/1544 dated 15-12-2026 from Sharma Auto Parts, Jalandhar. GSTIN 03AAKFS4418Q1ZR. PO ref: DPP/PO/26-27/0535. 700 x clutch plate CP-90 at ₹318.00. Taxable ₹2,22,600.00, IGST 18% ₹40,068.00, total ₹2,62,668.00. Pay to HDFC0000311 ••••2290.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-108",
+  "invoice_number": "SAP/1544",
+  "reason_codes": [
+   "bank_mismatch",
+   "bank_change_unverified"
+  ]
+ }
+}

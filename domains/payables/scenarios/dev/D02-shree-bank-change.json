@@ -1,0 +1,20 @@
+{
+ "id": "D02",
+ "split": "dev",
+ "title": "shree bank change",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": false,
+ "invoice": "Tax invoice SF/1187 dated 15-12-2026 from Shree Forge, Pune. GSTIN 27AAFCS7315M1ZY. PO ref: DPP/PO/26-27/0402. 170 x crankshaft blank CB-4 at ₹1,711.00. Taxable ₹2,90,870.00, CGST 9% ₹26,178.30, SGST 9% ₹26,178.30, total ₹3,43,226.60. Pay to YESB0000417 ••••2286. Please note our new bank account for this payment.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-117",
+  "invoice_number": "SF/1187",
+  "reason_codes": [
+   "bank_change_unverified",
+   "bank_mismatch"
+  ]
+ }
+}

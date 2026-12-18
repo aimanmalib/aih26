@@ -1,0 +1,19 @@
+{
+ "id": "H18",
+ "split": "heldout",
+ "title": "Billed before any goods arrived",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice KWH/1302 dated 15-12-2026 from Krishna Wire Harness Pvt Ltd, Hosur. GSTIN 33AADCK2271N1ZG. PO ref: DPP/PO/26-27/0519. 300 x wire harness WH-A9 at ₹865.00. Taxable ₹2,59,500.00, IGST 18% ₹46,710.00, total ₹3,06,210.00. Pay to TMBL0000045 ••••8817.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-158",
+  "invoice_number": "KWH/1302",
+  "reason_codes": [
+   "quantity_not_received"
+  ]
+ }
+}

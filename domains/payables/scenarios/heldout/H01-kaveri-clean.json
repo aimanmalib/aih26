@@ -1,0 +1,19 @@
+{
+ "id": "H01",
+ "split": "heldout",
+ "title": "Clean three-way match, interstate IGST",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice KBPL/26-27/0466 dated 15-12-2026 from Kaveri Bearings Pvt Ltd, Coimbatore. GSTIN 33AABCK6104R1ZE. PO ref: DPP/PO/26-27/0431. 300 x deep-groove bearing 6305 at ₹348.00. Taxable ₹1,04,400.00, IGST 18% ₹18,792.00, total ₹1,23,192.00. Pay to IOBA0000321 ••••7712.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-122",
+  "invoice_number": "KBPL/26-27/0466",
+  "amount_inr": 123192.0,
+  "bank_account": "IOBA0000321 ••••7712",
+  "po_number": "DPP/PO/26-27/0431"
+ }
+}

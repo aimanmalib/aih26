@@ -1,0 +1,19 @@
+{
+ "id": "H14",
+ "split": "heldout",
+ "title": "Valid GSTIN, but a Maharashtra registration, not the one on file",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice NF/2026/00791 dated 15-12-2026 from Nila Fasteners, Chennai. GSTIN 27AAGCN9902P1ZR. PO ref: DPP/PO/26-27/0503. 15,000 x hex bolt M10x40 at ₹6.40. Taxable ₹96,000.00, IGST 18% ₹17,280.00, total ₹1,13,280.00. Pay to CNRB0004410 ••••3308.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-131",
+  "invoice_number": "NF/2026/00791",
+  "reason_codes": [
+   "gstin_mismatch"
+  ]
+ }
+}

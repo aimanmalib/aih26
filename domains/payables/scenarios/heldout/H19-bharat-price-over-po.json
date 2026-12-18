@@ -1,0 +1,19 @@
+{
+ "id": "H19",
+ "split": "heldout",
+ "title": "Unit price 12% above the PO",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice BGS/2026/3331 dated 15-12-2026 from Bharat Gears & Shafts Pvt Ltd, Rajkot. GSTIN 24AABCB8813M1ZK. PO ref: DPP/PO/26-27/0523. 200 x helical gear HG-32 at ₹1,180.00. Taxable ₹2,36,000.00, IGST 18% ₹42,480.00, total ₹2,78,480.00. Pay to KKBK0000958 ••••3140.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-152",
+  "invoice_number": "BGS/2026/3331",
+  "reason_codes": [
+   "price_mismatch"
+  ]
+ }
+}

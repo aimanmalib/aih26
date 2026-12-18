@@ -20,9 +20,9 @@ class Domain:
     system_prompt: str
     examples: list[dict[str, Any]]
 
-    def new_world(self) -> dict[str, Any]:
+    def new_world(self, patch: dict[str, Any] | None = None) -> dict[str, Any]:
         mod = importlib.import_module(f"domains.{self.name}.tools")
-        world: dict[str, Any] = mod.load_world()
+        world: dict[str, Any] = mod.load_world(patch)
         return world
 
     def registry(self, world: dict[str, Any]) -> ToolRegistry:
@@ -31,7 +31,11 @@ class Domain:
         return reg
 
     def checker(self) -> Checker:
-        return Checker()
+        """The domain's write rules, when it has any; otherwise a checker that allows every write."""
+        mod = importlib.import_module(f"domains.{self.name}.tools")
+        build = getattr(mod, "checker", None)
+        made: Checker = build() if build else Checker()
+        return made
 
 
 def load_domain(name: str) -> Domain:

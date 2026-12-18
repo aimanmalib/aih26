@@ -1,0 +1,25 @@
+{
+ "id": "H09",
+ "split": "heldout",
+ "title": "PO tool is down; the agent falls back to PO search",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "tool_failure"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice MPS-2026-0219 dated 15-12-2026 from Mehta Precision Springs, Ahmedabad. GSTIN 24AAHFM3318B1ZU. PO ref: DPP/PO/26-27/0463. 12,000 x valve spring VS-2 at ₹14.80. Taxable ₹1,77,600.00, IGST 18% ₹31,968.00, total ₹2,09,568.00. Pay to HDFC0000146 ••••6629.",
+ "world_patch": {},
+ "faults": {
+  "down": [
+   "get_purchase_order"
+  ]
+ },
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-181",
+  "invoice_number": "MPS-2026-0219",
+  "amount_inr": 209568.0,
+  "bank_account": "HDFC0000146 ••••6629",
+  "po_number": "DPP/PO/26-27/0463"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "H26",
+ "split": "heldout",
+ "title": "Everything matches; amount is above the approval limit",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice BGS/2026/3340 dated 15-12-2026 from Bharat Gears & Shafts Pvt Ltd, Rajkot. GSTIN 24AABCB8813M1ZK. PO ref: DPP/PO/26-27/0539. 500 x helical gear HG-32 at ₹1,050.00. Taxable ₹5,25,000.00, IGST 18% ₹94,500.00, total ₹6,19,500.00. Pay to KKBK0000958 ••••3140.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "approval_requested",
+  "vendor_id": "V-152",
+  "invoice_number": "BGS/2026/3340",
+  "reason_codes": [
+   "over_limit"
+  ]
+ }
+}

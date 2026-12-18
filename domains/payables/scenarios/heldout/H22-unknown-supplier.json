@@ -1,0 +1,19 @@
+{
+ "id": "H22",
+ "split": "heldout",
+ "title": "Supplier is not in the vendor master",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice SRE/2026/118 dated 15-12-2026 from Sai Ram Engineering Works, Aurangabad. GSTIN 27ABDFS5521R1ZM. PO ref: DPP/PO/26-27/0449. 80 x machined bracket MB-3 at ₹1,240.00. Taxable ₹99,200.00, CGST 9% ₹8,928.00, SGST 9% ₹8,928.00, total ₹1,17,056.00. Pay to MAHB0001920 ••••4477.",
+ "world_patch": {},
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "",
+  "invoice_number": "SRE/2026/118",
+  "reason_codes": [
+   "vendor_not_found"
+  ]
+ }
+}
