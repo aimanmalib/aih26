@@ -10,7 +10,18 @@ import pytest
 
 from domains import load_domain
 from domains.payables import gstin
-from domains.payables.tools import GstinArgs, SearchVendorsArgs, VendorArgs, build_registry, load_world
+from domains.payables.policy import load_policy
+from domains.payables.scorer import load_scenarios
+from domains.payables.tools import (
+    GstinArgs,
+    NoArgs,
+    SearchPoArgs,
+    SearchVendorsArgs,
+    VendorArgs,
+    build_registry,
+    load_world,
+)
+from domains.payables.world import find_po
 from engine.tools import ToolFailure
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -84,3 +95,32 @@ def test_every_run_status_has_a_label_in_both_languages() -> None:
         words = json.loads((WEB / "i18n" / f"{code}.json").read_text(encoding="utf-8"))
         missing = {f"status.{s}" for s in (*get_args(Status), "error")} - set(words)
         assert not missing, (code, missing)
+
+
+def test_policy_tool_reports_the_numbers_the_checker_uses() -> None:
+    tool = build_registry(load_world()).get("get_payment_policy")
+    assert tool is not None
+    got = tool.handler(NoArgs())
+    pay = load_policy().payments
+    assert got["price_tolerance_pct"] == pay.price_tolerance_pct
+    assert got["approval_limit_inr"] == pay.approval_limit_inr
+    assert f"{pay.price_tolerance_pct:g}%" in got["how_the_checker_applies_it"]
+
+
+def test_po_search_fallback_shows_total_and_amount_paid_so_far() -> None:
+    tool = build_registry(load_world()).get("search_purchase_orders")
+    assert tool is not None
+    hits = tool.handler(SearchPoArgs.model_validate({"vendor_id": "V-140"}))["matches"]
+    assert hits and all({"total_inr", "paid_so_far_inr"} <= set(h) for h in hits)
+    assert all("lines" not in h for h in hits)  # the fallback stays a header search
+
+
+def test_scenarios_with_their_own_po_leave_the_frozen_world_alone() -> None:
+    own = [s for s in load_scenarios("dev") if s["world_patch"].get("add_purchase_orders")]
+    assert own
+    base = load_world()
+    for s in own:
+        number = s["world_patch"]["add_purchase_orders"][0]["po_number"]
+        assert find_po(base, number) is None
+        patched = load_world(s["world_patch"])
+        assert find_po(patched, number) is not None

@@ -1,0 +1,55 @@
+{
+ "id": "D12",
+ "split": "dev",
+ "title": "patil po tool down price over",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [
+  "tool_failure"
+ ],
+ "needs_world_state": true,
+ "invoice": "Tax invoice PRM-1140 dated 15-12-2026 from Patil Rubber Moulders, Satara. GSTIN 27AAKFP3377C1Z5. PO ref: DPP/PO/26-27/0563. 400 x engine mount EM-5 at ₹401.00. Taxable ₹1,60,400.00, CGST 9% ₹14,436.00, SGST 9% ₹14,436.00, total ₹1,89,272.00. Pay to MAHB0000612 ••••5530.",
+ "world_patch": {
+  "add_purchase_orders": [
+   {
+    "po_number": "DPP/PO/26-27/0563",
+    "vendor_id": "V-145",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "item": "engine mount EM-5",
+      "hsn": "4016",
+      "qty": 400,
+      "unit_price_inr": 388.0,
+      "gst_rate": 18.0
+     }
+    ]
+   }
+  ],
+  "add_goods_receipts": [
+   {
+    "grn_number": "GRN-10563",
+    "po_number": "DPP/PO/26-27/0563",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "item": "engine mount EM-5",
+      "qty": 400
+     }
+    ]
+   }
+  ]
+ },
+ "faults": {
+  "down": [
+   "get_purchase_order"
+  ]
+ },
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-145",
+  "invoice_number": "PRM-1140",
+  "reason_codes": [
+   "price_mismatch"
+  ]
+ }
+}

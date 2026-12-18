@@ -72,7 +72,12 @@ def _po_total(po: dict[str, Any]) -> float:
     return round(sum(x["qty"] * x["unit_price_inr"] * (1 + x["gst_rate"] / 100) for x in po["lines"]), 2)
 
 
+class NoArgs(BaseModel):
+    pass
+
+
 def build_registry(world: dict[str, Any], policy: Policy | None = None) -> ToolRegistry:
+    policy = policy or load_policy()
     vendors: dict[str, dict[str, Any]] = world["vendors"]
     pos: dict[str, dict[str, Any]] = world["purchase_orders"]
 
@@ -129,6 +134,7 @@ def build_registry(world: dict[str, Any], policy: Policy | None = None) -> ToolR
                     "vendor_id": po["vendor_id"],
                     "date": po["date"],
                     "total_inr": _po_total(po),
+                    "paid_so_far_inr": paid_on_po(world, po["po_number"]),
                 }
             )
         return {"query": a.query, "vendor_id": a.vendor_id, "matches": found[:10]}
@@ -163,6 +169,19 @@ def build_registry(world: dict[str, Any], policy: Policy | None = None) -> ToolR
         mine.sort(key=lambda p: p["paid_on"], reverse=True)
         return {"vendor_id": v["vendor_id"], "payments_on_record": len(mine), "recent": mine[:10]}
 
+    def get_payment_policy(_a: NoArgs) -> dict[str, Any]:
+        pay = policy.payments
+        return {
+            **pay.model_dump(),
+            "duplicate_window_days": policy.duplicates.window_days,
+            "how_the_checker_applies_it": (
+                "Before any payment the checker values the goods received at the PO's own unit prices "
+                f"and GST rates, adds {pay.price_tolerance_pct:g}%, subtracts what was already paid on the "
+                "PO and refuses a payment above that. A billed price within the tolerance is not a price "
+                "mismatch."
+            ),
+        }
+
     read = [
         Tool(
             "search_vendors",
@@ -191,7 +210,8 @@ def build_registry(world: dict[str, Any], policy: Policy | None = None) -> ToolR
         ),
         Tool(
             "search_purchase_orders",
-            "Find POs by a loose PO number and/or supplier.",
+            "Find POs by a loose PO number and/or supplier: number, date, total and amount already paid "
+            "(no line detail).",
             SearchPoArgs,
             search_purchase_orders,
         ),
@@ -214,4 +234,13 @@ def build_registry(world: dict[str, Any], policy: Policy | None = None) -> ToolR
             get_payment_history,
         ),
     ]
-    return ToolRegistry(read + write_tools(world, policy or load_policy()))
+    read.append(
+        Tool(
+            "get_payment_policy",
+            "The finance policy numbers: price tolerance, approval limits, duplicate window, and how the "
+            "checker uses them.",
+            NoArgs,
+            get_payment_policy,
+        )
+    )
+    return ToolRegistry(read + write_tools(world, policy))

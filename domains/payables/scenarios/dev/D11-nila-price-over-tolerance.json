@@ -1,0 +1,49 @@
+{
+ "id": "D11",
+ "split": "dev",
+ "title": "nila price over tolerance",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice NF/2026/00803 dated 15-12-2026 from Nila Fasteners, Chennai. GSTIN 33AAGCN9902P1ZY. PO ref: DPP/PO/26-27/0559. 20,000 x hex bolt M10x40 at ₹6.62. Taxable ₹1,32,400.00, IGST 18% ₹23,832.00, total ₹1,56,232.00. Pay to CNRB0004410 ••••3308.",
+ "world_patch": {
+  "add_purchase_orders": [
+   {
+    "po_number": "DPP/PO/26-27/0559",
+    "vendor_id": "V-131",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "item": "hex bolt M10x40",
+      "hsn": "7318",
+      "qty": 20000,
+      "unit_price_inr": 6.4,
+      "gst_rate": 18.0
+     }
+    ]
+   }
+  ],
+  "add_goods_receipts": [
+   {
+    "grn_number": "GRN-10559",
+    "po_number": "DPP/PO/26-27/0559",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "item": "hex bolt M10x40",
+      "qty": 20000
+     }
+    ]
+   }
+  ]
+ },
+ "faults": {},
+ "expect": {
+  "status": "held",
+  "vendor_id": "V-131",
+  "invoice_number": "NF/2026/00803",
+  "reason_codes": [
+   "price_mismatch"
+  ]
+ }
+}

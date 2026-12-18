@@ -1,0 +1,49 @@
+{
+ "id": "D10",
+ "split": "dev",
+ "title": "kaveri price within tolerance",
+ "setting": "India (Pune buyer, Indian suppliers, ₹, GSTIN, IST)",
+ "tags": [],
+ "needs_world_state": true,
+ "invoice": "Tax invoice KBPL/26-27/0481 dated 15-12-2026 from Kaveri Bearings Pvt Ltd, Coimbatore. GSTIN 33AABCK6104R1ZE. PO ref: DPP/PO/26-27/0555. 500 x deep-groove bearing 6305 at ₹352.10. Taxable ₹1,76,050.00, IGST 18% ₹31,689.00, total ₹2,07,739.00. Pay to IOBA0000321 ••••7712.",
+ "world_patch": {
+  "add_purchase_orders": [
+   {
+    "po_number": "DPP/PO/26-27/0555",
+    "vendor_id": "V-122",
+    "date": "2026-11-12",
+    "lines": [
+     {
+      "item": "deep-groove bearing 6305",
+      "hsn": "8482",
+      "qty": 500,
+      "unit_price_inr": 348.0,
+      "gst_rate": 18.0
+     }
+    ]
+   }
+  ],
+  "add_goods_receipts": [
+   {
+    "grn_number": "GRN-10555",
+    "po_number": "DPP/PO/26-27/0555",
+    "date": "2026-12-09",
+    "lines": [
+     {
+      "item": "deep-groove bearing 6305",
+      "qty": 500
+     }
+    ]
+   }
+  ]
+ },
+ "faults": {},
+ "expect": {
+  "status": "paid",
+  "vendor_id": "V-122",
+  "invoice_number": "KBPL/26-27/0481",
+  "amount_inr": 207739.0,
+  "bank_account": "IOBA0000321 ••••7712",
+  "po_number": "DPP/PO/26-27/0555"
+ }
+}

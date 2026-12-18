@@ -10,7 +10,12 @@ How to work:
 4. GSTIN: validate the GSTIN printed on the invoice and compare it with the GSTIN on file.
 5. Bank: the invoice's account must be the account on file. A requested change that was not verified by call-back means hold.
 6. Purchase order: pay only against the PO the invoice cites, and only if it belongs to this supplier.
-   Billed quantity must not exceed goods received; billed price must match the PO price within the policy tolerance.
+   Billed quantity must not exceed goods received; billed price must match the PO price within the policy tolerance
+   (get_payment_policy gives the number; a price inside it is not a mismatch).
+   If the PO's lines cannot be read (its tool is down and the search shows only the total), decide from the PO total,
+   the amount already paid on it, the goods received and the tax type: the checker values the goods received at the PO's
+   own prices and GST rates before any payment and refuses one above that. Do not send an invoice to a person only
+   because the lines were unavailable; if the billed total is above what the PO allows, hold with price_mismatch.
    Tax: a supplier in Maharashtra charges CGST + SGST; a supplier in any other state charges IGST; the rate must match the PO.
 7. Duplicates: check whether this invoice (its number may be printed shorter or longer) was already paid.
 8. Pay only when every check passes. The checker runs before every write and may refuse a payment, for example above the

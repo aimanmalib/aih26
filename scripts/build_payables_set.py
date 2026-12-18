@@ -370,8 +370,8 @@ def scenario_file(sc: dict[str, Any], world_patch: dict[str, Any]) -> dict[str, 
 def build() -> None:
     pos, grns, pays = history()
     for sc in S:
-        if sc["v"] is None or "po" not in sc:
-            continue
+        if sc["v"] is None or "po" not in sc or sc.get("own_po"):
+            continue  # own_po: the PO travels in the scenario's patch, so world.json (frozen) stays the same
         po, grn = scenario_po(sc)
         pos.append(po)
         if grn:
@@ -405,6 +405,11 @@ def build() -> None:
     examples = []
     for sc in S:
         patch = dict(sc.get("patch", {}))
+        if sc.get("own_po"):
+            po, grn = scenario_po(sc)
+            patch["add_purchase_orders"] = [po]
+            if grn:
+                patch["add_goods_receipts"] = [grn]
         if "dup_as" in sc:
             patch["add_payments"] = [
                 {
