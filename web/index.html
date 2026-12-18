@@ -88,6 +88,27 @@
     </section>
   </section>
 
+  <!-- Screens from real runs on this page (scripts/frame_shots.py); light or dark follows the visitor's device. -->
+  <section class="shown" aria-labelledby="shown-title">
+    <h2 id="shown-title" data-i18n="shown.title">The same check, on a phone and at a desk</h2>
+    <p class="section-lede" data-i18n="shown.lede">Screens from real runs pressed on this page: the Shree Forgings invoice, held because its bank details changed without a call-back. Light or dark follows your device.</p>
+    <div class="devices">
+      <figure class="browser">
+        <div class="browser-bar"><span class="address" id="address"></span></div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/shots/desktop-dark.jpg?v=__V__">
+          <img src="/shots/desktop-light.jpg?v=__V__" width="1280" height="800" loading="lazy" decoding="async" data-i18n-attr="alt:shown.desktop_alt" alt="Desktop screen after a real run: the Shree Forgings invoice on the left, the planner's numbered checks on the right.">
+        </picture>
+      </figure>
+      <figure class="phone">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/shots/phone-dark.jpg?v=__V__">
+          <img src="/shots/phone-light.jpg?v=__V__" width="390" height="664" loading="lazy" decoding="async" data-i18n-attr="alt:shown.phone_alt" alt="Phone screen after a real run: the decision reads Hold, bank details changed without a call-back, and the verifier confirmed it.">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
   <section class="proof" aria-labelledby="proof-title">
     <h2 id="proof-title" data-i18n="proof.title">Measured so far</h2>
     <p class="section-lede" data-i18n="proof.lede">Every figure here is copied from the test results file in the source code. Nothing on this page is typed in by hand, and the numbers stay as measured.</p>

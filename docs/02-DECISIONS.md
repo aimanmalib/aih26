@@ -206,3 +206,17 @@ The tool switch is now covered by an API test that runs a scripted purchase-orde
 not actually fail and hand over to its fallback.
 
 **Undo:** revert the commit; the page falls back to the raw TEST-RESULTS text for any key it lacks.
+
+## D14 — Device frames show screens from real runs on the live page (18 Dec 2026)
+
+A new section between the run area and the measured tables shows the product in a CSS phone frame laid over a CSS browser
+frame. The pictures are not drawn: `scripts/frame_shots.py` presses one example on the live page twice (WebKit with the iPhone 13
+profile, and WebKit at 1280 × 800), captures each finished run in light and then dark colour scheme, and saves JPEGs at no more
+than 150 KB each in `web/shots/`, with `shots.json` recording the decision, verifier line, tool calls, seconds and cost the page
+showed, the time and the host. `<picture>` picks the dark file when the visitor's device is dark; the address bar in the browser
+frame is read from `shots.json`. Below 760 px the phone comes first at full height and the browser frame follows it at full
+width. A test fails if a shot listed in `shots.json` is missing, over 150 KB, not used by the page, or does not load and follow
+dark mode in WebKit iPhone 13 and at 320 px.
+
+**Undo:** revert the commit; the section and `web/shots/` go away together. Re-take the screens after any visible change to the
+run area with `uv run python -m scripts.frame_shots <public url> web/shots` (two model runs).

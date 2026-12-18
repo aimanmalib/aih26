@@ -341,6 +341,7 @@ async function init() {
   $("input").maxLength = meta.max_input_chars;
   page = await import(`./page.js?v=${VERSION}`);
   await page.loadResults(VERSION);
+  page.showShotsHost($("address"), VERSION);
   await loadLang(lang);
   renderExamples();
   $("input").addEventListener("input", updateCount);

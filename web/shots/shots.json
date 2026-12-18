@@ -1,0 +1,27 @@
+{
+  "url": "https://vouch.sasateguh.com/",
+  "example": "Shree Forgings",
+  "taken": "2026-12-18T09:17:58+00:00",
+  "phone": {
+    "decision": "Hold: bank details changed without a call-back",
+    "check": "The verifier confirmed this decision before it was kept.",
+    "tools": "14",
+    "secs": "38.1",
+    "cost": "$0.2304",
+    "status": "Run status: done"
+  },
+  "desktop": {
+    "decision": "Hold: bank details changed without a call-back",
+    "check": "The verifier confirmed this decision before it was kept.",
+    "tools": "15",
+    "secs": "39.0",
+    "cost": "$0.2347",
+    "status": "Run status: done"
+  },
+  "files": {
+    "phone-light.jpg": 123490,
+    "phone-dark.jpg": 116578,
+    "desktop-light.jpg": 142925,
+    "desktop-dark.jpg": 142901
+  }
+}

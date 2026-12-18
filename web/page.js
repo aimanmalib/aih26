@@ -85,6 +85,14 @@ export function renderUnitCost(node, t) {
   node.textContent = t("proof.unit_cost", { range, runs: u.runs });
 }
 
+// The browser frame's address bar names the host the screens were taken on (web/shots/shots.json).
+export async function showShotsHost(node, version) {
+  const res = await fetch(`/shots/shots.json?v=${version}`).catch(() => null);
+  if (!res?.ok) return;
+  const { url } = await res.json();
+  if (url) node.textContent = new URL(url).host;
+}
+
 export function renderVideo(section, link, url) {
   section.hidden = !url;
   if (url) link.href = url;

@@ -132,5 +132,9 @@
   "faq.4.a": "That tool fails for your run only. The agent falls back to searching purchase orders, or holds the invoice if it cannot match it. The trace marks the failure and what it did next.",
   "faq.5.q": "What can it not do yet?",
   "faq.5.a": "It reads invoice text, not PDFs or scans. It is not connected to a real bank or accounting system. The page shares one memory between visitors and it starts empty when the service restarts. Runs per visitor and per day are limited because each run costs real model time.",
-  "proof.unit_cost": "Model cost per checked invoice on this page: {range}, over {runs} measured runs."
+  "proof.unit_cost": "Model cost per checked invoice on this page: {range}, over {runs} measured runs.",
+  "shown.title": "The same check, on a phone and at a desk",
+  "shown.lede": "Screens from real runs pressed on this page: the Shree Forgings invoice, held because its bank details changed without a call-back. Light or dark follows your device.",
+  "shown.desktop_alt": "Desktop screen after a real run: the Shree Forgings invoice on the left, the planner's numbered checks on the right.",
+  "shown.phone_alt": "Phone screen after a real run: the decision reads Hold, bank details changed without a call-back, and the verifier confirmed it."
 }
