@@ -8,7 +8,8 @@ It checks, in order, and exits 1 on the first kind of mismatch it reports:
    decisions the run wrote, and for the no-tools baseline the decision is read again from the logged answer;
 3. the score-card tables in docs/TEST-RESULTS.md are exactly what the logs give;
 4. web/results.json (what the page shows) is exactly what docs/TEST-RESULTS.md gives;
-5. every figure in the README sections named in config/verify.toml appears in docs/TEST-RESULTS.md.
+5. every figure in the README sections named in config/verify.toml appears in docs/TEST-RESULTS.md;
+6. the 'Pay only if' line in each document named in config/verify.toml [pay_rule] matches policy.toml.
 No model is called: the runs are replayed from what they recorded, not run again.
 """
 
@@ -21,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from domains.payables.scorer import decision_from_answer, digest, load_scenarios, scenario_files, score
-from scripts import page_results, scorecard
+from scripts import page_results, pay_rule, scorecard
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "verify.toml"
@@ -81,6 +82,11 @@ def section_text(markdown: str, heading: str) -> str:
     return rest[: end.start()] if end else rest
 
 
+def section_figures_text(file: str, heading: str) -> str:
+    """A configured section without the 'Pay only if' line (policy numbers, checked against policy.toml)."""
+    return pay_rule.strip(section_text((ROOT / file).read_text(encoding="utf-8"), heading))
+
+
 def figures(text: str) -> list[str]:
     text = re.sub(r"`[^`]*`|\]\([^)\s]*\)", " ", text)  # code spans and link targets name files, not figures
     return _FIGURE.findall(text)
@@ -114,13 +120,14 @@ def main() -> int:
         ),
     ]
     for file, heading in cfg["figure_sections"]:
-        text = section_text((ROOT / file).read_text(encoding="utf-8"), heading)
+        text = section_figures_text(file, heading)
         checks.append(
             (
                 f"{len(figures(text))} figures in {file} '{heading}' come from docs/TEST-RESULTS.md",
                 figure_problems(text, doc, file),
             )
         )
+    checks.append(("the 'Pay only if' line matches domains/payables/policy.toml", pay_rule.problems()))
     failed = 0
     for name, problems in checks:
         print(f"{'FAIL' if problems else 'ok  '}  {name}")

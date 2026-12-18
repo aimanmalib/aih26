@@ -21,6 +21,11 @@ Then it pays, holds or asks a person. Every payment first passes a rule checker 
 re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md). Every design decision and its reason:
 [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
+The rule the checker enforces, in one line (the numbers are read from [`policy.toml`](domains/payables/policy.toml), and
+`make verify` fails if this line and the file disagree):
+
+> Pay only if the supplier is in the vendor master ∧ the invoice GSTIN is valid and is the GSTIN on file ∧ the bank account is the account on file (a requested change counts only once a call-back confirms it) ∧ the amount is within the goods received on that supplier's PO (PO prices with GST, plus 2 %, less earlier payments on that PO) ∧ the same invoice was not paid in the last 365 days ∧ the amount is at most ₹5,00,000 (a supplier's first payment at most ₹1,00,000); a failed check holds the invoice with its reason, and an amount over a limit asks a person.
+
 <p align="center"><img src="docs/images/live-run-hold.png" width="640" alt="A real run on the live page: Vouch holds an invoice that asks to be paid to an unverified new bank account, and the verifier confirms the hold"></p>
 
 How one invoice runs (full diagrams, and why there are three roles: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)):

@@ -432,3 +432,16 @@ without a date would look current when it is not, and a rate typed into several 
 
 **Undo:** change or remove `[cost]`; without it the page falls back to the dollar line and `scripts/scorecard.py` refuses to
 write the tables, so the README figures check (`make verify`) points at every quote to change.
+
+## D27 — The payment rule as one line, rendered from policy.toml and checked by `make verify` (19 Dec 2026)
+
+**Decided:** README, README.ms, ARCHITECTURE and the judges' Q&A quote the checker's rules as one sentence starting "Pay only
+if". The wording (English and Bahasa Melayu) lives in `config/verify.toml` `[pay_rule]`; `scripts/pay_rule.py` fills in the
+approval limit, first-payment limit (Indian digit grouping), price tolerance and duplicate window from
+`domains/payables/policy.toml`, and `make verify` fails when any listed file no longer carries the rendered line word for word.
+The figures check skips that line, since its numbers are policy, not measurements.
+
+**Why:** a reader should see what the checker enforces without opening Python, and a limit a finance lead changes in
+`policy.toml` must not leave an old number in the documents.
+
+**Undo:** remove `[pay_rule]` and the check in `scripts/verify.py`; the documents then quote the rule as ordinary text.

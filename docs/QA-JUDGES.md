@@ -43,9 +43,9 @@ Look: `engine/memory.py:88` (`def recall`), `engine/crew.py:113` (`self.memory.r
 
 ### How does the checker decide?
 
-Before any tool that writes, every rule looks at the tool, its arguments and the records: one rule blocking stops the action,
-and a rule asking for a person holds it. A held action with nobody to approve it is not run, so the model cannot pay its way
-past a rule.
+Pay only if the supplier is in the vendor master ∧ the invoice GSTIN is valid and is the GSTIN on file ∧ the bank account is the account on file (a requested change counts only once a call-back confirms it) ∧ the amount is within the goods received on that supplier's PO (PO prices with GST, plus 2 %, less earlier payments on that PO) ∧ the same invoice was not paid in the last 365 days ∧ the amount is at most ₹5,00,000 (a supplier's first payment at most ₹1,00,000); a failed check holds the invoice with its reason, and an amount over a limit asks a person.
+Every rule runs in code before any tool that writes, and a held action with nobody to approve it is not run, so the
+model cannot pay its way past a rule.
 
 Look: `engine/checker.py:35` (`def check`), `engine/checker.py:50` (`needs approval, not given`),
 `engine/executor.py:67` (`if tool.writes:`).
@@ -93,7 +93,7 @@ Look: `domains/payables/scorer.py:59` (`def score`).
 The 32 held-out files are frozen by SHA-256 and `make verify` fails if one changes. Fixes were tried on new development
 scenarios of the same kind, and the held-out set was then run once more with both results kept (decisions D15 and D19).
 
-Look: `scripts/verify.py:40` (`def manifest_problems`), [TEST-RESULTS.md](TEST-RESULTS.md) scenario index.
+Look: `scripts/verify.py:41` (`def manifest_problems`), [TEST-RESULTS.md](TEST-RESULTS.md) scenario index.
 
 ### What does the verifier see, and why would it not just agree?
 

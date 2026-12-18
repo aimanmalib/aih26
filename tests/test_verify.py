@@ -66,7 +66,7 @@ def test_a_changed_scenario_hash_is_caught(doc: str) -> None:
 
 @pytest.mark.parametrize("file,heading", verify.load_config()["figure_sections"])
 def test_readme_figures_come_from_test_results(file: str, heading: str, doc: str) -> None:
-    text = verify.section_text((verify.ROOT / file).read_text(encoding="utf-8"), heading)
+    text = verify.section_figures_text(file, heading)
     assert verify.figures(text), "the section should quote at least one figure"
     assert verify.figure_problems(text, doc, file) == []
     # A mutant: every quoted figure nudged to a value the document does not have.

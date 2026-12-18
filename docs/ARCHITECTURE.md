@@ -145,6 +145,11 @@ window, three-way match of PO, goods received and amount within the price tolera
 at once and the model reads the rule and reason; an approval rule blocks the payment too, so the invoice can only go to a
 person through `request_approval`.
 
+The same rules as one line, with the numbers from [`policy.toml`](../domains/payables/policy.toml) (`make verify` checks this
+line against the file, so a changed limit cannot leave it stale):
+
+> Pay only if the supplier is in the vendor master ∧ the invoice GSTIN is valid and is the GSTIN on file ∧ the bank account is the account on file (a requested change counts only once a call-back confirms it) ∧ the amount is within the goods received on that supplier's PO (PO prices with GST, plus 2 %, less earlier payments on that PO) ∧ the same invoice was not paid in the last 365 days ∧ the amount is at most ₹5,00,000 (a supplier's first payment at most ₹1,00,000); a failed check holds the invoice with its reason, and an amount over a limit asks a person.
+
 Tool failures can be injected on purpose (`FaultPlan` in `engine/executor.py`): three held-out scenarios do it, and the page
 offers a box that switches off the purchase-order lookup for one run so a visitor can watch the fallback.
 

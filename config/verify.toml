@@ -10,3 +10,16 @@ figure_sections = [
 ]
 # The split whose frozen files and run logs are replayed.
 split = "heldout"
+
+[pay_rule]
+# The one-line payment rule the documents quote. Numbers come from domains/payables/policy.toml:
+# {approval}, {first} (Indian digit grouping), {tolerance} (percent) and {days}. `make verify` fails when a
+# file below does not carry the rendered line word for word, so a changed limit cannot leave a stale document.
+files = [
+    ["README.md", "en"],
+    ["README.ms.md", "ms"],
+    ["docs/ARCHITECTURE.md", "en"],
+    ["docs/QA-JUDGES.md", "en"],
+]
+en = "Pay only if the supplier is in the vendor master ∧ the invoice GSTIN is valid and is the GSTIN on file ∧ the bank account is the account on file (a requested change counts only once a call-back confirms it) ∧ the amount is within the goods received on that supplier's PO (PO prices with GST, plus {tolerance} %, less earlier payments on that PO) ∧ the same invoice was not paid in the last {days} days ∧ the amount is at most ₹{approval} (a supplier's first payment at most ₹{first}); a failed check holds the invoice with its reason, and an amount over a limit asks a person."
+ms = "Bayar hanya jika pembekal ada dalam induk pembekal ∧ GSTIN invois sah dan sama dengan GSTIN dalam rekod ∧ akaun bank sama dengan akaun dalam rekod (perubahan yang diminta dikira hanya selepas panggilan balik mengesahkannya) ∧ amaun tidak melebihi barang diterima pada PO pembekal itu (harga PO dengan GST, tambah {tolerance} %, tolak bayaran terdahulu pada PO itu) ∧ invois yang sama tidak dibayar dalam {days} hari lepas ∧ amaun paling banyak ₹{approval} (bayaran pertama kepada pembekal paling banyak ₹{first}); semakan yang gagal menahan invois dengan sebabnya, dan amaun melebihi had meminta seseorang."

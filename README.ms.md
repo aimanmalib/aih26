@@ -11,6 +11,11 @@ Vouch mengumpul bukti bagi satu invois pembekal: pesanan belian, terimaan barang
 Kemudian ia membayar, menahan atau meminta keputusan seseorang. Setiap bayaran melalui penyemak peraturan yang ditulis dalam kod
 dahulu, dan ejen pengesah yang berasingan menyemak semula keputusan itu.
 
+Peraturan yang dikuatkuasakan penyemak, dalam satu baris (nombor dibaca dari [`policy.toml`](domains/payables/policy.toml), dan
+`make verify` gagal jika baris ini dan fail itu berbeza):
+
+> Bayar hanya jika pembekal ada dalam induk pembekal ∧ GSTIN invois sah dan sama dengan GSTIN dalam rekod ∧ akaun bank sama dengan akaun dalam rekod (perubahan yang diminta dikira hanya selepas panggilan balik mengesahkannya) ∧ amaun tidak melebihi barang diterima pada PO pembekal itu (harga PO dengan GST, tambah 2 %, tolak bayaran terdahulu pada PO itu) ∧ invois yang sama tidak dibayar dalam 365 hari lepas ∧ amaun paling banyak ₹5,00,000 (bayaran pertama kepada pembekal paling banyak ₹1,00,000); semakan yang gagal menahan invois dengan sebabnya, dan amaun melebihi had meminta seseorang.
+
 ## Cuba
 
 Buka <https://vouch.sasateguh.com/>, tekan **Shree Forgings**, kemudian **Check invoice**. Keputusan yang dijangka: **Hold**, kerana
