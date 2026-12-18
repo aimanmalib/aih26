@@ -179,3 +179,18 @@ answer. Three choices came with it:
   taught it can last; the cost is that the page forgets between releases. A volume can be added in `deploy/deploy.sh` later.
 
 **Undo:** set `mode = "single"` in `config/server.toml` (no code change), or revert this commit.
+
+## D12 — The page reads its figures from TEST-RESULTS, names reasons in words, and lets a visitor switch off a tool (18 Dec 2026)
+
+- **Figures.** `scripts/page_results.py` copies the sections listed in `[page] results_sections` of `config/server.toml` from
+  `docs/TEST-RESULTS.md` into `web/results.json`, with each section's closing caveat and a cost-per-invoice range
+  (`unit_cost_section`, `unit_cost_column`). A test fails when the JSON is stale, so the page cannot drift from the only source
+  of numbers. When the score card adds sections (held-out, memory on and off), listing them in config puts them on the page.
+- **Reason titles.** The model ends with `Decision: HOLD — <reason_code>: <detail>`. The decision card shows the code's label
+  from `web/i18n` (English and Malay) and the detail on its own line; an unknown code falls back to the model's text.
+- **Tool switch.** `[page] switchable_tools` lists the tools a visitor may switch off for one run (now the purchase-order
+  lookup, which has a named fallback). The run's fault plan marks it down, so the trace shows the failure and the recovery.
+  Names are checked against the domain at start-up.
+- **Video slot.** `[page] video_url`; empty keeps the section hidden.
+
+**Undo:** empty `switchable_tools` and `results_sections` in config (no code change), or revert the commits.
