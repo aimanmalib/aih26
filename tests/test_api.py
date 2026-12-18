@@ -9,10 +9,23 @@ import pytest
 from fastapi.testclient import TestClient
 
 from api.app import create_app
-from api.limits import RateLimiter
-from api.settings import load_server_config
+from api.limits import RateLimiter, SpendMeter
+from api.settings import ServerConfig, load_server_config
 from engine.config import load_config
+from engine.memory import MemoryStore
 from tests.scripted import Gate, scripted_clients
+
+SHREE = "Tax invoice SF/1187 from Shree Forge, Pune. Pay to YESB0000417 ••••2286. Our new bank account."
+
+
+def no_memory() -> MemoryStore:
+    return MemoryStore(load_config().memory.model_copy(update={"enabled": False}))
+
+
+def make_app(server: ServerConfig | None = None, clients: Any = scripted_clients, **kw: Any) -> TestClient:
+    """The real app with scripted models; memory off unless a store is given, so tests never share notes."""
+    kw.setdefault("memory", no_memory())
+    return TestClient(create_app(server or load_server_config(), load_config(), clients, **kw))
 
 
 def make_client(**overrides: Any) -> TestClient:
@@ -20,8 +33,7 @@ def make_client(**overrides: Any) -> TestClient:
     for key, value in overrides.items():
         section, name = key.split("__")
         setattr(getattr(server, section), name, value)
-    app = create_app(server, load_config(), clients_factory=scripted_clients)  # type: ignore[arg-type]
-    return TestClient(app)
+    return make_app(server)
 
 
 def read_stream(
@@ -51,21 +63,96 @@ def test_health_names_providers_without_calling_them() -> None:
 
 def test_run_streams_every_step_then_the_summary() -> None:
     client = make_client()
-    res = client.post("/api/run", json={"input": "Invoice SF/1187 from Shree Forge, Pune"})
+    res = client.post("/api/run", json={"input": SHREE})
     assert res.status_code == 202
     run_id = res.json()["run_id"]
     events = read_stream(client, res.json()["events"])
     steps = [d for k, d in events if k == "step"]
-    tools = [s["name"] for s in steps if s["kind"] == "tool"]
-    assert tools == ["search_vendors", "get_vendor", "validate_gstin"]
+    tools = [s["name"] for s in steps if s["kind"] == "tool" and s["role"] == "executor"]
+    assert tools == ["search_vendors", "get_vendor", "validate_gstin", "hold_invoice"]
     assert [s["index"] for s in steps] == list(range(len(steps)))
     gstin = next(s for s in steps if s["name"] == "validate_gstin")
     assert gstin["output"]["valid"] is True
     kind, summary = events[-1]
-    assert kind == "end" and summary["status"] == "done" and summary["tool_calls"] == 3
+    assert kind == "end" and summary["status"] == "done"
+    assert summary["tool_calls"] == sum(1 for s in steps if s["kind"] == "tool")
     assert "Decision: HOLD" in summary["answer"]  # raw model text, Markdown included
     stored = client.get(f"/api/runs/{run_id}").json()
     assert stored["finished"] is True and len(stored["trace"]) == len(steps)
+
+
+def test_live_runs_use_three_roles_and_the_verifier_decides() -> None:
+    client = make_client()
+    res = client.post("/api/run", json={"input": SHREE})
+    events = read_stream(client, res.json()["events"])
+    steps = [d for k, d in events if k == "step"]
+    models = [s["role"] for s in steps if s["kind"] == "model"]
+    assert models[0] == "planner" and "executor" in models and models[-1] == "verifier"
+    plan = next(s for s in steps if s["kind"] == "plan")
+    assert plan["role"] == "planner" and len(plan["output"]["steps"]) == 4
+    verifier_tools = {s["name"] for s in steps if s["kind"] == "tool" and s["role"] == "verifier"}
+    assert verifier_tools == {"get_vendor"}  # read-only tools only
+    verdict = next(s for s in steps if s["kind"] == "verdict")
+    assert verdict["name"] == "CONFIRM"
+    summary = events[-1][1]
+    assert summary["mode"] == "crew" and summary["verdict"] == "confirmed" and summary["revisions"] == 0
+
+
+def test_a_rejected_decision_is_undone_and_ends_with_a_person() -> None:
+    client = make_client()
+    res = client.post("/api/run", json={"input": "Tax invoice 1004 from Sharma Auto, Ludhiana."})
+    events = read_stream(client, res.json()["events"])
+    kinds = [d["kind"] for k, d in events if k == "step"]
+    assert kinds.count("verdict") == 2 and "undo" in kinds and "escalate" in kinds
+    summary = events[-1][1]
+    assert summary["verdict"] == "escalated" and summary["revisions"] == 1
+
+
+def test_single_mode_still_runs_one_agent() -> None:
+    client = make_client(agents__mode="single")
+    res = client.post("/api/run", json={"input": SHREE})
+    steps = [d for k, d in read_stream(client, res.json()["events"]) if k == "step"]
+    assert {s["role"] for s in steps if s["kind"] == "model"} == {"executor"}
+    assert not any(s["kind"] in {"plan", "verdict"} for s in steps)
+    assert client.get("/health").json()["mode"] == "single"
+
+
+def test_public_memory_keeps_facts_but_not_free_text(tmp_path: Any) -> None:
+    store = MemoryStore(load_config().memory.model_copy(update={"path": str(tmp_path / "m.json")}))
+    client = make_app(memory=store)
+    first = client.post("/api/run", json={"input": SHREE}).json()
+    read_stream(client, first["events"])
+    notes = store.notes()
+    assert notes and "SF/1187" in notes[0].text and "bank_change_unverified" in notes[0].text
+    assert "call-back" not in notes[0].text  # the executor's free-text detail stays out of shared memory
+    second = client.post("/api/run", json={"input": SHREE}).json()
+    steps = [d for k, d in read_stream(client, second["events"]) if k == "step"]
+    recall = next(s for s in steps if s["kind"] == "memory" and s["name"] == "recall")
+    assert any("SF/1187" in n["text"] for n in recall["output"])
+
+
+def test_daily_spend_cap_refuses_public_runs_but_not_the_presenter(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AIH26_PRESENTER_TOKEN", "test-token")
+    meter = SpendMeter(per_day_usd=1.0)
+    meter.add(1.0)
+    client = make_app(spend=meter)
+    res = client.post("/api/run", json={"input": "a"})
+    assert res.status_code == 429 and res.json()["detail"]["code"] == "limit_budget"
+    assert int(res.headers["Retry-After"]) > 0
+    ok = client.post("/api/run", json={"input": "a"}, headers={"X-Presenter-Token": "test-token"})
+    assert ok.status_code == 202
+
+
+def test_spend_meter_window_slides() -> None:
+    now = [0.0]
+    meter = SpendMeter(per_day_usd=1.0, clock=lambda: now[0])
+    meter.add(0.6)
+    now[0] = 3600
+    meter.add(0.5)
+    assert meter.check()[0] is False
+    assert meter.check()[1] == 86400 - 3600 + 1  # the first 0.6 leaves the window then
+    now[0] = 86400
+    assert meter.check() == (True, 0) and round(meter.spent(), 2) == 0.5
 
 
 def test_stream_resumes_after_last_event_id() -> None:
@@ -101,7 +188,7 @@ def test_visitor_limit_returns_429_and_presenter_token_skips_it(monkeypatch: pyt
     monkeypatch.setenv("AIH26_PRESENTER_TOKEN", "test-token")
     server = load_server_config()
     limiter = RateLimiter(per_ip_per_hour=1, per_day=100)
-    client = TestClient(create_app(server, load_config(), scripted_clients, limiter))  # type: ignore[arg-type]
+    client = make_app(server, limiter=limiter)
     assert client.post("/api/run", json={"input": "a"}).status_code == 202
     res = client.post("/api/run", json={"input": "a"})
     assert res.status_code == 429
@@ -118,7 +205,7 @@ def test_full_queue_answers_503() -> None:
     server = load_server_config()
     server.runs.max_concurrent = 1
     server.runs.max_queued = 0
-    client = TestClient(create_app(server, load_config(), gate.clients))  # type: ignore[arg-type]
+    client = make_app(server, gate.clients)
     try:
         assert client.post("/api/run", json={"input": "a"}).status_code == 202
         res = client.post("/api/run", json={"input": "b"})

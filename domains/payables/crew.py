@@ -41,13 +41,16 @@ def _escalate(world: dict[str, Any], undone: list[dict[str, Any]], reason: str) 
     )
 
 
-def _notes(world: dict[str, Any], decisions: list[dict[str, Any]], run_id: str) -> list[Note]:
+def _notes(
+    world: dict[str, Any], decisions: list[dict[str, Any]], run_id: str, *, keep_detail: bool = True
+) -> list[Note]:
     vendors = world["vendors"]
     out = []
     for d in decisions:
         v = vendors.get(d.get("vendor_id", ""), {})
         name = v.get("name", "an unknown supplier")
-        why = f" ({d['reason_code']}: {d.get('detail', '')})" if d.get("reason_code") else ""
+        code = d.get("reason_code", "")
+        why = f" ({code}: {d.get('detail', '')})" if code and keep_detail else (f" ({code})" if code else "")
         amount = f" for INR {d['amount_inr']:,.2f}" if d.get("amount_inr") else ""
         text = (
             f"{world.get('as_of', '')}: invoice {d.get('invoice_number') or '?'} from {name} "
@@ -65,7 +68,8 @@ def _notes(world: dict[str, Any], decisions: list[dict[str, Any]], run_id: str) 
     return out
 
 
-def hooks() -> CrewHooks:
+def hooks(*, keep_detail: bool = True) -> CrewHooks:
+    """keep_detail=False drops the free-text reason from memory notes (shared public memory)."""
     return CrewHooks(
         planner_prompt=(HERE / "planner.md").read_text(encoding="utf-8"),
         verifier_prompt=(HERE / "verifier.md").read_text(encoding="utf-8"),
@@ -74,5 +78,5 @@ def hooks() -> CrewHooks:
         undo=_undo,
         redo=_redo,
         escalate=_escalate,
-        notes=_notes,
+        notes=lambda world, decisions, run_id: _notes(world, decisions, run_id, keep_detail=keep_detail),
     )

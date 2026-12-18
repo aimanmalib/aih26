@@ -41,9 +41,9 @@ class Domain:
         made: Checker = build() if build else Checker()
         return made
 
-    def crew_hooks(self) -> CrewHooks:
+    def crew_hooks(self, **options: Any) -> CrewHooks:
         mod = importlib.import_module(f"domains.{self.name}.crew")
-        made: CrewHooks = mod.hooks()
+        made: CrewHooks = mod.hooks(**options)
         return made
 
     def crew(
@@ -52,6 +52,7 @@ class Domain:
         config: AgentConfig,
         clients: list[ModelClient] | dict[str, list[ModelClient]],
         memory: MemoryStore,
+        **hook_options: Any,
     ) -> Crew:
         """Planner, executor and verifier over this domain's tools, for one world."""
         return Crew(
@@ -59,7 +60,7 @@ class Domain:
             clients=clients,
             registry=self.registry(world),
             executor_prompt=self.system_prompt,
-            hooks=self.crew_hooks(),
+            hooks=self.crew_hooks(**hook_options),
             memory=memory,
             checker=self.checker(),
         )

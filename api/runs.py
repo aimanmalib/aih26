@@ -10,16 +10,19 @@ from collections import OrderedDict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from domains import Domain
 from engine.config import AgentConfig
-from engine.loop import Agent
+from engine.crew import CrewResult
+from engine.loop import Agent, RunResult
+from engine.memory import MemoryStore
 from engine.model_client import ModelClient
 from engine.trace import Step
 
 ClientsFactory = Callable[[], list[ModelClient]]
 FINAL = "final"
+Mode = Literal["crew", "single"]
 
 
 def step_json(step: Step) -> dict[str, Any]:
@@ -39,6 +42,10 @@ class RunRecord:
     seconds: float = 0.0
     cost_usd: float = 0.0
     tool_calls: int = 0
+    mode: str = "single"
+    verdict: str = ""  # crew only: confirmed | escalated | skipped
+    revisions: int = 0  # crew only: decisions the verifier sent back
+    plan_revisions: int = 0
     steps: list[dict[str, Any]] = field(default_factory=list)
     finished: threading.Event = field(default_factory=threading.Event)
 
@@ -50,6 +57,10 @@ class RunRecord:
             "seconds": round(self.seconds, 3),
             "cost_usd": self.cost_usd,
             "tool_calls": self.tool_calls,
+            "mode": self.mode,
+            "verdict": self.verdict,
+            "revisions": self.revisions,
+            "plan_revisions": self.plan_revisions,
             "steps": len(self.steps),
             "finished": self.finished.is_set(),
         }
@@ -69,12 +80,21 @@ class RunStore:
         max_concurrent: int,
         max_queued: int,
         keep_last: int,
+        mode: Mode = "single",
+        memory: MemoryStore | None = None,
+        keep_detail: bool = True,
+        on_cost: Callable[[float], None] | None = None,
     ) -> None:
         self.agent_config = agent_config
         self.domain = domain
         self.clients_factory = clients_factory
         self.max_open = max_concurrent + max_queued
         self.keep_last = keep_last
+        self.mode = mode
+        off = agent_config.memory.model_copy(update={"enabled": False})
+        self.memory = memory or MemoryStore(off)
+        self.keep_detail = keep_detail
+        self.on_cost = on_cost
         self._pool = ThreadPoolExecutor(max_workers=max_concurrent, thread_name_prefix="run")
         self._runs: OrderedDict[str, RunRecord] = OrderedDict()
         self._lock = threading.Lock()
@@ -91,7 +111,7 @@ class RunStore:
         with self._lock:
             if sum(1 for r in self._runs.values() if not r.finished.is_set()) >= self.max_open:
                 raise Busy()
-            rec = RunRecord(run_id=uuid.uuid4().hex[:12], task=task)
+            rec = RunRecord(run_id=uuid.uuid4().hex[:12], task=task, mode=self.mode)
             self._runs[rec.run_id] = rec
             self._trim()
         self._pool.submit(self._execute, rec)
@@ -102,28 +122,36 @@ class RunStore:
         for k in done[: max(0, len(self._runs) - self.keep_last)]:
             del self._runs[k]
 
+    def _run(self, rec: RunRecord) -> RunResult:
+        world = self.domain.new_world()
+        listener = lambda s: rec.steps.append(step_json(s))  # noqa: E731
+        if self.mode == "crew":
+            crew = self.domain.crew(
+                world, self.agent_config, self.clients_factory(), self.memory, keep_detail=self.keep_detail
+            )
+            return crew.run(rec.task, state=world, listener=listener, run_id=rec.run_id)
+        agent = Agent(
+            config=self.agent_config,
+            clients=self.clients_factory(),
+            registry=self.domain.registry(world),
+            system_prompt=self.domain.system_prompt,
+            checker=self.domain.checker(),
+        )
+        return agent.run(rec.task, state=world, listener=listener, run_id=rec.run_id)
+
     def _execute(self, rec: RunRecord) -> None:
         rec.status = "running"
         try:
-            world = self.domain.new_world()
-            agent = Agent(
-                config=self.agent_config,
-                clients=self.clients_factory(),
-                registry=self.domain.registry(world),
-                system_prompt=self.domain.system_prompt,
-                checker=self.domain.checker(),
-            )
-            result = agent.run(
-                rec.task,
-                state=world,
-                listener=lambda s: rec.steps.append(step_json(s)),
-                run_id=rec.run_id,
-            )
+            result = self._run(rec)
             rec.answer = result.answer
             rec.seconds = result.seconds
             rec.cost_usd = result.cost_usd
             rec.tool_calls = result.tool_calls
             rec.status = result.status
+            if isinstance(result, CrewResult):
+                rec.verdict = result.verdict
+                rec.revisions = result.revisions
+                rec.plan_revisions = result.plan_revisions
         except Exception as err:  # a bug must still end the run visibly, never hang the stream
             rec.steps.append(
                 {
@@ -136,6 +164,8 @@ class RunStore:
             )
             rec.status = "error"
         finally:
+            if self.on_cost:
+                self.on_cost(sum(float(st.get("cost_usd") or 0) for st in rec.steps))
             rec.finished.set()
 
     def shutdown(self) -> None:

@@ -18,12 +18,13 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from api.limits import RateLimiter
+from api.limits import RateLimiter, SpendMeter
 from api.runs import Busy, ClientsFactory, RunStore
 from api.settings import RateLimitSection, ServerConfig, load_server_config
 from domains import load_domain
 from engine.config import AgentConfig, load_config
 from engine.factory import build_clients
+from engine.memory import MemoryStore
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 
@@ -61,6 +62,8 @@ def create_app(
     agent: AgentConfig | None = None,
     clients_factory: ClientsFactory | None = None,
     limiter: RateLimiter | None = None,
+    spend: SpendMeter | None = None,
+    memory: MemoryStore | None = None,
 ) -> FastAPI:
     server = server or load_server_config()
     agent = agent or load_config()
@@ -69,6 +72,11 @@ def create_app(
     domain = load_domain(server.server.domain)
     rl = server.rate_limit
     limiter = limiter or RateLimiter(rl.runs_per_ip_per_hour, rl.runs_per_day)
+    meter = spend or SpendMeter(rl.daily_cost_usd)
+    ag = server.agents
+    memory = memory or MemoryStore(
+        agent.memory.model_copy(update={"enabled": ag.memory, "path": ag.memory_path})
+    )
     store = RunStore(
         agent,
         domain,
@@ -76,6 +84,10 @@ def create_app(
         max_concurrent=server.runs.max_concurrent,
         max_queued=server.runs.max_queued,
         keep_last=server.runs.keep_last,
+        mode=ag.mode,
+        memory=memory,
+        keep_detail=ag.memory_keeps_detail,
+        on_cost=meter.add,
     )
     presenter_token = os.environ.get(rl.presenter_token_env, "")
 
@@ -93,6 +105,7 @@ def create_app(
             "ok": True,
             "domain": domain.name,
             "providers": [p.name for p in agent_cfg.providers],
+            "mode": ag.mode,
             "open_runs": store.open_runs(),
         }
 
@@ -102,6 +115,7 @@ def create_app(
             "domain": domain.name,
             "examples": domain.examples,
             "max_input_chars": server.runs.max_input_chars,
+            "mode": ag.mode,
             "providers": [p.name for p in agent_cfg.providers],
         }
 
@@ -114,6 +128,13 @@ def create_app(
             raise HTTPException(400, detail={"code": "too_long", "max": server.runs.max_input_chars})
         token = request.headers.get(rl.presenter_header, "")
         if not (presenter_token and token == presenter_token):
+            within, wait = meter.check()
+            if not within:
+                return JSONResponse(
+                    {"detail": {"code": "limit_budget", "retry_after": wait}},
+                    status_code=429,
+                    headers={"Retry-After": str(wait)},
+                )
             ok, reason, retry = limiter.take(client_ip(request, rl))
             if not ok:
                 return JSONResponse(

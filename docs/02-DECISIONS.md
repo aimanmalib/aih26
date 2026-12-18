@@ -160,3 +160,22 @@ tests: `tests/test_crew.py` (limit after a payment) and `tests/test_memory_autor
 
 **Why:** the verifier is the guarantee; a limit must not be a way around it. **Undo:** revert the `status != "done"` block in
 `engine/crew.py`.
+
+## D11 — The public page runs the crew, with a spend cap and fact-only shared memory (18 Dec 2026)
+
+Every run started from the page now goes through planner, executor and verifier (`config/server.toml` `[agents] mode = "crew"`;
+`"single"` keeps the old one-agent path). The page groups the trace by role, shows the plan, the verdict, any undo and the
+hand-over to a person; when the verifier does not confirm, the card says a person decides instead of repeating the executor's
+answer. Three choices came with it:
+
+- **Spend cap.** A crew run costs about 2-3x a single agent (docs/TEST-RESULTS.md) and the key is shared, so public runs now stop
+  when the model spend of the last 24 hours reaches `daily_cost_usd` (429, code `limit_budget`), and the daily run total dropped
+  from 300 to 120. The presenter token skips both, as before, but its spend still counts.
+- **Shared memory keeps facts only.** All visitors share one memory file (`state/memory-web.json` in the container). A note
+  written from the page keeps supplier, invoice number, outcome, amount and reason code, and drops the free-text detail
+  (`memory_keeps_detail = false`), so one visitor's invoice text never shows up in another visitor's trace. The scenario runner
+  and inbox mode keep the detail.
+- **No volume.** Memory lives in the container and starts empty after a deploy. That limits how long anything a visitor
+  taught it can last; the cost is that the page forgets between releases. A volume can be added in `deploy/deploy.sh` later.
+
+**Undo:** set `mode = "single"` in `config/server.toml` (no code change), or revert this commit.

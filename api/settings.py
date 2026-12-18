@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tomllib
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field, IPvAnyNetwork
 
@@ -27,9 +28,17 @@ class RunsSection(BaseModel):
     sse_keepalive_s: float = Field(gt=0)
 
 
+class AgentsSection(BaseModel):
+    mode: Literal["crew", "single"]
+    memory: bool
+    memory_path: str
+    memory_keeps_detail: bool
+
+
 class RateLimitSection(BaseModel):
     runs_per_ip_per_hour: int = Field(gt=0)
     runs_per_day: int = Field(gt=0)
+    daily_cost_usd: float = Field(gt=0)
     presenter_header: str
     presenter_token_env: str
     peer_ip_header: str
@@ -40,6 +49,7 @@ class RateLimitSection(BaseModel):
 class ServerConfig(BaseModel):
     server: ServerSection
     runs: RunsSection
+    agents: AgentsSection
     rate_limit: RateLimitSection
 
 

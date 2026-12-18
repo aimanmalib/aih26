@@ -22,6 +22,13 @@ def hold_script() -> list[ModelReply]:
         call("search_vendors", text=PLAN, query="Shree Forge Pune"),
         call("get_vendor", vendor_id="V-117"),
         call("validate_gstin", gstin="27AAFCS7315M1ZY"),
+        call(
+            "hold_invoice",
+            vendor_id="V-117",
+            invoice_number="SF/1187",
+            reason_code="bank_change_unverified",
+            detail="Invoice asks for a new account that was not confirmed by call-back.",
+        ),
         say(ANSWER),
     ]
 
@@ -39,16 +46,59 @@ def pay_script() -> list[ModelReply]:
         call("search_vendors", text=PLAN, query="Kaveri Bearings"),
         call("get_vendor", vendor_id="V-122"),
         call("validate_gstin", gstin="33AABCK6104R1ZE"),
+        call(
+            "schedule_payment",
+            vendor_id="V-122",
+            invoice_number="KBPL/26-27/0418",
+            po_number="DPP/PO/26-27/0425",
+            invoice_gstin="33AABCK6104R1ZE",
+            amount_inr=100064.0,
+            bank_account="IOBA0000321 ••••7712",
+        ),
         say(PAY_ANSWER),
     ]
 
 
+PLANNER_SAYS = (
+    "1. Find the supplier on file\n2. Validate the GSTIN\n3. Compare the bank account\n4. Record the decision"
+)
+
+
+def verifier_script(confirm: bool) -> list[ModelReply]:
+    verdict = (
+        "Verdict: CONFIRM — the records support the decision"
+        if confirm
+        else "Verdict: REJECT — the bank account on the invoice was never compared with the one on file"
+    )
+    return [call("get_vendor", vendor_id="V-117"), say(verdict)]
+
+
+def _role(first: str) -> str:
+    if "Tools the executor can use:" in first:
+        return "planner"
+    if "Decision staged by the executor" in first:
+        return "verifier"
+    return "executor"
+
+
 def scripted_clients() -> list[FakeClient]:
-    """The HOLD script by default; the PAY script when the invoice is from Kaveri Bearings."""
+    """One client for every role, answering by the brief it gets.
+
+    Executor: the HOLD script, or the PAY script for Kaveri Bearings. Verifier: confirms, except for Sharma
+    Auto, where it rejects every time so the task ends with a person. Planner: a four-step plan. In single
+    mode only the executor branch is used.
+    """
 
     def reply(messages: Sequence[Message]) -> ModelReply:
-        script = pay_script() if "Kaveri" in messages[0].text else hold_script()
+        first = messages[0].text
+        role = _role(first)
         turn = sum(1 for m in messages if m.role == "assistant")
+        if role == "planner":
+            return say(PLANNER_SAYS)
+        if role == "verifier":
+            script = verifier_script(confirm="Sharma" not in first)
+        else:
+            script = pay_script() if "Kaveri" in first else hold_script()
         return script[min(turn, len(script) - 1)]
 
     return [FakeClient(reply)]

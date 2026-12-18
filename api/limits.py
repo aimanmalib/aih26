@@ -36,3 +36,41 @@ class RateLimiter:
             mine.append(now)
             self._all.append(now)
             return True, "", 0
+
+
+class SpendMeter:
+    """Model spend over the last 24 hours; public runs stop once it reaches the configured amount."""
+
+    def __init__(self, per_day_usd: float, clock: Callable[[], float] = time.time) -> None:
+        self.per_day_usd = per_day_usd
+        self.clock = clock
+        self._spent: deque[tuple[float, float]] = deque()
+        self._lock = threading.Lock()
+
+    def _drop_old(self, now: float) -> None:
+        while self._spent and now - self._spent[0][0] >= DAY:
+            self._spent.popleft()
+
+    def add(self, cost_usd: float) -> None:
+        with self._lock:
+            self._spent.append((self.clock(), cost_usd))
+
+    def spent(self) -> float:
+        with self._lock:
+            self._drop_old(self.clock())
+            return sum(c for _, c in self._spent)
+
+    def check(self) -> tuple[bool, int]:
+        """(allowed, retry_after_seconds): refused while the last 24 hours reach the cap."""
+        now = self.clock()
+        with self._lock:
+            self._drop_old(now)
+            total = sum(c for _, c in self._spent)
+            if total < self.per_day_usd:
+                return True, 0
+            # wait until enough of the oldest spend leaves the window
+            for at, cost in self._spent:
+                total -= cost
+                if total < self.per_day_usd:
+                    return False, int(DAY - (now - at)) + 1
+            return False, int(DAY)
