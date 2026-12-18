@@ -329,7 +329,7 @@ def render_script(
 
 
 def link_second(timeline: list[dict[str, Any]], line_id: str) -> int:
-    """Whole second a video deep link should use to land on a narration line, never inside the previous beat."""
+    """Whole second a deep link uses to land on a narration line, never inside the previous beat."""
     for beat in timeline:
         for ln in beat["lines"]:
             if ln["id"] == line_id:

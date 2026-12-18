@@ -67,7 +67,7 @@ def test_every_voice_line_is_placed_once_in_the_edit() -> None:
             assert beat["badge"] in {"live", "fast"} and "badge_" + beat["badge"] in edit["cards"]
 
 
-# Which narration lines each README domain row points at. The seconds come from video/timeline.json, so a recut
+# Which narration lines each README domain row points at. Seconds come from video/timeline.json, so a recut
 # of the video that moves a line turns this test red until the README links are regenerated.
 README_VIDEO_LINES = {
     "Guardrails": ["open", "verify"],
@@ -95,8 +95,15 @@ def test_readme_video_links_land_on_the_named_lines() -> None:
 def test_link_second_never_lands_in_the_previous_beat() -> None:
     timeline = [
         {"beat": "a", "start": 0.0, "seconds": 6.59, "lines": [{"id": "x", "start": 0.4, "seconds": 5.0}]},
-        {"beat": "b", "start": 6.59, "seconds": 40.0, "lines": [{"id": "y", "start": 6.89, "seconds": 5.0},
-                                                               {"id": "z", "start": 42.59, "seconds": 5.0}]},
+        {
+            "beat": "b",
+            "start": 6.59,
+            "seconds": 40.0,
+            "lines": [
+                {"id": "y", "start": 6.89, "seconds": 5.0},
+                {"id": "z", "start": 42.59, "seconds": 5.0},
+            ],
+        },
     ]
     assert compose.link_second(timeline, "y") == 7
     assert compose.link_second(timeline, "z") == 42
