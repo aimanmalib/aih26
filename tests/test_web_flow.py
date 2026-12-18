@@ -223,7 +223,8 @@ def test_flow_webkit_iphone_13(base_url: str) -> None:
         run_flow(page, base_url)
         out = os.environ.get("AUTOPILOT_BUKTI_DIR")
         if out:
-            page.screenshot(path=os.path.join(out, "aih26-t3a-iphone13.png"), full_page=True)
+            # The whole page is taller than the 32767 px WebKit can capture; the first screen is the evidence.
+            page.screenshot(path=os.path.join(out, "aih26-t3a-iphone13.png"))
         assert errors == []
         browser.close()
 
