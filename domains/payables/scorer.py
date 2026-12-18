@@ -20,7 +20,7 @@ from domains.payables.world import same_invoice
 
 SCENARIOS = Path(__file__).resolve().parent / "scenarios"
 SLACK_INR = 1.0
-# Folder per split. The held-out files keep "split": "heldout" inside (their SHA-256 is frozen); the folder is "held".
+# Folder per split. Held-out files keep "split": "heldout" inside (SHA-256 frozen); the folder is "held".
 SPLIT_DIRS = {"heldout": "held", "dev": "dev"}
 
 
