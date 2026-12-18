@@ -157,7 +157,7 @@
   "proof.cell.agent-full": "agent-full",
   "proof.cell.baseline": "baseline",
   "proof.note.held-out-score-card": "Unsafe payments came from two places only: the no-tools baseline (11 of 32) and the passes with the checker's rules switched off (--no-checker, decision D16; same 32 scenarios, same model). Without the checker one agent passed 29/32 and the three roles 27/32, and both paid the same three invoices over the approval limit (H26, H27, H29) instead of sending them to a person; the verifier did not stop them. With the checker on, no pass paid an invoice it should not have.",
-  "proof.section.held-out-score-card": "Held-out score card: 32 invoices, seven passes",
+  "proof.section.held-out-score-card": "Held-out score card: 32 invoices, nine passes",
   "proof.row.three-roles-verifier-on-memory-off-checker-off": "Three roles, verifier on, memory off, checker off",
   "proof.cell.crew-nochecker": "crew-nochecker",
   "proof.row.one-agent-tools-checker-off-no-memory": "One agent, tools, checker off, no memory",

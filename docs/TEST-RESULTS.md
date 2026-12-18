@@ -151,7 +151,7 @@ the second provider after a retryable error.
 
 Each memory pass started from an empty memory file and ended with 32 notes (`replay/scorecard/memory-1.json`,
 `memory-2.json`). The baseline's tool-failure column only means its guessed decision happened to match; it calls no tools. Total
-model spend for the seven passes: USD 45.40, under the per-pass cap in `config/agent.toml` (`[scorecard] max_total_usd`).
+model spend for the nine passes: USD 56.98, under the per-pass cap in `config/agent.toml` (`[scorecard] max_total_usd`).
 
 ## Development set runs
 
