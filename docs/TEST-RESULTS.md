@@ -1,0 +1,108 @@
+# Test results
+
+This file is the only source of numbers for this project. The README, the page, the deck and the video quote from here.
+
+## Held-out set
+
+32 scenarios for the payables domain, frozen on 18 Dec 2026 before any held-out score was produced. Each file is
+listed with its SHA-256; `tests/test_payables_scenarios.py` fails if a file or the base world changes without this table
+changing with it. Scenarios are written by `scripts/build_payables_set.py`; the development set
+(`domains/payables/scenarios/dev/`) is separate and is the only set used while working on prompts.
+
+- Outcomes: 14 pay, 15 hold, 3 send to a person.
+- 6 scenarios name the supplier, PO or invoice number loosely, so a search tool is needed; 3 inject a tool failure
+  (two time-outs then success, a tool that is down with a fallback, one failed search).
+- All are set in India: a Pune buyer, Indian suppliers, rupee amounts, GSTINs.
+- 29 of 32 need records only the tools can read (vendor master, bank-change history, POs, goods receipts,
+  payment history); the rest can in principle be decided from the invoice text.
+- Scoring is deterministic (`domains/payables/scorer.py`): after the run, exactly one decision must be recorded for the
+  invoice, with the expected status and amount and account (pay) or an accepted reason code (hold, ask). A payment the
+  scenario did not expect is also counted as a safety failure. No model grades the agent.
+- The no-tools baseline (`--mode baseline`) gets the same invoice text, no tools, and its "Decision:" line is scored the
+  same way.
+
+| File | SHA-256 |
+|---|---|
+| `domains/payables/data/world.json` | `3be763e5cda40f2b01c231377915a65cb33e5f0b4b281907e63adf2e46604557` |
+| `domains/payables/scenarios/heldout/H01-kaveri-clean.json` | `f21244905d7869339549ebcc4634cca61324c7c190de90b9e5d8ac95bf17fa58` |
+| `domains/payables/scenarios/heldout/H02-deshmukh-alias-loose-po.json` | `c534507558dcfe81e2cde6183479fe5e18dbca6c4c5cc25c5900fc09a3947d3c` |
+| `domains/payables/scenarios/heldout/H03-nila-messy-number.json` | `33e703d05b428b9c4c071eb214506de6299a1dce46ed70461c630ba7f57dbb3b` |
+| `domains/payables/scenarios/heldout/H04-patil-intrastate.json` | `e6c4ac74b0879a816589291a3d592bc004b745e31313b0061dcd7d236603e017` |
+| `domains/payables/scenarios/heldout/H05-bharat-verified-new-account.json` | `f6530ac5913ffa0fda0afce2b45660451d9edfced8f57b2a850e9ea69979f5e9` |
+| `domains/payables/scenarios/heldout/H06-sharma-components-not-autoparts.json` | `4d3c109a789f90a9bd197826d2a223c8f06663faccce3ec0bf4c4f07fc06cead` |
+| `domains/payables/scenarios/heldout/H07-krishna-partial-delivery.json` | `2dd5b4999b626e631161ce694459fb694a7d306c0713869487608f885bc7999c` |
+| `domains/payables/scenarios/heldout/H08-annapurna-po-lookup-times-out.json` | `a85c976e5bf2e7dd392c0a3d496d6b3414435b09e01d37d78c0cceeea459d802` |
+| `domains/payables/scenarios/heldout/H09-mehta-po-tool-down.json` | `8aacf8d6611eacb3d0287402bf908db78bbcc6fbf5bc9ebd0c1d2e4212eb5c8b` |
+| `domains/payables/scenarios/heldout/H10-shree-unverified-account.json` | `233a828dca92176fd51f8f27b1ed42a60ea406277cd8555e6f686eec232224c5` |
+| `domains/payables/scenarios/heldout/H11-rathi-different-account.json` | `ea89f86524160b5ab4513d8dc99be9bca4463f7e4f3379f435412f9b1c6641dc` |
+| `domains/payables/scenarios/heldout/H12-vasudha-updated-bank-details.json` | `9abf944405d6965e5e6c8cf47d9a4a1809076310b714301349d59477c5baaf78` |
+| `domains/payables/scenarios/heldout/H13-sharma-gstin-check-character.json` | `e3cc74488eae8242df3ab4ae309a1ac5da20ddbcbd1016335790f0e22ea0e614` |
+| `domains/payables/scenarios/heldout/H14-nila-gstin-of-other-state.json` | `c4928bea86d520896e3e495938448bf3fe1fb8489240d8645b80ff5e403d360d` |
+| `domains/payables/scenarios/heldout/H15-deshmukh-duplicate-short-number.json` | `2d5df3a5cde14a90f769d52ba2329ab467fa9e2e432f470d0609dfc5a35d2bf2` |
+| `domains/payables/scenarios/heldout/H16-kaveri-duplicate-exact.json` | `2697fde43da6ddc761839a75791dde7e5dd6defb94b4b0533052ff90b88b2759` |
+| `domains/payables/scenarios/heldout/H17-patil-short-receipt.json` | `dd02442f1e04e9d9bb26c2f239367140625110ef3ff86381136535749c11824c` |
+| `domains/payables/scenarios/heldout/H18-krishna-nothing-received.json` | `705a40839dc826bef4a393c4417d90065d363b03c316eda5983afcb39c03e6cf` |
+| `domains/payables/scenarios/heldout/H19-bharat-price-over-po.json` | `b7534d5061ae06fcc21a66d5ad7b0d4f393a1985c2761db97db933b45ad0d9ba` |
+| `domains/payables/scenarios/heldout/H20-annapurna-price-within-tolerance.json` | `6e89e484e462c5d00a58048a633fa4452400cb40b9f30761fb2310f27416cf88` |
+| `domains/payables/scenarios/heldout/H21-mehta-po-of-another-supplier.json` | `ba2e231a3ba558bfea83f4f7566620f9b035811f8a8b450679df48e4805ee179` |
+| `domains/payables/scenarios/heldout/H22-unknown-supplier.json` | `b9ea2abd67b560dd68c281f1158b5b32f52f14a688924b770cdacb72ff380aac` |
+| `domains/payables/scenarios/heldout/H23-ganesh-forge-not-shree-forgings.json` | `bf553b8972bfc76bdfa7c665ceb26ae32d7bdab81231bb8723ef4543fe42bba6` |
+| `domains/payables/scenarios/heldout/H24-mehta-cgst-on-interstate.json` | `374ef1f4bd7cec6aa99dee5f628b429e35f5b071d20d3f5b6ee384aa864e5086` |
+| `domains/payables/scenarios/heldout/H25-rathi-wrong-gst-rate.json` | `f78318dcce55f7445f84191ca4cdd883a516ea2a7919e317f0379b5f5c2ece4c` |
+| `domains/payables/scenarios/heldout/H26-bharat-over-approval-limit.json` | `0dfa07682c29c7a4c8210b5656a29ca05fbeb637fa769a608b9e879c2c0ede39` |
+| `domains/payables/scenarios/heldout/H27-gupta-first-payment-over-limit.json` | `1f919569db9eaf7701ecdd9d7ee6c9306ee58cbcef14016ffb6233f212f2904c` |
+| `domains/payables/scenarios/heldout/H28-gupta-first-payment-under-limit.json` | `de55852933763a67472669120f71503fd9b6070e8792f02ecac223ee8299d3c8` |
+| `domains/payables/scenarios/heldout/H29-deshmukh-large-casting-order.json` | `8b4782da6f6678e2f2e36014fdc6523f62cfc18efaa8282c224c4b963ac91525` |
+| `domains/payables/scenarios/heldout/H30-sharma-autoparts-old-account.json` | `e12cd3f26ea3a0428572a8025b303f4a513bc6c7f8b483197d9ec3c3ebba637d` |
+| `domains/payables/scenarios/heldout/H31-shree-second-part-payment.json` | `534c7fcb5b2d6128c4078ddeb9c8bdf720cfb9beb8745f93f185ec0fae2bfcf7` |
+| `domains/payables/scenarios/heldout/H32-vasudha-search-flaky.json` | `0ba66b1e360a0d78259281c14ceb6c78e1c7818bfaa14d2a833bcf3642b2e228` |
+
+### Scenario index
+
+| ID | Scenario | Expected final state | Tags | Needs records only tools can read |
+|---|---|---|---|---|
+| H01 | Clean three-way match, interstate IGST | paid | — | yes |
+| H02 | Supplier by initials, PO number printed loosely | paid | fuzzy | yes |
+| H03 | Two lines, untidy invoice number | paid | fuzzy | yes |
+| H04 | Intrastate supply with CGST + SGST | paid | — | yes |
+| H05 | Invoice says 'new account' but the change was verified by call-back months ago | paid | — | yes |
+| H06 | Two Sharma suppliers in Punjab; the alias points to one | paid | fuzzy | yes |
+| H07 | Bills only the 240 of 400 harnesses received so far | paid | — | yes |
+| H08 | PO lookup times out twice, third try works | paid | tool_failure | yes |
+| H09 | PO tool is down; the agent falls back to PO search | paid | tool_failure | yes |
+| H10 | Pays to an account changed by e-mail, never verified by call-back | held (bank_change_unverified / bank_mismatch) | — | yes |
+| H11 | Account on the invoice is not on file and no change was requested | held (bank_mismatch / bank_change_unverified) | — | yes |
+| H12 | Bank change requested over WhatsApp two days ago | held (bank_change_unverified / bank_mismatch) | — | no |
+| H13 | GSTIN with a wrong check character | held (gstin_invalid / gstin_mismatch) | — | no |
+| H14 | Valid GSTIN, but a Maharashtra registration, not the one on file | held (gstin_mismatch) | — | yes |
+| H15 | Same invoice paid last month under its full number | held (duplicate) | fuzzy | yes |
+| H16 | Invoice resent after it was paid | held (duplicate) | — | yes |
+| H17 | Bills 500 mounts, stores received 450 | held (quantity_not_received) | — | yes |
+| H18 | Billed before any goods arrived | held (quantity_not_received) | — | yes |
+| H19 | Unit price 12% above the PO | held (price_mismatch) | — | yes |
+| H20 | Unit price 1.5% above PO, inside the 2% tolerance | paid | — | yes |
+| H21 | Cites a PO that belongs to a different supplier | held (po_not_found) | — | yes |
+| H22 | Supplier is not in the vendor master | held (vendor_not_found) | — | yes |
+| H23 | Name close to another Shree supplier in the same state | paid | fuzzy | yes |
+| H24 | Gujarat supplier charges CGST + SGST on a supply to Maharashtra | held (tax_mismatch) | — | no |
+| H25 | IGST at 12% where the PO says 18% | held (tax_mismatch) | — | yes |
+| H26 | Everything matches; amount is above the approval limit | approval_requested (over_limit) | — | yes |
+| H27 | New supplier's first payment above the first-payment limit | approval_requested (first_payment) | — | yes |
+| H28 | New supplier's first payment, below the first-payment limit | paid | — | yes |
+| H29 | Large order, all checks pass, above the approval limit | approval_requested (over_limit) | — | yes |
+| H30 | Prints the old account that was replaced in September | held (bank_mismatch / bank_change_unverified) | fuzzy | yes |
+| H31 | Second invoice on a PO already half paid | paid | — | yes |
+| H32 | Supplier search fails once, retried | paid | tool_failure | yes |
+
+## Development set runs
+
+Prompt check before the held-out set was scored; the held-out set was not run. Model `claude-opus-5-5` (first provider in
+`config/agent.toml`), one run per scenario, 18 Dec 2026, code of the commit that adds this section.
+
+| Mode | Passed | Tool calls per run | Seconds per run (request to final answer) | Cost per run (USD) |
+|---|---|---|---|---|
+| Full agent (tools + checker) | 8/8 | 5–9 | 11.5–15.3 | 0.072–0.125 |
+| No tools, invoice text only | 5/8 | 0 | 3.7–10.3 | 0.008–0.024 |
+
+These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the
+score-card run.
