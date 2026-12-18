@@ -50,10 +50,41 @@ class ProviderSettings(BaseModel):
         return (tokens_in * self.price_in_per_mtok + tokens_out * self.price_out_per_mtok) / 1_000_000
 
 
+class CrewSettings(BaseModel):
+    max_revisions: int = Field(default=1, ge=0)
+    plan_reminder: bool = True
+
+
+class MemorySettings(BaseModel):
+    enabled: bool = True
+    path: str = "state/memory.json"
+    max_notes: int = Field(default=500, gt=0)
+    max_recall: int = Field(default=6, gt=0)
+    min_overlap: int = Field(default=2, gt=0)
+
+    def resolved_path(self) -> Path:
+        p = Path(self.path)
+        return p if p.is_absolute() else ROOT / p
+
+
+class AutorunSettings(BaseModel):
+    inbox: str = "state/inbox"
+    outbox: str = "state/outbox.jsonl"
+    approvals: str = "state/approvals.jsonl"
+    interval_s: float = Field(default=30, gt=0)
+
+    def resolve(self, value: str) -> Path:
+        p = Path(value)
+        return p if p.is_absolute() else ROOT / p
+
+
 class AgentConfig(BaseModel):
     limits: Limits
     tools: ToolSettings
     providers: list[ProviderSettings] = Field(min_length=1)
+    crew: CrewSettings = Field(default_factory=CrewSettings)
+    memory: MemorySettings = Field(default_factory=MemorySettings)
+    autorun: AutorunSettings = Field(default_factory=AutorunSettings)
 
 
 def load_config(path: Path | None = None) -> AgentConfig:

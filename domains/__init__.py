@@ -9,6 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from engine.checker import Checker
+from engine.config import AgentConfig
+from engine.crew import Crew, CrewHooks
+from engine.memory import MemoryStore
+from engine.model_client import ModelClient
 from engine.tools import ToolRegistry
 
 ROOT = Path(__file__).resolve().parent
@@ -36,6 +40,29 @@ class Domain:
         build = getattr(mod, "checker", None)
         made: Checker = build() if build else Checker()
         return made
+
+    def crew_hooks(self) -> CrewHooks:
+        mod = importlib.import_module(f"domains.{self.name}.crew")
+        made: CrewHooks = mod.hooks()
+        return made
+
+    def crew(
+        self,
+        world: dict[str, Any],
+        config: AgentConfig,
+        clients: list[ModelClient] | dict[str, list[ModelClient]],
+        memory: MemoryStore,
+    ) -> Crew:
+        """Planner, executor and verifier over this domain's tools, for one world."""
+        return Crew(
+            config=config,
+            clients=clients,
+            registry=self.registry(world),
+            executor_prompt=self.system_prompt,
+            hooks=self.crew_hooks(),
+            memory=memory,
+            checker=self.checker(),
+        )
 
 
 def load_domain(name: str) -> Domain:

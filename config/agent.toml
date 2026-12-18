@@ -12,6 +12,27 @@ retries = 2               # extra attempts after a tool raises a transient error
 retry_backoff_s = 0.2     # first back-off; doubles each attempt
 max_result_chars = 6000   # tool output is truncated to this before it is shown to the model
 
+# Three roles work each task: a planner (no tools), an executor (all tools) and an independent verifier
+# (read-only tools). A verifier rejection undoes the executor's decision and sends it back with the reason.
+[crew]
+max_revisions = 1         # executor re-tries after a verifier rejection; then the task goes to a person
+plan_reminder = true      # after every tool result the executor sees its current plan and may revise it
+
+# Memory across runs: short notes about earlier decisions, kept in a JSON file under state/.
+[memory]
+enabled = true
+path = "state/memory.json"   # relative to the repository root
+max_notes = 500           # oldest notes are dropped beyond this
+max_recall = 6            # notes shown to the planner per task
+min_overlap = 2           # words a note must share with the task to be recalled
+
+# Self-running mode: task files dropped in the inbox are processed without a person; only approvals wait.
+[autorun]
+inbox = "state/inbox"
+outbox = "state/outbox.jsonl"
+approvals = "state/approvals.jsonl"
+interval_s = 30           # how often the watcher looks at the inbox
+
 # Providers are tried in order. A retryable failure (HTTP 429, 5xx, timeout, connection error, refusal)
 # moves the run to the next provider and the switch is written to the trace.
 [[providers]]

@@ -54,6 +54,13 @@ class ToolRegistry:
     def get(self, name: str) -> Tool | None:
         return self._tools.get(name)
 
+    def tools(self) -> list[Tool]:
+        return list(self._tools.values())
+
+    def read_only(self) -> ToolRegistry:
+        """The same tools without the ones that write (and without fallbacks pointing at writers)."""
+        return ToolRegistry([t for t in self._tools.values() if not t.writes])
+
     def names(self) -> list[str]:
         return list(self._tools)
 

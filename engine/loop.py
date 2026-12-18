@@ -11,7 +11,7 @@ from typing import Literal
 from engine.checker import Checker
 from engine.config import AgentConfig
 from engine.executor import Executor, FaultPlan
-from engine.messages import Message
+from engine.messages import Message, ToolResult
 from engine.model_client import FailoverClient, ModelClient, ProviderError
 from engine.tools import ToolRegistry
 from engine.trace import Listener, Trace
@@ -56,9 +56,13 @@ class Agent:
         enabled_tools: set[str] | None = None,
         listener: Listener | None = None,
         run_id: str | None = None,
+        trace: Trace | None = None,
+        nudge: Callable[[list[ToolResult]], str] | None = None,
     ) -> RunResult:
+        """`trace` lets several roles write one trace; `nudge` adds text after each batch of tool results."""
         lim = self.config.limits
-        trace = Trace(run_id or uuid.uuid4().hex[:12], listener)
+        end_kind = "final" if trace is None else "end"  # a shared trace gets one final step, from its owner
+        trace = trace or Trace(run_id or uuid.uuid4().hex[:12], listener)
         shared: dict[str, object] = state if state is not None else {}
         model = FailoverClient(
             self.clients,
@@ -82,7 +86,13 @@ class Agent:
             secs = self.clock() - start
             if status != "done":
                 trace.add("system", "limit", name=status, output=note)
-            trace.add("system", "final", name=status, output=answer, ms=secs * 1000)
+            trace.add(
+                self.role if end_kind == "end" else "system",
+                end_kind,
+                name=status,
+                output=answer,
+                ms=secs * 1000,
+            )
             return RunResult(trace.run_id, status, answer, trace, secs, shared)
 
         for _ in range(lim.max_steps):
@@ -122,5 +132,5 @@ class Agent:
                 if sum(1 for s in trace.steps if s.kind == "tool") >= lim.max_tool_calls:
                     return finish("max_tool_calls", f"{lim.max_tool_calls} tool calls")
                 results.append(executor.run(call))
-            messages.append(Message(role="user", tool_results=results))
+            messages.append(Message(role="user", tool_results=results, text=nudge(results) if nudge else ""))
         return finish("max_steps", f"{lim.max_steps} model turns")
