@@ -59,7 +59,7 @@ delay and cost.
 
 **Decided:** build *Vouch*, an agent that clears supplier invoices (three-way match, GSTIN check, duplicate and bank-change checks)
 and pays, holds or asks a person, with a code rule checker before every write and a separate verifier agent. The official problem
-statements had not been published when the build started, so the project aligns to the published domain 06 «Safe & Reliable Agentic
+statements had not reached this repository when the build started, so the project aligns to the published domain 06 «Safe & Reliable Agentic
 Systems» (with 03 and 05). Persona and scenarios are set in India (₹, GSTIN, IST). Name and address: Vouch, `vouch.sasateguh.com`.
 
 **Why:** scored against four candidates with weights copied from the official rubric (table in [DESIGN.md](DESIGN.md) §1). Success
@@ -357,8 +357,7 @@ fabricated output. They set no length. One crew run on the live page takes about
 
 ## D22 — Slides and an architecture PDF, both generated from files in the repository (18 Dec 2026)
 
-- The rules ask for any supplementary deck the guidelines name, and the guidelines have not been published, so ten slides
-  are kept ready: the title, one or two slides per judging criterion in the rules' order, a "What's next" slide with known
+- The rules ask for any supplementary deck the guidelines name, so ten slides are kept ready whatever form is asked: the title, one or two slides per judging criterion in the rules' order, a "What's next" slide with known
   limits, and a "Try it" slide. The text lives in `deck/kandungan.json` and is turned into `deck/index.html`,
   `docs/deck.pdf` and `deck/deck.pptx`; every figure on a slide must appear in `README.md` or `docs/TEST-RESULTS.md`, or the
   build stops. The slides use the page's colours (`deck/tema.css` maps the page's tokens) and embed Barlow and IBM Plex
@@ -411,9 +410,10 @@ Agentic Systems, quoted word for word from the official hackathon site, with eac
 human-in-the-loop verification, observability, evaluation harness) mapped to the code, test and video that show it. The words
 «provisional» and «for now» are gone; domains 03 and 05 stay in DESIGN.md as secondary fits.
 
-**Why:** the organisers published six domains and no separate problem statements by this date. Domain 06 matches what Vouch
-does part for part, and a reader should not have to guess which one the project answers.
+**Why:** the organisers released separate problem statements to shortlisted participants on 15 Dec 2026; they have not
+reached this repository (the guidelines PDF in hand carries none), so the project quotes the published domain 06 word for
+word. Domain 06 matches what Vouch does part for part, and a reader should not have to guess which one the project answers.
 
-**Undo:** if the organisers publish separate problem statements, the quoted text in the four places above is replaced by the one
+**Undo:** if the separate problem statements reach this repository, the quoted text in the four places above is replaced by the one
 that fits, quoted word for word; the footer text lives in `web/i18n/{en,ms}.json` (`footer.problem`).
 
