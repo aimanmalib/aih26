@@ -28,6 +28,7 @@ class Note(BaseModel):
     # replaces the older one instead of piling up. Empty = the key and text together are the topic.
     topic: str = ""
     seen: int = 1  # how many runs reached this same fact
+    reason: str = ""  # the decision's reason code, kept apart so the page can name it in words
 
     def same_fact(self) -> str:
         return self.topic or f"{self.key}\n{self.text}"

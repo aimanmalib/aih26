@@ -391,3 +391,13 @@ recorded live runs in the walkthrough video and are computed from `video/timelin
   `max_lines` lines so the code stays readable at 1080p.
 
 **Undo:** delete `docs/QA-JUDGES.md`, `video/tour.*` and the test, and drop the line from `config/verify.toml`.
+
+## D24 — Memory notes keep the reason code in its own field; the page shows the reason in words (18 Dec 2026)
+
+**Decided:** a memory note stores the decision's reason code in `Note.reason` next to its text. The text the planner reads is
+unchanged (the code stays in it, so prompts and scores do not move). The page replaces the code inside the note with the label
+from `web/i18n/{en,ms}.json`; notes saved before this change carry the code only in their text, so the page reads it from there.
+
+**Why:** the live trace showed "… was held (bank_change_unverified)", an internal code, where the decision card already used words.
+
+**Undo:** drop the field and `noteText` in `web/app.js`; old notes load either way (the field defaults to empty).

@@ -64,6 +64,7 @@ def _notes(
                 tags=[t for t in tags if t],
                 run_id=run_id,
                 topic=f"{d.get('vendor_id') or '?'}|{d.get('invoice_number') or '?'}|{d['status']}|{code}",
+                reason=code,
             )
         )
     return out

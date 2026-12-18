@@ -166,7 +166,9 @@ function stepNode(step) {
   if (step.kind === "memory" && step.name === "recall" && step.output?.length) {
     const ul = document.createElement("ul");
     ul.className = "notes";
-    ul.replaceChildren(...step.output.map((n) => Object.assign(document.createElement("li"), { textContent: n.text })));
+    ul.replaceChildren(
+      ...step.output.map((n) => Object.assign(document.createElement("li"), { textContent: noteText(n) })),
+    );
     li.append(ul);
   }
   if ((step.kind === "tool" && step.name !== "update_plan") || step.error) {
@@ -179,6 +181,16 @@ function stepNode(step) {
     li.append(d);
   }
   return li;
+}
+
+// A note ends "(<reason_code>)" or "(<reason_code>: <detail>)"; the page names the reason in words, not the code.
+// Notes written before the code had its own field carry it only in the text, so the text is read for it too.
+function noteText(n) {
+  const code = n.reason || [...n.text.matchAll(/\(([a-z][a-z0-9_]*)[:)]/g)].pop()?.[1];
+  if (!code || !(`reason.${code}` in dict)) return n.text;
+  const at = n.text.lastIndexOf(`(${code}`);
+  if (at < 0) return n.text;
+  return `${n.text.slice(0, at)}(${t(`reason.${code}`)}${n.text.slice(at + code.length + 1)}`;
 }
 
 const ROLES = ["planner", "executor", "verifier"];

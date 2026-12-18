@@ -115,7 +115,7 @@ class Crew:
             "planner",
             "memory",
             name="recall" if self.memory.enabled else "off",
-            output=[{"key": n.key, "text": n.text} for n in recalled],
+            output=[{"key": n.key, "text": n.text, "reason": n.reason} for n in recalled],
         )
         memo = _memory_block(recalled)
 

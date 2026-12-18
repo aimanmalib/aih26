@@ -38,7 +38,7 @@ those notes, so it starts with what was decided before. On this set memory on an
 other, so we claim no score gain from it; the public page keeps only the facts (supplier, invoice, outcome, reason code) so a
 visitor's free text cannot reach other runs.
 
-Look: `engine/memory.py:87` (`def recall`), `engine/crew.py:113` (`self.memory.recall(task)`),
+Look: `engine/memory.py:88` (`def recall`), `engine/crew.py:113` (`self.memory.recall(task)`),
 `domains/payables/crew.py:53` (`keep_detail`).
 
 ### How does the checker decide?

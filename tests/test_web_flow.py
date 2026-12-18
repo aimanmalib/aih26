@@ -234,14 +234,10 @@ def test_flow_webkit_iphone_13(base_url: str) -> None:
         browser.close()
 
 
-def test_one_recalled_note_is_singular(tmp_path: Path) -> None:
-    """The trace said "recalls earlier runs 1 notes": a count of one takes the singular form."""
-    from engine.memory import Note
-
+def run_with_notes(tmp_path: Path, notes: list[Any]) -> list[str]:
+    """Remember the notes, run Shree Forgings at 320 px, return the trace's step names and recalled notes."""
     store = MemoryStore(load_config().memory.model_copy(update={"path": str(tmp_path / "m.json")}))
-    store.remember(
-        [Note(key="vendor:V-117", text="Shree Forge SF/1187 Pune was held earlier", tags=["SF/1187"])]
-    )
+    store.remember(notes)
     port = free_port()
     limiter = RateLimiter(1000, 1000)
     app = create_app(load_server_config(), load_config(), scripted_clients, limiter, memory=store)  # type: ignore[arg-type]
@@ -259,9 +255,48 @@ def test_one_recalled_note_is_singular(tmp_path: Path) -> None:
             page.get_by_role("button", name="Shree Forgings").click()
             page.get_by_role("button", name="Check invoice").click()
             page.wait_for_selector("#result:not([hidden])", timeout=15000)
-            names = page.locator("#steps .step .name").all_inner_texts()
-            assert "1 note" in names and "1 notes" not in names, names
+            shown = page.locator("#steps .step .name").all_inner_texts()
+            shown += page.locator("#steps .notes li").all_inner_texts()
             browser.close()
+            return shown
     finally:
         server.should_exit = True
         thread.join(5)
+
+
+def test_one_recalled_note_is_singular(tmp_path: Path) -> None:
+    """The trace said "recalls earlier runs 1 notes": a count of one takes the singular form."""
+    from engine.memory import Note
+
+    names = run_with_notes(
+        tmp_path,
+        [Note(key="vendor:V-117", text="Shree Forge SF/1187 Pune was held earlier", tags=["SF/1187"])],
+    )
+    assert "1 note" in names and "1 notes" not in names, names
+
+
+def test_recalled_notes_name_the_reason_in_words(tmp_path: Path) -> None:
+    """The live page showed "... was held (bank_change_unverified)": the code is replaced by its label, both
+    for a note that carries the code in its own field and for an older note that has it only in the text."""
+    from engine.memory import Note
+
+    code = "bank_change_unverified"
+    label = json.loads((Path(__file__).parent.parent / "web/i18n/en.json").read_text())[f"reason.{code}"]
+    notes = [
+        Note(
+            key="vendor:V-117",
+            text=f"invoice SF/1187 from Shree Forge was held ({code})",
+            tags=["SF/1187"],
+            reason=code,
+        ),
+        Note(
+            key="vendor:V-117",
+            text=f"invoice SF/1190 from Shree Forge was held ({code}: new IFSC)",
+            tags=["SF/1190"],
+        ),
+    ]
+    shown = run_with_notes(tmp_path, notes)
+    texts = [s for s in shown if "Shree Forge was held" in s]
+    assert len(texts) == 2, shown
+    assert all(code not in s and f"({label}" in s for s in texts), texts
+    assert any(s.endswith(f"({label}: new IFSC)") for s in texts), texts
