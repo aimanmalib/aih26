@@ -30,6 +30,22 @@ Selepas pembaikan keputusan D19 (angka polisi sebagai alat; diuji pada senario p
 peranan dengan memori lulus 32/32. Semua angka:
 [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) (Bahasa Inggeris).
 
+## Cara satu invois diproses
+
+Rajah penuh, dan kenapa ada tiga peranan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (Bahasa Inggeris).
+
+```mermaid
+flowchart LR
+    I[Invois] --> R[Ingat nota<br>larian terdahulu] --> P[Perancang<br>tiada alat, menulis pelan]
+    P --> E[Pelaksana<br>alat akaun belum bayar + update_plan]
+    E -->|schedule_payment, hold_invoice, request_approval| K{Penyemak<br>peraturan dalam kod}
+    K -->|sekat, dengan sebab| E
+    K -->|benar| V[Pengesah<br>alat baca sahaja]
+    V -->|REJECT| E
+    V -->|CONFIRM| D[Bayar, tahan atau tanya orang] --> M[Simpan nota]
+    E -.->|setiap langkah, server-sent events| W[Laman langsung]
+```
+
 ## Had
 
 Belum ada pasukan akaun sebenar yang menggunakan Vouch. Pembekal, GSTIN dan akaun bank adalah rekaan, dan ia tidak memindahkan wang

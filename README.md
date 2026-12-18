@@ -23,6 +23,20 @@ re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md). Every design d
 
 <p align="center"><img src="docs/images/live-run-hold.png" width="640" alt="A real run on the live page: Vouch holds an invoice that asks to be paid to an unverified new bank account, and the verifier confirms the hold"></p>
 
+How one invoice runs (full diagrams, and why there are three roles: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)):
+
+```mermaid
+flowchart LR
+    I[Invoice] --> R[Recall notes<br>from earlier runs] --> P[Planner<br>no tools, writes the plan]
+    P --> E[Executor<br>payables tools + update_plan]
+    E -->|schedule_payment, hold_invoice, request_approval| K{Checker<br>rules in code}
+    K -->|block, with the reason| E
+    K -->|allow| V[Verifier<br>read-only tools]
+    V -->|REJECT| E
+    V -->|CONFIRM| D[Pay, hold or ask a person] --> M[Save notes]
+    E -.->|every step as server-sent events| W[Live page]
+```
+
 ## Judge's path
 
 Three steps on the live page, phone or desktop. Each expected value was measured on the live page

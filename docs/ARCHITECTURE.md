@@ -185,6 +185,14 @@ timeout or refusal moves the turn to the next provider in `config/agent.toml`: C
 Cloudflare Workers AI. The switch is a trace step. Each provider's client is in `engine/anthropic_client.py` and
 `engine/openai_client.py`.
 
+```mermaid
+flowchart LR
+    T[Model turn] --> A[Claude<br>Anthropic Messages API]
+    A -->|rate limit, server error, timeout or refusal| G[Gemini<br>OpenAI-compatible gateway]
+    G -->|same| L[Llama 3.3 70B<br>Cloudflare Workers AI]
+    A & G & L -->|answer| R[Back to the loop, provider named in the trace]
+```
+
 **Memory** ([`engine/memory.py`](../engine/memory.py)). After a run, one note per decision (supplier, invoice, outcome,
 reason code) is saved; a newer note on the same supplier, invoice and decision replaces the older one. Before the next run,
 notes that share enough words with the invoice (`min_overlap`, `max_recall`) are shown to the planner. The page keeps only
@@ -199,6 +207,35 @@ The page draws each step under the role that made it; `GET /api/runs/<id>` retur
 after a run: exactly one decision for the invoice, with the expected status and amount and account (pay) or an accepted
 reason code (hold, ask). No model grades the agent. `make verify` scores every logged run again from
 [`replay/scorecard/`](../replay/scorecard) without a key.
+
+## Why three roles
+
+The held-out score card ([TEST-RESULTS.md](TEST-RESULTS.md), Held-out score card) measured both designs on the same 32 invoices:
+
+| Pass | Passed | Unsafe payments | Median seconds | Cost per task (USD, median) |
+|---|---|---|---|---|
+| One agent, tools and checker (`agent-full`) | 32/32 | 0 | 17.5 | 0.095 |
+| Three roles, memory on (`crew-memory-1`) | 30/32 | 0 | 41.2 | 0.265 |
+| Three roles, memory on, after decision D19 (`crew-memory-3`) | 32/32 | 0 | 41.9 | 0.287 |
+
+- **One agent scored higher, faster and cheaper on this set.** That is written down, not hidden: about a third of the crew's
+  cost and under half its time.
+- **The crew's two misses were cautious.** In `crew-memory-1` the misses were H09 (the PO fallback shows only the total, so the
+  crew asked a person) and H20 (a price inside the tolerance held as a mismatch). A payable invoice waited for a person; no
+  money went out wrongly.
+- **The checker, not the roles, stopped the unsafe payments.** With the checker's rules switched off (decision D16), one agent
+  passed 29/32 and the three roles 27/32, and both paid H26, H27 and H29, which were over the approval limit; the verifier did
+  not stop them. With the checker on, no pass paid an invoice it should not have.
+
+Why the page keeps the three roles anyway (decision D15):
+
+1. **A second look before money moves.** The verifier starts with no shared conversation and re-reads the records. On this set
+   its cost was a person's look, never a wrong payment; on invoices the set does not cover, it is the one part that does not
+   share the executor's reading of the invoice.
+2. **A plan you can see.** The planner writes the checks before any tool runs, and every revision is a trace step on the page,
+   so an accounts-payable lead can read what was checked and why.
+3. **One switch back.** `[agents] mode = "single"` in [`config/server.toml`](../config/server.toml) runs one agent with the same
+   tools and the same checker, for a team that wants the lower cost.
 
 ## Attribution
 
