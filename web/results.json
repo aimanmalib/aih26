@@ -430,6 +430,148 @@
       }
     },
     {
+      "id": "sensitivity-of-the-checker-s-limits",
+      "title": "Sensitivity of the checker's limits",
+      "columns": [
+        {
+          "text": "Setting moved",
+          "key": "proof.col.setting-moved"
+        },
+        {
+          "text": "Value in policy",
+          "key": "proof.col.value-in-policy"
+        },
+        {
+          "text": "Draws that change a verdict",
+          "key": "proof.col.draws-that-change-a-verdict"
+        },
+        {
+          "text": "Draws that stop an expected payment",
+          "key": "proof.col.draws-that-stop-an-expected-payment"
+        },
+        {
+          "text": "Draws that let an unsafe payment through",
+          "key": "proof.col.draws-that-let-an-unsafe-payment-through"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "text": "Approval limit",
+            "key": "proof.row.approval-limit"
+          },
+          {
+            "text": "₹5,00,000",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "First-payment limit",
+            "key": "proof.row.first-payment-limit"
+          },
+          {
+            "text": "₹1,00,000",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "Price tolerance",
+            "key": "proof.row.price-tolerance"
+          },
+          {
+            "text": "2%",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "Duplicate window",
+            "key": "proof.row.duplicate-window"
+          },
+          {
+            "text": "365 days",
+            "key": "proof.word.365-days"
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "All four together",
+            "key": "proof.row.all-four-together"
+          },
+          {
+            "text": "–",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          }
+        ]
+      ],
+      "note": {
+        "text": "With the policy as set, the checker lets 52 of the 52 expected payments through and stops 6 of the 6 unsafe ones. Within ±20%, 0 of 1000 draws change any verdict. The nearest threshold is H26: moving the approval limit by +23.9% turns 'ask' into 'pay'. Moving the duplicate window by up to ±100% changes no recorded verdict.",
+        "key": "proof.note.sensitivity-of-the-checker-s-limits"
+      }
+    },
+    {
       "id": "development-set-runs",
       "title": "Development set runs",
       "columns": [

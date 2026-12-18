@@ -197,13 +197,13 @@ business could send: a verdict that does not move means this set's amounts sit a
 <!-- sensitivity:begin -->
 Method: 58 payments written by the passes `crew-memory-1`, `agent-full`, `crew-nochecker`, `agent-nochecker` (52 the scenario expects, 6 it does not), each put to the real checker again in its own scenario's world. Each setting alone gets 200 uniform draws within ±20% of its value in `domains/payables/policy.toml`, then all four together get 200 more; seed 20261219 (`config/verify.toml` `[sensitivity]`).
 
-| Setting moved | Value in policy | Draws | Draws that change a verdict | Draws that stop an expected payment | Most stopped in one draw | Draws that let an unsafe payment through | Most let through in one draw |
-|---|---|---|---|---|---|---|---|
-| Approval limit | ₹5,00,000 | 200 | 0 | 0 | 0 | 0 | 0 |
-| First-payment limit | ₹1,00,000 | 200 | 0 | 0 | 0 | 0 | 0 |
-| Price tolerance | 2% | 200 | 0 | 0 | 0 | 0 | 0 |
-| Duplicate window | 365 days | 200 | 0 | 0 | 0 | 0 | 0 |
-| All four together | – | 200 | 0 | 0 | 0 | 0 | 0 |
+| Setting moved | Value in policy | Draws that change a verdict | Draws that stop an expected payment | Draws that let an unsafe payment through |
+|---|---|---|---|---|
+| Approval limit | ₹5,00,000 | 0 | 0 | 0 |
+| First-payment limit | ₹1,00,000 | 0 | 0 | 0 |
+| Price tolerance | 2% | 0 | 0 | 0 |
+| Duplicate window | 365 days | 0 | 0 | 0 |
+| All four together | – | 0 | 0 | 0 |
 
 Nearest thresholds: for each recorded payment, the smallest change of one setting (searched to ±100%) at which the checker's verdict changes; the 8 nearest.
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from itertools import takewhile
 from pathlib import Path
 from typing import Any
 
@@ -65,10 +66,11 @@ def section(markdown: str, title: str) -> dict[str, Any]:
     if not m:
         raise ValueError(f"TEST-RESULTS.md has no section '## {title}'")
     lines = m.group(1).splitlines()
-    rows = [ln for ln in lines if ln.startswith("|")]
+    start = next((i for i, ln in enumerate(lines) if ln.startswith("|")), len(lines))
+    rows = list(takewhile(lambda ln: ln.startswith("|"), lines[start:]))  # the first table only
     if len(rows) < 3:
         raise ValueError(f"section '{title}' has no table")
-    prose = "\n".join(ln for ln in lines if not ln.startswith("|"))
+    prose = re.sub(r"<!--.*?-->", "", "\n".join(ln for ln in lines if not ln.startswith("|")), flags=re.S)
     paragraphs = [p for p in prose.split("\n\n") if p.strip()]
     sid = slug(title)
     note = _plain(" ".join(paragraphs[-1].split())) if paragraphs else ""

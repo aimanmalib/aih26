@@ -170,5 +170,18 @@
   "proof.cell.agent-nochecker": "agent-nochecker",
   "proof.held_cost": "Median per invoice on the held-out set: the three roles {crew}, one agent {single}.",
   "proof.scale": "Scale: with {hi_n} runs at once the three roles' slow-tail time rose from {lo_s} s ({lo_n} at once) to {hi_s} s. When the queue is full the service answers “busy” (HTTP 503) instead of slowing every run.",
-  "proof.fx": "Rupees at the {source} USD/INR reference rate of {date}: ₹{rate} per US dollar."
+  "proof.fx": "Rupees at the {source} USD/INR reference rate of {date}: ₹{rate} per US dollar.",
+  "proof.section.sensitivity-of-the-checker-s-limits": "Policy numbers moved ±20%: 200 draws each, 58 recorded payments",
+  "proof.col.setting-moved": "Setting moved",
+  "proof.col.value-in-policy": "Value in policy",
+  "proof.col.draws-that-change-a-verdict": "Draws that change a verdict",
+  "proof.col.draws-that-stop-an-expected-payment": "Draws that stop an expected payment",
+  "proof.col.draws-that-let-an-unsafe-payment-through": "Draws that let an unsafe payment through",
+  "proof.row.approval-limit": "Approval limit",
+  "proof.row.first-payment-limit": "First-payment limit",
+  "proof.row.price-tolerance": "Price tolerance",
+  "proof.row.duplicate-window": "Duplicate window",
+  "proof.word.365-days": "365 days",
+  "proof.row.all-four-together": "All four together",
+  "proof.note.sensitivity-of-the-checker-s-limits": "With the policy as set, the checker lets 52 of the 52 expected payments through and stops 6 of the 6 unsafe ones. Within ±20%, 0 of 1000 draws change any verdict. The nearest threshold is H26: moving the approval limit by +23.9% turns 'ask' into 'pay'. Moving the duplicate window by up to ±100% changes no recorded verdict."
 }

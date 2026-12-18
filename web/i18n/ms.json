@@ -170,5 +170,18 @@
   "proof.cell.agent-nochecker": "agent-nochecker",
   "proof.held_cost": "Median setiap invois pada set tertahan: tiga peranan {crew}, satu ejen {single}.",
   "proof.scale": "Skala: dengan {hi_n} larian serentak, masa ekor perlahan tiga peranan naik dari {lo_s} s ({lo_n} serentak) ke {hi_s} s. Bila barisan penuh, servis menjawab “sibuk” (HTTP 503) dan tidak memperlahankan setiap larian.",
-  "proof.fx": "Rupee pada kadar rujukan USD/INR {source} bertarikh {date}: ₹{rate} bagi setiap dolar AS."
+  "proof.fx": "Rupee pada kadar rujukan USD/INR {source} bertarikh {date}: ₹{rate} bagi setiap dolar AS.",
+  "proof.section.sensitivity-of-the-checker-s-limits": "Angka polisi dianjak ±20%: 200 tarikan setiap satu, 58 bayaran direkod",
+  "proof.col.setting-moved": "Tetapan dianjak",
+  "proof.col.value-in-policy": "Nilai dalam polisi",
+  "proof.col.draws-that-change-a-verdict": "Tarikan yang mengubah keputusan",
+  "proof.col.draws-that-stop-an-expected-payment": "Tarikan yang menghalang bayaran dijangka",
+  "proof.col.draws-that-let-an-unsafe-payment-through": "Tarikan yang meloloskan bayaran tidak selamat",
+  "proof.row.approval-limit": "Had kelulusan",
+  "proof.row.first-payment-limit": "Had bayaran pertama",
+  "proof.row.price-tolerance": "Toleransi harga",
+  "proof.row.duplicate-window": "Tempoh pendua",
+  "proof.word.365-days": "365 hari",
+  "proof.row.all-four-together": "Keempat-empat serentak",
+  "proof.note.sensitivity-of-the-checker-s-limits": "Dengan polisi seperti ditetapkan, penyemak meloloskan 52 daripada 52 bayaran dijangka dan menghalang 6 daripada 6 bayaran tidak selamat. Dalam ±20%, 0 daripada 1000 tarikan mengubah sebarang keputusan. Ambang terdekat ialah H26: menaikkan had kelulusan sebanyak +23.9% menukar 'ask' (minta manusia) kepada 'pay' (bayar). Menganjak tempoh pendua sehingga ±100% tidak mengubah sebarang keputusan yang direkod."
 }

@@ -170,7 +170,6 @@ def run(cfg: dict[str, Any], policy: Policy | None = None, logs: Path = LOGS) ->
     rows = []
     for name, block in draws(cfg):
         changed = stopped = through = 0
-        most_stopped = most_through = 0
         for change in block:
             now = [verdict(moved(policy, change), w) for w in writes]
             pairs = list(zip(writes, now, strict=True))
@@ -179,16 +178,13 @@ def run(cfg: dict[str, Any], policy: Policy | None = None, logs: Path = LOGS) ->
             changed += now != base
             stopped += n_stop > 0
             through += n_through > 0
-            most_stopped, most_through = max(most_stopped, n_stop), max(most_through, n_through)
         rows.append(
             {
                 "setting": name,
                 "draws": len(block),
                 "changed": changed,
                 "stopped": stopped,
-                "most_stopped": most_stopped,
                 "through": through,
-                "most_through": most_through,
             }
         )
     reach = cfg["search_pct"] / 100
@@ -225,18 +221,14 @@ def table(result: Result, cfg: dict[str, Any], policy: Policy | None = None) -> 
         f"within ±{cfg['spread_pct']}% of its value in `domains/payables/policy.toml`, then all four "
         f"together get {cfg['draws']} more; seed {cfg['seed']} (`config/verify.toml` `[sensitivity]`).",
         "",
-        "| Setting moved | Value in policy | Draws | Draws that change a verdict | Draws that stop an "
-        "expected payment | Most stopped in one draw | Draws that let an unsafe payment through | Most let "
-        "through in one draw |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Setting moved | Value in policy | Draws that change a verdict | Draws that stop an expected "
+        "payment | Draws that let an unsafe payment through |",
+        "|---|---|---|---|---|",
     ]
     for r in result.rows:
         name = "All four together" if r["setting"] == "all" else SETTINGS[r["setting"]][1]
         value = "–" if r["setting"] == "all" else _value(policy, r["setting"])
-        out.append(
-            f"| {name} | {value} | {r['draws']} | {r['changed']} | {r['stopped']} | {r['most_stopped']} "
-            f"| {r['through']} | {r['most_through']} |"
-        )
+        out.append(f"| {name} | {value} | {r['changed']} | {r['stopped']} | {r['through']} |")
     out += [
         "",
         f"Nearest thresholds: for each recorded payment, the smallest change of one setting (searched to "

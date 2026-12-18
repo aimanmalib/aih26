@@ -130,3 +130,14 @@ def test_the_page_quotes_rows_and_passes_that_the_live_results_contain() -> None
     assert cost is not None and out["fx"]["usd_inr"] == cost.usd_inr
     assert set(out["quotes"]) == set(cost.quote_rows) and len(out["scale"]) == 2
     assert out["unit_cost"]["min_inr"] == round(out["unit_cost"]["min"] * cost.usd_inr, 2)
+
+
+def test_a_section_with_two_tables_shows_only_the_first() -> None:
+    md = (
+        "## Two\n\nIntro.\n\n| A | B |\n|---|---|\n| x | 1 |\n\nMiddle.\n\n"
+        "| C | D | E |\n|---|---|---|\n| y | 2 | 3 |\n\nThe closing line.\n"
+    )
+    out = build(md, ["Two"])["sections"][0]
+    assert [c["text"] for c in out["columns"]] == ["A", "B"]
+    assert [[c["text"] for c in r] for r in out["rows"]] == [["x", "1"]]
+    assert out["note"]["text"] == "The closing line."
