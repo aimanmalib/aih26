@@ -127,12 +127,31 @@ textarea::placeholder { color: var(--ink-2); }
 .ms { margin-left: auto; font-size: var(--small); color: var(--ink-2); }
 .said { margin: var(--u) 0 0; white-space: pre-wrap; color: var(--ink-2); font-size: 15px; }
 .step.has-error .verb, .step.k-limit .verb { color: var(--signal-ink); }
+/* Each role's stretch of the trace opens with its name; the verifier's verdict is the loudest row. */
+.role-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px calc(var(--u) * 1.5); padding: calc(var(--u) * 2.5) 0 var(--u); border-bottom: 1.5px solid var(--ink); }
+.steps > .role-head:first-child { padding-top: calc(var(--u) * 1.5); }
+.role-head strong { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.role-head span { font-size: 14px; color: var(--ink-2); }
+.v-mark { width: 16px; height: 16px; flex: none; align-self: center; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.step.k-verdict .verb { font-weight: 800; font-size: 17px; }
+.step.v-confirm .step-head { color: var(--ink); }
+.step.v-reject .step-head, .step.k-undo .verb, .step.k-escalate .verb { color: var(--signal-ink); }
+.step.v-reject .v-mark { color: var(--signal); }
+.plan { margin: var(--u) 0 0; padding-left: 1.4em; font-size: 15px; }
+.plan li { padding-block: 2px; }
+.plan li::marker { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.plan li[data-status="done"] { color: var(--ink-2); }
+.plan li[data-status="dropped"] { color: var(--ink-2); text-decoration: line-through; }
+.notes { margin: var(--u) 0 0; padding-left: 1.1em; font-size: 14px; color: var(--ink-2); }
+.check { display: flex; gap: var(--u); align-items: flex-start; margin: calc(var(--u) * 1.5) 0 0; font-weight: 600; font-size: 15px; }
+.check .v-mark { margin-top: 3px; }
+.check[data-verdict="escalated"] { color: var(--signal-ink); }
 details { margin-top: 6px; }
 summary { cursor: pointer; font: 13px/1.4 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
 pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; font-size: 12.5px; line-height: 1.45; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .result { margin-top: calc(var(--u) * 3); padding: calc(var(--u) * 2.5); border: 2px solid var(--ink); border-radius: 4px; background: var(--surface); }
-.result[data-kind="hold"] { border-color: var(--signal); }
+.result[data-kind="hold"], .result[data-kind="ask"] { border-color: var(--signal); }
 .result h3 { margin: 0; font-size: var(--small); font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; }
 .verdict { margin: 6px 0 0; font-size: var(--h2); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 .result[data-kind="hold"] .verdict { color: var(--signal-ink); }

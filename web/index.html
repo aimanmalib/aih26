@@ -68,12 +68,13 @@
     </form>
 
     <section class="trace" aria-labelledby="trace-title">
-      <h2 id="trace-title" data-i18n="trace.title">What the agent did</h2>
-      <p class="empty" id="trace-empty" data-i18n="trace.empty">Run an invoice to see each model turn and tool call here as it happens.</p>
+      <h2 id="trace-title" data-i18n="trace.title">What the agents did</h2>
+      <p class="empty" id="trace-empty" data-i18n="trace.empty">Run an invoice to watch three agents work it: a planner writes the plan, an executor checks and records the decision, and a verifier re-checks it before anything is kept.</p>
       <ol class="steps" id="steps" aria-live="polite"></ol>
       <article class="result" id="result" hidden>
         <h3 data-i18n="result.title">Decision</h3>
         <p class="verdict" id="verdict"></p>
+        <p class="check" id="r-check" hidden></p>
         <ul class="evidence" id="evidence"></ul>
         <dl class="figures">
           <div><dt data-i18n="result.tools">tool calls</dt><dd id="r-tools"></dd></div>

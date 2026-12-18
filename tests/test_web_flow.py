@@ -21,6 +21,7 @@ from api.app import create_app
 from api.limits import RateLimiter
 from api.settings import load_server_config
 from engine.config import load_config
+from engine.memory import MemoryStore
 from tests.scripted import scripted_clients
 
 pw = pytest.importorskip("playwright.sync_api")
@@ -35,7 +36,9 @@ def free_port() -> int:
 @pytest.fixture(scope="module")
 def base_url() -> Iterator[str]:
     port = free_port()
-    app = create_app(load_server_config(), load_config(), scripted_clients, RateLimiter(1000, 1000))  # type: ignore[arg-type]
+    off = MemoryStore(load_config().memory.model_copy(update={"enabled": False}))
+    limiter = RateLimiter(1000, 1000)
+    app = create_app(load_server_config(), load_config(), scripted_clients, limiter, memory=off)  # type: ignore[arg-type]
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -84,9 +87,16 @@ def run_flow(page: Any, base_url: str) -> None:
     card = page.locator("#verdict").inner_text() + "\n".join(page.locator("#evidence li").all_inner_texts())
     assert "**" not in card, card
     assert page.locator("#evidence li").first.inner_text().startswith("Supplier: V-117")
-    assert page.locator("#steps .step.k-tool").count() == 3
+    heads = page.locator("#steps .role-head strong").all_inner_texts()
+    assert heads == ["Planner", "Executor", "Verifier"], heads
+    assert page.locator("#steps .plan li").count() == 4
+    assert page.locator("#steps .step.k-verdict.v-confirm").count() == 1
+    assert page.locator("#r-check").is_visible()
+    assert page.locator("#r-check").inner_text().startswith("The verifier confirmed")
+    tools = page.locator("#steps .step.k-tool").count()
+    assert tools == 5  # four by the executor, one read by the verifier
     assert page.locator("#line").get_attribute("data-outcome") == "hold"
-    assert page.locator("#r-tools").inner_text() == "3"
+    assert page.locator("#r-tools").inner_text() == str(tools)
     assert no_sideways_scroll(page)
     page.locator("#steps details").first.locator("summary").click()
     assert no_sideways_scroll(page)
@@ -96,7 +106,9 @@ def run_flow(page: Any, base_url: str) -> None:
     assert page.locator("#verdict").inner_text().startswith("Tahan")
     verbs = page.locator("#steps .step .verb").all_inner_texts()
     assert "berfikir" in verbs and "memanggil" in verbs, verbs
-    assert not {"thinks", "calls", "finished"} & set(verbs), verbs
+    assert "mengesahkan keputusan" in verbs, verbs
+    assert not {"thinks", "calls", "finished", "confirms the decision"} & set(verbs), verbs
+    assert page.locator("#steps .role-head strong").first.inner_text() == "Perancang"
     assert page.locator("#r-status").inner_text() == "Status larian: selesai"
 
 
@@ -113,6 +125,25 @@ def test_pay_decision_keeps_the_reason_on_its_own_line(base_url: str) -> None:
         assert page.locator("#verdict").inner_text() == "Pay"
         assert page.locator("#evidence li").first.inner_text().startswith("Supplier V-122")
         assert page.locator("#line").get_attribute("data-outcome") == "pay"
+        browser.close()
+
+
+def test_rejected_decision_shows_a_person_takes_over(base_url: str) -> None:
+    """The verifier rejects twice: the card must say a person decides, not repeat the executor's answer."""
+    with pw.sync_playwright() as p:
+        browser = launch(p, "chromium")
+        page = browser.new_page(viewport={"width": 320, "height": 900})
+        page.goto(base_url)
+        page.wait_for_selector("body[data-ready='1']")
+        page.get_by_role("button", name="Sharma Auto").click()
+        page.get_by_role("button", name="Check invoice").click()
+        page.wait_for_selector("#result:not([hidden])", timeout=15000)
+        assert page.locator("#verdict").inner_text().startswith("Ask a person")
+        assert page.locator("#result").get_attribute("data-kind") == "ask"
+        assert page.locator("#r-check").get_attribute("data-verdict") == "escalated"
+        assert page.locator("#steps .step.k-verdict.v-reject").count() == 2
+        assert page.locator("#steps .step.k-escalate").count() == 1
+        assert no_sideways_scroll(page)
         browser.close()
 
 

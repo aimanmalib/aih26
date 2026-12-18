@@ -69,31 +69,90 @@ function short(value, max = 160) {
   return s.length > max ? `${s.slice(0, max - 1)}…` : s;
 }
 
+// Models often wrap the decision line and evidence labels in Markdown emphasis; the page shows plain text.
+const plain = (text) => (text || "").replace(/\*\*|__/g, "");
+
+const SVG = "http://www.w3.org/2000/svg";
+// Drawn marks for the verifier's verdict: the brand tick for confirm, a cross for reject.
+function verdictMark(ok) {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("class", "v-mark");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(SVG, "path");
+  path.setAttribute("d", ok ? "M3 8.5 6.5 12 13 4" : "M4 4l8 8M12 4l-8 8");
+  svg.append(path);
+  return svg;
+}
+
+function verbFor(step) {
+  if (step.kind === "verdict") return t(step.name === "CONFIRM" ? "trace.confirm" : "trace.reject");
+  if (step.kind === "plan") return t(step.output?.revision > 1 ? "trace.replan" : "trace.plan");
+  if (step.kind === "memory") return t(`trace.memory_${step.name}`);
+  return t(`trace.${step.kind}`);
+}
+
+function nameFor(step) {
+  if (step.kind === "model") return step.name.split(":")[0];
+  if (step.kind === "memory" && step.name === "recall") return t("trace.notes", { n: step.output?.length || 0 });
+  if (step.kind === "memory") return "";
+  if (["verdict", "plan", "undo", "escalate", "end"].includes(step.kind)) return "";
+  return step.name;
+}
+
+function planList(out) {
+  const ol = document.createElement("ol");
+  ol.className = "plan";
+  for (const item of out?.steps || []) {
+    const li = document.createElement("li");
+    li.dataset.status = item.status;
+    li.textContent = item.text;
+    ol.append(li);
+  }
+  return ol;
+}
+
 function stepNode(step) {
   const li = document.createElement("li");
-  li.className = `step k-${step.kind}${step.error ? " has-error" : ""}`;
+  const verdict = step.kind === "verdict" ? (step.name === "CONFIRM" ? " v-confirm" : " v-reject") : "";
+  li.className = `step k-${step.kind}${verdict}${step.error ? " has-error" : ""}`;
   const head = document.createElement("div");
   head.className = "step-head";
+  if (verdict) head.append(verdictMark(step.name === "CONFIRM"));
   const verb = document.createElement("span");
   verb.className = "verb";
-  verb.textContent = t(`trace.${step.kind}`);
+  verb.textContent = verbFor(step);
   const name = document.createElement("code");
   name.className = "name";
-  name.textContent = step.kind === "model" ? step.name.split(":")[0] : step.name;
+  name.textContent = nameFor(step);
   const ms = document.createElement("span");
   ms.className = "ms";
   ms.textContent = step.ms ? `${Math.round(step.ms)} ms` : "";
   head.append(verb, name, ms);
   li.append(head);
 
-  const text = step.kind === "model" ? step.output?.text : "";
+  // The planner's reply is shown once, as the plan list; an undo repeats its verdict's reason only when it differs.
+  let text = "";
+  if (step.kind === "model" && step.role !== "planner") text = plain(step.output?.text);
+  else if (step.kind === "verdict") text = step.output;
+  else if (step.kind === "undo" || step.kind === "escalate") {
+    const said = steps.slice(0, steps.indexOf(step)).reverse().find((s) => s.kind === "verdict")?.output;
+    text = step.output?.reason === said ? "" : step.output?.reason;
+  } else if (step.kind === "plan" && step.output?.revision > 1) text = step.output?.why;
   if (text) {
     const p = document.createElement("p");
     p.className = "said";
     p.textContent = text;
     li.append(p);
   }
-  if (step.kind === "tool" || step.error) {
+  if (step.kind === "plan") li.append(planList(step.output));
+  if (step.kind === "memory" && step.name === "recall" && step.output?.length) {
+    const ul = document.createElement("ul");
+    ul.className = "notes";
+    ul.replaceChildren(...step.output.map((n) => Object.assign(document.createElement("li"), { textContent: n.text })));
+    li.append(ul);
+  }
+  if ((step.kind === "tool" && step.name !== "update_plan") || step.error) {
     const d = document.createElement("details");
     const s = document.createElement("summary");
     s.textContent = step.error ? short(step.error, 120) : short(step.input, 120);
@@ -105,23 +164,48 @@ function stepNode(step) {
   return li;
 }
 
+const ROLES = ["planner", "executor", "verifier"];
+// A heading opens each stretch of the trace that one role worked; system steps stay inside the stretch.
+function roleHead(role) {
+  const li = document.createElement("li");
+  li.className = `role-head r-${role}`;
+  const name = document.createElement("strong");
+  name.textContent = t(`role.${role}`);
+  const note = document.createElement("span");
+  note.textContent = t(`role.${role}.note`);
+  li.append(name, note);
+  return li;
+}
+
 // Steps are kept so a language switch can redraw the trace with the new verbs.
 let steps = [];
+let lastRole = "";
+function nodesFor(step) {
+  const out = [];
+  if (step.kind === "end") return out; // a role finishing is already shown by the next role's heading
+  if (ROLES.includes(step.role) && step.role !== lastRole) {
+    lastRole = step.role;
+    out.push(roleHead(step.role));
+  }
+  out.push(stepNode(step));
+  return out;
+}
+
 function renderSteps() {
-  $("steps").replaceChildren(...steps.map(stepNode));
+  lastRole = "";
+  $("steps").replaceChildren(...steps.flatMap(nodesFor));
 }
 
 function onStep(step) {
   $("trace-empty").hidden = true;
   steps.push(step);
-  $("steps").append(stepNode(step));
-  if (step.kind === "tool") {
-    if (step.name === "validate_gstin" || step.name === "get_vendor") setStage("rules");
+  $("steps").append(...nodesFor(step));
+  if (step.kind === "tool" && (step.name === "validate_gstin" || step.name === "get_vendor")) {
+    if (step.role !== "verifier") setStage("rules");
   }
+  if (step.role === "verifier") setStage("person");
 }
 
-// Models often wrap the decision line and evidence labels in Markdown emphasis; the card shows plain text.
-const plain = (text) => (text || "").replace(/\*\*|__/g, "");
 
 function parseDecision(raw) {
   const answer = plain(raw);
@@ -143,6 +227,11 @@ function refreshResultLabels() {
 function renderResult(sum) {
   lastSummary = sum;
   const d = parseDecision(sum.answer);
+  if (sum.verdict === "escalated") {
+    // Nothing the executor decided was kept: the verifier (or a limit) handed the invoice to a person.
+    const why = [...steps].reverse().find((s) => s.kind === "escalate")?.output?.reason || "";
+    Object.assign(d, { kind: "ask", reason: t("result.escalated_reason"), evidence: why ? [why] : [] });
+  }
   const word = { pay: "result.pay", hold: "result.hold", ask: "result.ask", none: "result.none" }[d.kind];
   const r = $("result");
   r.dataset.kind = d.kind;
@@ -160,6 +249,14 @@ function renderResult(sum) {
   const statusKey = `status.${sum.status}`;
   const status = statusKey in dict ? t(statusKey) : sum.status;
   $("r-status").textContent = t("result.status", { status });
+  const check = $("r-check");
+  check.hidden = !sum.verdict || sum.verdict === "skipped";
+  if (!check.hidden) {
+    check.dataset.verdict = sum.verdict;
+    check.replaceChildren(verdictMark(sum.verdict === "confirmed"), document.createTextNode(
+      t(`result.check_${sum.verdict}`, { n: sum.revisions }),
+    ));
+  }
   r.hidden = false;
   setStage(d.kind === "hold" ? "rules" : "person", d.kind);
 }
@@ -179,6 +276,7 @@ async function run(ev) {
   if (text.length > meta.max_input_chars) return showError("error.too_long", { max: meta.max_input_chars });
   if (source) source.close();
   steps = [];
+  lastRole = "";
   $("steps").replaceChildren();
   $("result").hidden = true;
   lastSummary = null;

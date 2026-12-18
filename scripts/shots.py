@@ -18,12 +18,16 @@ from api.app import create_app
 from api.limits import RateLimiter
 from api.settings import load_server_config
 from engine.config import load_config
+from engine.memory import MemoryStore
 from tests.scripted import scripted_clients
 
 
 def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    app = create_app(load_server_config(), load_config(), scripted_clients, RateLimiter(1000, 1000))  # type: ignore[arg-type]
+    off = MemoryStore(load_config().memory.model_copy(update={"enabled": False}))
+    app = create_app(
+        load_server_config(), load_config(), scripted_clients, RateLimiter(1000, 1000), memory=off
+    )  # type: ignore[arg-type]
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=8765, log_level="warning"))
     threading.Thread(target=server.run, daemon=True).start()
     while not server.started:
@@ -43,6 +47,12 @@ def main(out: Path) -> None:
                 page.wait_for_selector("#result:not([hidden])")
                 page.wait_for_timeout(1300)
                 page.screenshot(path=str(out / f"{name}-{scheme}-result.png"), full_page=True)
+                # The verifier rejects the Sharma Auto decision twice in the script, so a person takes over.
+                page.get_by_role("button", name="Sharma Auto").click()
+                page.get_by_role("button", name="Check invoice").click()
+                page.wait_for_selector("#result[data-kind='ask']:not([hidden])")
+                page.wait_for_timeout(1300)
+                page.screenshot(path=str(out / f"{name}-{scheme}-person.png"), full_page=True)
             browser.close()
     server.should_exit = True
 

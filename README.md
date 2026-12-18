@@ -39,8 +39,11 @@ The service and the page:
   `GET /api/runs/<id>` (summary and full trace) and `GET /api/runs/<id>/events`, a server-sent-events stream that sends each
   trace step as it happens and resumes from the last step a browser saw. Runs execute on worker threads; a full queue answers
   `503`. Each visitor gets a few runs per hour and all visitors together a daily total, because the page calls a real model; the
-  numbers are in [`config/server.toml`](config/server.toml).
-- **Page** ([`web/`](web)): paste an invoice or pick an example, watch every model turn and tool call arrive, read the decision
+  numbers are in [`config/server.toml`](config/server.toml), with a cap on public model spend per 24 hours. Every run on the page uses
+  the three roles (`[agents] mode = "crew"`; `"single"` switches back to one agent) and a shared memory that keeps the supplier,
+  invoice, outcome and reason code of each decision but not free text a visitor's invoice could have put there.
+- **Page** ([`web/`](web)): paste an invoice or pick an example, watch the planner's plan, every model turn and tool call, and the
+  verifier's verdict arrive, each under the role that did it, then read the decision
   (pay, hold or ask a person) with its evidence, tool-call count, seconds and model cost. An invoice slip moves past three gates as
   the run goes and turns red where it is stopped. Static HTML, CSS and one ES module; fonts from Google Fonts; text in English and Malay
   ([`web/i18n/`](web/i18n)).
