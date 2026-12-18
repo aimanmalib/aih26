@@ -311,3 +311,21 @@ Measured (`docs/TEST-RESULTS.md`): on D09–D12 the old code passed 3/4 and the 
 passed. Then the single further held-out pass D15 allowed, `crew-memory-3`, passed 32/32; the earlier passes stay in the table.
 
 **Undo:** revert the commit that adds the tool and prompts; the new scenarios and their logs can stay as development data.
+
+## D20 — Judge's documents: one architecture file, a measured judge's path, no figures outside TEST-RESULTS (18 Dec 2026)
+
+The rules ask for an architecture overview that explains agent workflows, autonomy, tool usage and reasoning loops, and for
+attribution in the README and the technical documentation.
+
+**Decided:**
+- `docs/ARCHITECTURE.md` uses those four words as its headings, plus Attribution. Its Mermaid diagrams follow `Crew.run`,
+  `Agent.run` and `Executor.run` as written; GitHub draws them, so there is no image to go stale.
+- The README's judge's path has three steps and each states the value it should show. Step 3 (the purchase-order lookup
+  switched off) had not been run on the live page before, so it was run once there and recorded under Live page runs instead
+  of being described from a development run.
+- The problem-statement table maps each part of domain 06 to code and a test. It points at judge's-path steps, not at video
+  times, until the video exists.
+- The scale paragraph quotes only the measured 8-at-once and 20-at-once passes; the scale-out steps are named as next steps,
+  not claimed.
+
+**Undo:** the README sections are self-contained; removing them leaves the earlier README.
