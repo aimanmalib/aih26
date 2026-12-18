@@ -40,6 +40,7 @@
   "error.limit_daily": "Today's public runs are used up. Try again in {min} min.",
   "error.busy": "Several invoices are being checked right now. Try again in a few seconds.",
   "error.network": "The connection to the agent dropped. Check your network and run it again.",
+  "footer.problem": "Problem statement: domain 06, Safe & Reliable Agentic Systems: “Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents.”",
   "footer.note": "Suppliers, GSTINs and accounts on this page are invented for the demo.",
   "footer.event": "Built for Agentic AI Hackathon 2026.",
   "status.done": "done",

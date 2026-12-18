@@ -9,8 +9,13 @@ Live demo (planned): `https://vouch.sasateguh.com` · Decisions and their reason
 
 ## 1. Problem statement and official domain
 
-**Provisional alignment.** The official problem statements had not reached this repository when the build started (18 December
-2026). So that the build did not wait, the project is aligned to the published domain list of Agentic AI Hackathon 2026:
+**Problem statement:** domain 06, Safe & Reliable Agentic Systems, as published on the
+[official hackathon site](https://project-uoyfu.vercel.app/): «Build guardrails, human-in-the-loop verification, observability, and
+evaluation harnesses for autonomous agents.» Vouch covers each part. Guardrails: a rule checker in code runs before every payment,
+hold or approval request. Human-in-the-loop: an invoice over the approval limit, or a change Vouch cannot clear, goes to a person
+instead of being paid. Observability: every plan, tool call, rule decision and verdict streams to the page and is saved in a trace.
+Evaluation harness: 32 frozen invoices, a scorer that checks the final state in code, ten measured passes, and `make verify` to
+replay them. Two other published domains also fit; 06 is the one Vouch answers:
 
 | Official domain (verbatim title) | How Vouch fits |
 |---|---|
@@ -18,9 +23,8 @@ Live demo (planned): `https://vouch.sasateguh.com` · Decisions and their reason
 | 03 Intelligent Automation: «Create AI-powered automation pipelines that connect APIs, tools, databases, and enterprise or developer workflows.» | an invoice inbox triggers the agent; it reads and writes a finance database through typed tools |
 | 05 Domain-Specific Agentic Apps: «Apply Agentic AI to real-world domains such as education, healthcare, business intelligence, and cybersecurity.» | business finance and payment-fraud defence |
 
-The domain layer lives in `domains/<name>/` (tools, data, policy, scenarios) and the engine does not import it by name, so if
-an official problem statement arrives that fits better, a new domain folder replaces this one without touching the engine. When
-that happens this section quotes the problem statement word for word.
+The domain layer lives in `domains/<name>/` (tools, data, policy, scenarios) and the engine does not import it by name, so
+another problem can be served by a new domain folder without touching the engine.
 
 ### Why this problem (choice method)
 

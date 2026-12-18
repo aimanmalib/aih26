@@ -200,6 +200,7 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 
 .foot { border-top: 1px solid var(--rule); padding-block: calc(var(--u) * 3) calc(var(--u) * 5); color: var(--ink-2); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--u); }
 .foot p { margin: 0; }
+.foot .foot-ps { flex-basis: 100%; max-width: 72ch; color: var(--ink); }
 
 /* Device frames: the product itself, from real runs. A browser window at the desk, the phone laid over its corner. */
 .shown { padding-block: 0 var(--section); }

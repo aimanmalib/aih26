@@ -40,6 +40,7 @@
   "error.limit_daily": "Had larian awam hari ini sudah habis. Cuba lagi dalam {min} min.",
   "error.busy": "Beberapa invois sedang disemak sekarang. Cuba lagi dalam beberapa saat.",
   "error.network": "Sambungan kepada ejen terputus. Semak rangkaian anda dan jalankan semula.",
+  "footer.problem": "Pernyataan masalah: domain 06, Safe & Reliable Agentic Systems: “Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents.”",
   "footer.note": "Pembekal, GSTIN dan akaun di halaman ini direka untuk demo.",
   "footer.event": "Dibina untuk Agentic AI Hackathon 2026.",
   "status.done": "selesai",

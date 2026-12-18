@@ -54,10 +54,10 @@ Then, with no API key: `make verify` replays the 32-invoice score card from the 
 
 ## Problem statement
 
-The official problem statements were not available when the build started, so Vouch is aligned for now to the published
-domain **06 Safe & Reliable Agentic Systems**: "Build guardrails, human-in-the-loop verification, observability, and
-evaluation harnesses for autonomous agents." If an official problem statement fits better, it will be quoted here word for
-word ([DESIGN.md](docs/DESIGN.md) §1).
+Problem statement: domain 06, **Safe & Reliable Agentic Systems**, as published on the
+[official hackathon site](https://project-uoyfu.vercel.app/): "Build guardrails, human-in-the-loop verification,
+observability, and evaluation harnesses for autonomous agents." Vouch covers each part, and each row below points at the code,
+the test and the moment in the video that show it ([DESIGN.md](docs/DESIGN.md) §1).
 
 | Part of the domain | What Vouch does | Code | Test | Judge's path | Video |
 |---|---|---|---|---|---|

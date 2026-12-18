@@ -20,6 +20,21 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 
 `uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`. Ulang kad skor tanpa kunci API: `make verify`.
 
+## Pernyataan masalah
+
+Problem statement: domain 06, **Safe & Reliable Agentic Systems**, seperti yang diterbitkan di
+[laman rasmi hackathon](https://project-uoyfu.vercel.app/): "Build guardrails, human-in-the-loop verification,
+observability, and evaluation harnesses for autonomous agents." Vouch meliputi setiap bahagian:
+
+| Bahagian domain | Apa Vouch buat |
+|---|---|
+| Guardrails | penyemak peraturan dalam kod berjalan sebelum setiap bayaran, tahanan atau permintaan kelulusan |
+| Human-in-the-loop verification | ejen pengesah berasingan mengesahkan atau menolak setiap keputusan; invois melebihi had kelulusan, atau perubahan yang Vouch tidak dapat sahkan, dihantar kepada seseorang dan tidak dibayar |
+| Observability | setiap pelan, panggilan alat, keputusan peraturan dan putusan dihantar ke halaman dan disimpan dalam jejak |
+| Evaluation harness | 32 invois yang dibekukan, penilai yang menyemak keadaan akhir dalam kod, sepuluh laluan diukur, dan `make verify` untuk mengulangnya |
+
+Pemetaan penuh ke kod, ujian dan video: [README.md](README.md) bahagian «Problem statement».
+
 ## Keputusan ujian
 
 Pada 32 senario set tertahan yang dibekukan, dengan model sebenar (18 Dis 2026): tiga peranan dengan memori lulus 30/32 dalam
