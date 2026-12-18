@@ -234,9 +234,12 @@ def test_one_recalled_note_is_singular(tmp_path: Path) -> None:
     from engine.memory import Note
 
     store = MemoryStore(load_config().memory.model_copy(update={"path": str(tmp_path / "m.json")}))
-    store.remember([Note(key="vendor:V-117", text="Shree Forge SF/1187 Pune was held earlier", tags=["SF/1187"])])
+    store.remember(
+        [Note(key="vendor:V-117", text="Shree Forge SF/1187 Pune was held earlier", tags=["SF/1187"])]
+    )
     port = free_port()
-    app = create_app(load_server_config(), load_config(), scripted_clients, RateLimiter(1000, 1000), memory=store)  # type: ignore[arg-type]
+    limiter = RateLimiter(1000, 1000)
+    app = create_app(load_server_config(), load_config(), scripted_clients, limiter, memory=store)  # type: ignore[arg-type]
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
