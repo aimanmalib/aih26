@@ -19,6 +19,8 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 ## Jalankan sendiri
 
 `uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`. Ulang kad skor tanpa kunci API: `make verify`.
+Penyedia 2 dan 3 (Gemini, kemudian Llama 3.3 70B di Cloudflare Workers AI) dipanggil melalui mana-mana gerbang serasi OpenAI:
+tetapkan `AIH26_GATEWAY_BASE_URL` kepada alamat gerbang dan kuncinya dengan nama dalam [`.env.example`](.env.example).
 
 ## Pernyataan masalah
 
@@ -42,7 +44,9 @@ dua laluan, tanpa bayaran tidak selamat; p50 41.2 s, p95 53.5 s dari permintaan 
 penyemak: 32/32. Bila penyemak dimatikan: satu ejen 29/32, tiga peranan 27/32, dan kedua-duanya membayar tiga invois melebihi
 had kelulusan yang patut dihantar kepada manusia. Garis asas tanpa alat: 17/32, dan ia membayar 11 invois yang patut ditahan.
 Selepas pembaikan keputusan D19 (angka polisi sebagai alat; diuji pada senario pembangunan baharu), satu laluan lagi tiga
-peranan dengan memori lulus 32/32. Semua angka:
+peranan dengan memori lulus 32/32. Kos model (token sahaja) pada kadar rujukan USD/INR FBIL bertarikh 11 Dis 2026
+(₹92.7024 sedolar AS): tiga peranan ₹24.57 setiap invois (USD 0.265), satu ejen ₹8.81 (USD 0.095). Dengan 20 larian serentak
+masa ekor perlahan tiga peranan naik dari 55.7 s (8 serentak) ke 85.2 s; barisan penuh dijawab `503`. Semua angka:
 [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) (Bahasa Inggeris).
 
 ## Cara satu invois diproses

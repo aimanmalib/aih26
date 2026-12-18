@@ -35,6 +35,18 @@ results_sections = ["Held-out score card", "Development set runs", "Live page ru
 unit_cost_section = "Live page runs"
 unit_cost_column = "Cost (USD)"
 
+[cost]
+# Rupee figures (README, docs/TEST-RESULTS.md, the page) = measured USD cost x this dated reference rate.
+# Code reads these values; to change the rate, edit here, then run: uv run python -m scripts.scorecard && uv run python -m scripts.page_results
+usd_inr = 92.7024                  # rupees per US dollar
+usd_inr_date = "2026-12-11"        # the rate's own date (latest published when read on 18 Dec 2026)
+usd_inr_source = "FBIL"            # Financial Benchmarks India, the official USD/INR reference rate
+usd_inr_url = "https://www.fbil.org.in/"
+# Held-out score-card rows the page quotes as median cost per invoice: {placeholder = Configuration column}.
+quote_rows = { crew = "Three roles, verifier on, memory on", single = "One agent, tools and checker, no memory" }
+# Two score-card passes (Pass column) the page's scale line compares: fewer runs at once, then more.
+scale_passes = ["crew-nomemory-1", "crew-nomemory-2"]
+
 [rate_limit]
 # The public page calls a real model, so runs are limited per visitor and per day.
 runs_per_ip_per_hour = 6

@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from api.settings import CostSection, load_server_config
 from scripts import scorecard
 
 
@@ -32,6 +33,10 @@ TAGS = {"H1": ("paid", []), "H2": ("held", ["tool_failure"]), "H3": ("approval_r
 DOC = (
     "x\n<!-- scorecard:begin -->\nold\n<!-- scorecard:end -->\n"
     "y\n<!-- scorecard-detail:begin -->\n<!-- scorecard-detail:end -->\n"
+    "z\n<!-- scorecard-inr:begin -->\n<!-- scorecard-inr:end -->\n"
+)
+COST = CostSection(
+    usd_inr=90.0, usd_inr_date="2026-01-02", usd_inr_source="TESTBANK", usd_inr_url="https://example.test/"
 )
 
 
@@ -80,3 +85,23 @@ def test_checker_off_passes_are_named_and_sorted_after_checker_on() -> None:
     crew = [{"mode": "crew", "memory": False, "verifier": True, "checker": False}]
     assert scorecard.describe(crew).endswith("checker off")
     assert scorecard._order("a", on) < scorecard._order("b", off)
+
+
+def test_rupee_table_is_the_usd_median_times_the_dated_rate() -> None:
+    passes = {"crew-a": [run("H1", cost_usd=0.2), run("H2", cost_usd=0.3), run("H3", cost_usd=0.25)]}
+    doc = scorecard.render(DOC, passes, TAGS, COST)
+    block = doc.split("<!-- scorecard-inr:begin -->")[1].split("<!-- scorecard-inr:end -->")[0]
+    assert "| Three roles, verifier on, memory on | `crew-a` | 0.250 | 22.50 |" in block
+    assert "₹90 per US dollar" in block and "TESTBANK" in block and "2026-01-02" in block
+    assert "https://example.test/" in block
+    # another rate gives other rupees: the table is computed, not typed
+    other = scorecard.render(DOC, passes, TAGS, COST.model_copy(update={"usd_inr": 80.0}))
+    assert "| 0.250 | 20.00 |" in other
+
+
+def test_test_results_rupees_use_the_configured_rate() -> None:
+    cost = load_server_config().cost
+    assert cost is not None, "config/server.toml needs a [cost] section"
+    doc = scorecard.DOC.read_text(encoding="utf-8")
+    assert f"₹{cost.usd_inr:g} per US dollar" in doc
+    assert cost.usd_inr_date in doc and cost.usd_inr_url in doc

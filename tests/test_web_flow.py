@@ -93,8 +93,16 @@ def check_page_sections(page: Any) -> None:
     )
     assert figures.first.locator("figcaption").inner_text() == first["note"]["text"]
     u = RESULTS["unit_cost"]
-    assert page.locator("#unit-cost").inner_text().endswith(f"over {u['runs']} measured runs.")
-    assert f"${u['min']:.2f}" in page.locator("#unit-cost").inner_text()
+    main = page.locator("#unit-cost .unit-cost-main").inner_text()
+    assert main.endswith(f"over {u['runs']} measured runs.")
+    assert f"US${u['min']:.2f}" in main and f"₹{u['min_inr']:.2f}" in main
+    crew = RESULTS["quotes"]["crew"]
+    assert f"₹{crew['min_inr']:.2f}" in page.locator("#unit-cost").inner_text()
+    assert f"{RESULTS['scale'][1]['p95']} s" in page.locator("#unit-cost").inner_text()
+    fx = page.locator("#unit-cost .unit-cost-fx a")
+    assert (
+        fx.get_attribute("href") == RESULTS["fx"]["url"] and f"₹{RESULTS['fx']['usd_inr']}" in fx.inner_text()
+    )
     faq = page.locator("#faq details.qa")
     assert faq.count() >= 5
     faq.last.locator("summary").click()
@@ -230,6 +238,7 @@ def test_flow_webkit_iphone_13(base_url: str) -> None:
         if out:
             # The whole page is taller than the 32767 px WebKit can capture; the first screen is the evidence.
             page.screenshot(path=os.path.join(out, "aih26-t3a-iphone13.png"))
+            page.locator("#unit-cost").screenshot(path=os.path.join(out, "aih26-p16-kos-iphone13.png"))
         assert errors == []
         browser.close()
 

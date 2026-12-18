@@ -75,14 +75,39 @@ export function renderProof(box, t, has) {
   );
 }
 
-// One line of unit economics: the measured range of model cost per checked invoice, from results.json.
-export function renderUnitCost(node, t) {
+// Unit economics from results.json: the measured cost per checked invoice in rupees and US dollars, the held-out
+// medians the config names, the scale line, and the dated USD/INR rate the rupees were computed with.
+export function renderUnitCost(node, t, lang) {
   const u = results?.unit_cost;
   node.hidden = !u;
   if (!u) return;
-  const money = (v) => `$${v.toFixed(2)}`;
-  const range = u.min === u.max ? money(u.min) : `${money(u.min)}–${money(u.max)}`;
-  node.textContent = t("proof.unit_cost", { range, runs: u.runs });
+  const span = (lo, hi, f) => (lo === hi ? f(lo) : `${f(lo)}–${f(hi)}`);
+  const usd = (lo, hi, digits) => `US$${span(lo, hi, (v) => v.toFixed(digits))}`;
+  const inr = (lo, hi) => span(lo, hi, (v) => `₹${v.toFixed(2)}`);
+  const both = (q, digits) =>
+    q.min_inr == null ? usd(q.min, q.max, digits) : `${inr(q.min_inr, q.max_inr)} (${usd(q.min, q.max, digits)})`;
+  const lines = [el("p", "unit-cost-main", t("proof.unit_cost", { range: both(u, 2), runs: u.runs }))];
+  const q = results.quotes;
+  if (q?.crew && q?.single) {
+    lines.push(el("p", "unit-cost-more", t("proof.held_cost", { crew: both(q.crew, 3), single: both(q.single, 3) })));
+  }
+  const [lo, hi] = results.scale || [];
+  if (lo && hi) {
+    const vars = { lo_n: lo.runs_at_once, lo_s: lo.p95, hi_n: hi.runs_at_once, hi_s: hi.p95 };
+    lines.push(el("p", "unit-cost-more", t("proof.scale", vars)));
+  }
+  const fx = results.fx;
+  if (fx) {
+    const day = new Date(`${fx.date}T12:00:00Z`);
+    const date = day.toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const note = el("p", "unit-cost-fx");
+    const link = el("a", "", t("proof.fx", { source: fx.source, date, rate: fx.usd_inr }));
+    link.href = fx.url;
+    link.rel = "noopener";
+    note.append(link);
+    lines.push(note);
+  }
+  node.replaceChildren(...lines);
 }
 
 // The browser frame's address bar names the host the screens were taken on (web/shots/shots.json).

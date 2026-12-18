@@ -19,11 +19,13 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from api.settings import CostSection, load_server_config
+
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "replay" / "scorecard"
 DOC = ROOT / "docs" / "TEST-RESULTS.md"
 SCENARIOS = ROOT / "domains" / "payables" / "scenarios" / "held"
-BLOCKS = ("scorecard", "scorecard-detail")
+BLOCKS = ("scorecard", "scorecard-detail", "scorecard-inr")
 
 
 def nearest_rank(values: list[float], pct: float) -> float:
@@ -122,11 +124,36 @@ def detail_table(
     return out
 
 
+def inr_table(passes: dict[str, list[dict[str, Any]]], cost: CostSection) -> list[str]:
+    """Median cost per task of every pass, in US dollars and in rupees at the rate in [cost]."""
+    out = [
+        f"Rate: ₹{cost.usd_inr:g} per US dollar, the {cost.usd_inr_source} USD/INR reference rate of "
+        f"{cost.usd_inr_date} (<{cost.usd_inr_url}>), set in `config/server.toml` `[cost]`. Rupees = the USD "
+        "median of the score card times this rate, rounded to the paisa.",
+        "",
+        "| Configuration | Pass | Cost per task (USD, median) | Cost per task (₹, median) |",
+        "|---|---|---|---|",
+    ]
+    for label, runs in sorted(passes.items(), key=lambda kv: _order(*kv)):
+        usd = float(_money(statistics.median(r["cost_usd"] for r in runs)))
+        out.append(f"| {describe(runs)} | `{label}` | {usd:.3f} | {usd * cost.usd_inr:.2f} |")
+    return out
+
+
 Tags = dict[str, tuple[str, list[str]]]
 
 
-def render(doc: str, passes: dict[str, list[dict[str, Any]]], tags: Tags) -> str:
-    tables = {"scorecard": summary_table(passes), "scorecard-detail": detail_table(passes, tags)}
+def render(
+    doc: str, passes: dict[str, list[dict[str, Any]]], tags: Tags, cost: CostSection | None = None
+) -> str:
+    cost = cost or load_server_config().cost
+    if cost is None:
+        raise ValueError("config/server.toml has no [cost] section (USD/INR rate for the rupee table)")
+    tables = {
+        "scorecard": summary_table(passes),
+        "scorecard-detail": detail_table(passes, tags),
+        "scorecard-inr": inr_table(passes, cost),
+    }
     for name in BLOCKS:
         pattern = re.compile(rf"(<!-- {name}:begin -->\n).*?(<!-- {name}:end -->)", re.S)
         m = pattern.search(doc)

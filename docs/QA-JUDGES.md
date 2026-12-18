@@ -75,11 +75,11 @@ Look: `engine/executor.py:104` (`delay *= 2`), `engine/executor.py:110` (`tool.f
 
 ### What does one invoice cost?
 
-The three roles cost USD 0.265 per invoice at the median on the first held-out pass, and the four runs on the live page cost
-between USD 0.2136 and 0.2620 each. One agent with the checker costs USD 0.095, which is why it is the next step for routine
-invoices.
+The three roles cost USD 0.265 (₹24.57 at the FBIL reference rate of 11 Dec 2026) per invoice at the median on the first
+held-out pass, and the four runs on the live page cost between USD 0.2136 and 0.2620 each. One agent with the checker costs
+USD 0.095 (₹8.81), which is why it is the next step for routine invoices.
 
-Look: `config/agent.toml:54` (`price_in_per_mtok`), [TEST-RESULTS.md](TEST-RESULTS.md) score card.
+Look: `config/agent.toml:54` (`price_in_per_mtok`), `config/server.toml:41` (`usd_inr`), [TEST-RESULTS.md](TEST-RESULTS.md) score card and "Cost in rupees".
 
 ### How do you know a decision is right without a model grading it?
 

@@ -43,6 +43,15 @@ class PageSection(BaseModel):
     unit_cost_column: str = ""
 
 
+class CostSection(BaseModel):
+    usd_inr: float = Field(gt=0)
+    usd_inr_date: str
+    usd_inr_source: str
+    usd_inr_url: str
+    quote_rows: dict[str, str] = Field(default_factory=dict)
+    scale_passes: list[str] = Field(default_factory=list)
+
+
 class RateLimitSection(BaseModel):
     runs_per_ip_per_hour: int = Field(gt=0)
     runs_per_day: int = Field(gt=0)
@@ -60,6 +69,7 @@ class ServerConfig(BaseModel):
     agents: AgentsSection
     page: PageSection = Field(default_factory=PageSection)
     rate_limit: RateLimitSection
+    cost: CostSection | None = None
 
 
 def load_server_config(path: Path | None = None) -> ServerConfig:

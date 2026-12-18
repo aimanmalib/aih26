@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from api.settings import load_server_config
+from api.settings import CostSection, load_server_config
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "docs" / "TEST-RESULTS.md"
@@ -81,8 +81,14 @@ def section(markdown: str, title: str) -> dict[str, Any]:
     }
 
 
-def unit_cost(sections: list[dict[str, Any]], title: str, column: str) -> dict[str, Any] | None:
-    """Lowest and highest measured cost per invoice, from one column of one section."""
+def _inr(usd: float, fx: CostSection | None) -> float | None:
+    return round(usd * fx.usd_inr, 2) if fx else None
+
+
+def unit_cost(
+    sections: list[dict[str, Any]], title: str, column: str, fx: CostSection | None = None
+) -> dict[str, Any] | None:
+    """Lowest and highest measured cost per invoice, from one column of one section, also in rupees."""
     if not title:
         return None
     found = next((s for s in sections if s["title"] == title), None)
@@ -91,25 +97,92 @@ def unit_cost(sections: list[dict[str, Any]], title: str, column: str) -> dict[s
         raise ValueError(f"unit cost: no column '{column}' in section '{title}'")
     i = names.index(column)
     values = [float(r[i]["text"]) for r in found["rows"]]
-    return {"min": min(values), "max": max(values), "runs": len(values), "section": found["id"]}
-
-
-def build(markdown: str, titles: list[str], cost_section: str = "", cost_column: str = "") -> dict[str, Any]:
-    sections = [section(markdown, t) for t in titles]
+    lo, hi = min(values), max(values)
     return {
-        "source": "docs/TEST-RESULTS.md",
-        "sections": sections,
-        "unit_cost": unit_cost(sections, cost_section, cost_column),
+        "min": lo,
+        "max": hi,
+        "runs": len(values),
+        "section": found["id"],
+        "min_inr": _inr(lo, fx),
+        "max_inr": _inr(hi, fx),
     }
 
 
+# Score-card columns (written by scripts/scorecard.py) that the cost quotes and the scale line read.
+CARD_COLUMNS = ("Configuration", "Pass", "Cost per task (USD, median)", "Slow-tail seconds", "Runs at once")
+
+
+def _card_rows(sections: list[dict[str, Any]]) -> list[dict[str, str]]:
+    for s in sections:
+        names = [c["text"] for c in s["columns"]]
+        if all(c in names for c in CARD_COLUMNS):
+            return [{n: r[names.index(n)]["text"] for n in CARD_COLUMNS} for r in s["rows"]]
+    raise ValueError(f"no section on the page has the score-card columns {CARD_COLUMNS}")
+
+
+def quotes(sections: list[dict[str, Any]], fx: CostSection) -> dict[str, Any]:
+    """Median cost per invoice of the configurations the page names ([cost] quote_rows), in USD and rupees."""
+    rows = _card_rows(sections) if fx.quote_rows else []
+    out = {}
+    for name, config in fx.quote_rows.items():
+        usd = [float(r[CARD_COLUMNS[2]]) for r in rows if r["Configuration"] == config]
+        if not usd:
+            raise ValueError(f"cost quote '{name}': no score-card row '{config}'")
+        out[name] = {
+            "min": min(usd),
+            "max": max(usd),
+            "min_inr": _inr(min(usd), fx),
+            "max_inr": _inr(max(usd), fx),
+        }
+    return out
+
+
+def scale(sections: list[dict[str, Any]], fx: CostSection) -> list[dict[str, Any]]:
+    """Slow-tail seconds and runs at once of the passes the scale line compares ([cost] scale_passes)."""
+    rows = {r["Pass"]: r for r in _card_rows(sections)} if fx.scale_passes else {}
+    missing = [p for p in fx.scale_passes if p not in rows]
+    if missing:
+        raise ValueError(f"scale line: no score-card pass {missing}")
+    return [
+        {"runs_at_once": int(rows[p]["Runs at once"]), "p95": float(rows[p]["Slow-tail seconds"])}
+        for p in fx.scale_passes
+    ]
+
+
+def build(
+    markdown: str,
+    titles: list[str],
+    cost_section: str = "",
+    cost_column: str = "",
+    fx: CostSection | None = None,
+) -> dict[str, Any]:
+    sections = [section(markdown, t) for t in titles]
+    out: dict[str, Any] = {
+        "source": "docs/TEST-RESULTS.md",
+        "sections": sections,
+        "unit_cost": unit_cost(sections, cost_section, cost_column, fx),
+    }
+    if fx:
+        out["fx"] = {
+            "usd_inr": fx.usd_inr,
+            "date": fx.usd_inr_date,
+            "source": fx.usd_inr_source,
+            "url": fx.usd_inr_url,
+        }
+        out["quotes"] = quotes(sections, fx)
+        out["scale"] = scale(sections, fx)
+    return out
+
+
 def render() -> str:
-    page = load_server_config().page
+    cfg = load_server_config()
+    page = cfg.page
     out = build(
         SOURCE.read_text(encoding="utf-8"),
         page.results_sections,
         page.unit_cost_section,
         page.unit_cost_column,
+        cfg.cost,
     )
     return json.dumps(out, ensure_ascii=False, indent=2) + "\n"
 

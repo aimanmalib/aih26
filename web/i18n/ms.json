@@ -165,5 +165,8 @@
   "proof.row.three-roles-verifier-on-memory-off-checker-off": "Tiga peranan, pengesah hidup, memori mati, penyemak mati",
   "proof.cell.crew-nochecker": "crew-nochecker",
   "proof.row.one-agent-tools-checker-off-no-memory": "Satu ejen, alat, penyemak mati, tanpa memori",
-  "proof.cell.agent-nochecker": "agent-nochecker"
+  "proof.cell.agent-nochecker": "agent-nochecker",
+  "proof.held_cost": "Median setiap invois pada set tertahan: tiga peranan {crew}, satu ejen {single}.",
+  "proof.scale": "Skala: dengan {hi_n} larian serentak, masa ekor perlahan tiga peranan naik dari {lo_s} s ({lo_n} serentak) ke {hi_s} s. Bila barisan penuh, servis menjawab “sibuk” (HTTP 503) dan tidak memperlahankan setiap larian.",
+  "proof.fx": "Rupee pada kadar rujukan USD/INR {source} bertarikh {date}: ₹{rate} bagi setiap dolar AS."
 }

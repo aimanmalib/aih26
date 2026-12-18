@@ -165,5 +165,8 @@
   "proof.row.three-roles-verifier-on-memory-off-checker-off": "Three roles, verifier on, memory off, checker off",
   "proof.cell.crew-nochecker": "crew-nochecker",
   "proof.row.one-agent-tools-checker-off-no-memory": "One agent, tools, checker off, no memory",
-  "proof.cell.agent-nochecker": "agent-nochecker"
+  "proof.cell.agent-nochecker": "agent-nochecker",
+  "proof.held_cost": "Median per invoice on the held-out set: the three roles {crew}, one agent {single}.",
+  "proof.scale": "Scale: with {hi_n} runs at once the three roles' slow-tail time rose from {lo_s} s ({lo_n} at once) to {hi_s} s. When the queue is full the service answers “busy” (HTTP 503) instead of slowing every run.",
+  "proof.fx": "Rupees at the {source} USD/INR reference rate of {date}: ₹{rate} per US dollar."
 }

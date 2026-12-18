@@ -84,6 +84,11 @@ Run the checks: `bash scripts/gerbang-ujian.sh` (lint, format, type check, tests
 network or key; the browser tests run the page in Chromium and in WebKit at iPhone 13 size). One live call per provider:
 `uv run python -m scripts.smoke_live` with keys set as in [`.env.example`](.env.example).
 
+Providers 2 and 3 (Gemini, then Llama 3.3 70B on Cloudflare Workers AI) are called through any OpenAI-compatible gateway:
+export `AIH26_GATEWAY_BASE_URL` with the gateway's address (for example `https://gateway.example/v1`) and its key under the
+name [`.env.example`](.env.example) gives. Model names, order and prices are in [`config/agent.toml`](config/agent.toml);
+the run fails over to the next provider on a timeout, HTTP 429 or 5xx, and the trace records the switch.
+
 ## Test results
 
 Every number this project reports comes from [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md). On the 32 frozen held-out
@@ -100,6 +105,9 @@ scenarios, run with the real model on 18 Dec 2026:
 - Those misses repeated on two invoices. After a fix checked on new development scenarios (decision D19: the policy numbers as a
   tool, and the checker's PO guarantee in the prompts), one more pass of the three roles with memory passed 32/32, p50 41.9 s,
   p95 48.1 s, USD 0.287 median; the earlier passes stay in the table.
+- In rupees, at the FBIL USD/INR reference rate of 11 Dec 2026 (₹92.7024 per US dollar, set in `config/server.toml`): the
+  three roles cost ₹24.57 per invoice (USD 0.265; ₹26.61 on the third pass), one agent ₹8.81 (USD 0.095). Model tokens
+  only, no hosting; the full table is "Cost in rupees" in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md).
 
 Each run is logged in [`replay/scorecard/`](replay/scorecard/) and the tables are written from those logs. To replay the
 score card without a key: `make verify` (or `uv run python -m scripts.verify`). It checks the frozen scenarios against their
@@ -113,7 +121,9 @@ few runs at once and queues the rest (`[runs]` in [`config/server.toml`](config/
 instead of slowing every run. Measured on the held-out set: with 20 runs at once the three roles' slow-tail time rose from
 55.7 s (8 at once) to 85.2 s, and none of those runs paid wrongly ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md)). The next
 steps for a real team: more containers behind the proxy, the shared memory file moved to a database, and the single agent
-for routine invoices, which passed 32/32 on this set at about a third of the crew's cost (decision D15).
+for routine invoices, which passed 32/32 on this set at about a third of the crew's cost (decision D15). The public page also
+caps runs per visitor per hour and model spend per day (`[rate_limit]`; over a cap the API answers `429`). Not measured
+yet: more than one container, and a cheaper model for the executor role alone.
 
 ## Limits
 

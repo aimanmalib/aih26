@@ -417,3 +417,18 @@ word. Domain 06 matches what Vouch does part for part, and a reader should not h
 **Undo:** if the separate problem statements reach this repository, the quoted text in the four places above is replaced by the one
 that fits, quoted word for word; the footer text lives in `web/i18n/{en,ms}.json` (`footer.problem`).
 
+
+## D26 — Cost in rupees from one dated reference rate kept in config (18 Dec 2026)
+
+**Decided:** rupee figures are computed, never typed: the measured USD cost (score card, live page runs) times one USD/INR
+rate kept in `config/server.toml` `[cost]` with its date, source and link: the FBIL (Financial Benchmarks India) reference
+rate, the latest published when read on 18 Dec 2026. `scripts/scorecard.py` writes the "Cost in rupees" table into
+`docs/TEST-RESULTS.md`, `scripts/page_results.py` copies the rupee range, the two quoted medians and the scale pair into
+`web/results.json`, and the README quotes that table. The page shows them in the "Measured so far" section with the rate as a
+link to its source.
+
+**Why:** the users this is built for pay suppliers in rupees; a cost in dollars only makes them convert it in their head. A rate
+without a date would look current when it is not, and a rate typed into several files would drift apart.
+
+**Undo:** change or remove `[cost]`; without it the page falls back to the dollar line and `scripts/scorecard.py` refuses to
+write the tables, so the README figures check (`make verify`) points at every quote to change.

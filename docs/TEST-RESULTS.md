@@ -138,6 +138,29 @@ off (`--no-checker`, decision D16; same 32 scenarios, same model). Without the c
 roles 27/32, and both paid the same three invoices over the approval limit (H26, H27, H29) instead of sending them to a
 person; the verifier did not stop them. With the checker on, no pass paid an invoice it should not have.
 
+## Cost in rupees
+
+The same median cost per invoice as the score card above, in rupees for a team paying in India. Cost is model tokens only
+(no hosting); the rupee column is computed from the USD column and one dated reference rate, so it moves with the rate,
+not with new runs. `uv run python -m scripts.scorecard` writes this table with the others.
+
+<!-- scorecard-inr:begin -->
+Rate: ₹92.7024 per US dollar, the FBIL USD/INR reference rate of 2026-12-11 (<https://www.fbil.org.in/>), set in `config/server.toml` `[cost]`. Rupees = the USD median of the score card times this rate, rounded to the paisa.
+
+| Configuration | Pass | Cost per task (USD, median) | Cost per task (₹, median) |
+|---|---|---|---|
+| Three roles, verifier on, memory on | `crew-memory-1` | 0.265 | 24.57 |
+| Three roles, verifier on, memory on | `crew-memory-2` | 0.279 | 25.86 |
+| Three roles, verifier on, memory on | `crew-memory-3` | 0.287 | 26.61 |
+| Three roles, verifier on, memory off | `crew-nomemory-1` | 0.261 | 24.20 |
+| Three roles, verifier on, memory off | `crew-nomemory-2` | 0.254 | 23.55 |
+| Three roles, verifier on, memory off, checker off | `crew-nochecker` | 0.261 | 24.20 |
+| Three roles, no verifier, memory off | `crew-noverifier` | 0.209 | 19.37 |
+| One agent, tools and checker, no memory | `agent-full` | 0.095 | 8.81 |
+| One agent, tools, checker off, no memory | `agent-nochecker` | 0.096 | 8.90 |
+| No tools, invoice text only | `baseline` | 0.017 | 1.58 |
+<!-- scorecard-inr:end -->
+
 ## Held-out detail
 
 Passed scenarios per expected outcome (14 pay, 15 hold, 3 send to a person) and per tag (3 inject a tool failure, 6 name

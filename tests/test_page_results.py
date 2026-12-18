@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from api.settings import CostSection, load_server_config
 from scripts.page_results import TARGET, build, i18n_keys, render
 
 SAMPLE = """# Test results
@@ -41,7 +42,7 @@ def test_a_section_becomes_its_table_and_caveat() -> None:
 
 def test_unit_cost_is_the_measured_range_of_one_column() -> None:
     out = build(SAMPLE, ["Runs"], "Runs", "Cost (USD)")["unit_cost"]
-    assert out == {"min": 0.01, "max": 0.07, "runs": 2, "section": "runs"}
+    assert out == {"min": 0.01, "max": 0.07, "runs": 2, "section": "runs", "min_inr": None, "max_inr": None}
     with pytest.raises(ValueError, match="Seconds"):
         build(SAMPLE, ["Runs"], "Runs", "Seconds")
 
@@ -73,3 +74,59 @@ def test_two_texts_on_one_key_are_refused() -> None:
     clash = "## T\n\n| A | B | C |\n|---|---|---|\n| x | pay | Pay |\n"
     with pytest.raises(ValueError, match="proof.cell.pay"):
         i18n_keys(build(clash, ["T"]))
+
+
+CARD = """## Card
+
+| Configuration | Pass | Passed | Slow-tail seconds | Cost per task (USD, median) | Runs at once |
+|---|---|---|---|---|---|
+| Crew | `c-1` | 3/4 | 50.5 | 0.250 | 8 |
+| Crew | `c-2` | 4/4 | 80.0 | 0.300 | 20 |
+| Solo | `s-1` | 4/4 | 20.0 | 0.100 | 8 |
+
+Caveat.
+"""
+FX = CostSection(
+    usd_inr=90.0,
+    usd_inr_date="2026-01-02",
+    usd_inr_source="TESTBANK",
+    usd_inr_url="https://example.test/",
+    quote_rows={"crew": "Crew", "single": "Solo"},
+    scale_passes=["c-1", "c-2"],
+)
+
+
+def test_rupees_on_the_page_are_the_measured_usd_times_the_configured_rate() -> None:
+    out = build(CARD, ["Card"], "Card", "Cost per task (USD, median)", FX)
+    assert out["fx"] == {
+        "usd_inr": 90.0,
+        "date": "2026-01-02",
+        "source": "TESTBANK",
+        "url": "https://example.test/",
+    }
+    assert (out["unit_cost"]["min_inr"], out["unit_cost"]["max_inr"]) == (9.0, 27.0)
+    assert out["quotes"] == {
+        "crew": {"min": 0.25, "max": 0.3, "min_inr": 22.5, "max_inr": 27.0},
+        "single": {"min": 0.1, "max": 0.1, "min_inr": 9.0, "max_inr": 9.0},
+    }
+    assert out["scale"] == [{"runs_at_once": 8, "p95": 50.5}, {"runs_at_once": 20, "p95": 80.0}]
+    # a mutant rate moves every rupee figure
+    other = build(
+        CARD, ["Card"], "Card", "Cost per task (USD, median)", FX.model_copy(update={"usd_inr": 80.0})
+    )
+    assert other["quotes"]["crew"]["min_inr"] == 20.0
+
+
+def test_a_quoted_row_or_pass_that_is_not_in_the_table_is_an_error() -> None:
+    with pytest.raises(ValueError, match="Nobody"):
+        build(CARD, ["Card"], "", "", FX.model_copy(update={"quote_rows": {"crew": "Nobody"}}))
+    with pytest.raises(ValueError, match="c-9"):
+        build(CARD, ["Card"], "", "", FX.model_copy(update={"scale_passes": ["c-1", "c-9"]}))
+
+
+def test_the_page_quotes_rows_and_passes_that_the_live_results_contain() -> None:
+    out = json.loads(render())
+    cost = load_server_config().cost
+    assert cost is not None and out["fx"]["usd_inr"] == cost.usd_inr
+    assert set(out["quotes"]) == set(cost.quote_rows) and len(out["scale"]) == 2
+    assert out["unit_cost"]["min_inr"] == round(out["unit_cost"]["min"] * cost.usd_inr, 2)

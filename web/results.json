@@ -692,6 +692,38 @@
     "min": 0.2136,
     "max": 0.262,
     "runs": 4,
-    "section": "live-page-runs"
-  }
+    "section": "live-page-runs",
+    "min_inr": 19.8,
+    "max_inr": 24.29
+  },
+  "fx": {
+    "usd_inr": 92.7024,
+    "date": "2026-12-11",
+    "source": "FBIL",
+    "url": "https://www.fbil.org.in/"
+  },
+  "quotes": {
+    "crew": {
+      "min": 0.265,
+      "max": 0.287,
+      "min_inr": 24.57,
+      "max_inr": 26.61
+    },
+    "single": {
+      "min": 0.095,
+      "max": 0.095,
+      "min_inr": 8.81,
+      "max_inr": 8.81
+    }
+  },
+  "scale": [
+    {
+      "runs_at_once": 8,
+      "p95": 55.7
+    },
+    {
+      "runs_at_once": 20,
+      "p95": 85.2
+    }
+  ]
 }
