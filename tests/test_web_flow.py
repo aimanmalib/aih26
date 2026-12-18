@@ -157,8 +157,9 @@ def run_flow(page: Any, base_url: str) -> None:
         live.locator("thead th").nth(2).inner_text() == ms["proof.col.decision-shown"] == "Keputusan dipapar"
     )
     assert live.locator("figcaption").inner_text() == ms["proof.note.live-page-runs"]
-    shown = live.locator("tbody tr").last.locator("td").nth(1).inner_text()
-    assert shown == "Tahan: butiran bank ditukar tanpa panggilan pengesahan", shown
+    # Some live run shows the hold in Malay; which row it is depends on the order the runs were recorded in.
+    shown = [r.locator("td").nth(1).inner_text() for r in live.locator("tbody tr").all()]
+    assert "Tahan: butiran bank ditukar tanpa panggilan pengesahan" in shown, shown
     assert (
         live.locator("tbody tr").last.locator("td.num").last.inner_text()
         == RESULTS["sections"][-1]["rows"][-1][-1]["text"]
