@@ -10,6 +10,7 @@ from domains import load_domain
 from domains.payables.policy import load_policy
 from domains.payables.scorer import decision_from_answer, score
 from domains.payables.tools import build_registry, checker, load_world
+from engine.checker import Checker
 from engine.config import AgentConfig
 from engine.executor import FaultPlan
 from engine.loop import Agent, RunResult
@@ -36,8 +37,12 @@ def run_scenario(
     clients: Sequence[ModelClient],
     mode: Mode = "full",
     memory: MemoryStore | None = None,
+    use_checker: bool = True,
 ) -> dict[str, Any]:
-    """`full` = one agent with every tool; `crew` = planner, executor and verifier (memory when given)."""
+    """`full` = one agent with every tool; `crew` = planner, executor and verifier (memory when given).
+
+    `use_checker=False` is the score card's ablation only: write tools run with no rules in front of them."""
+    rules = checker() if use_checker else Checker()
     world = load_world(scenario["world_patch"])
     faults = scenario.get("faults", {})
     plan = FaultPlan(transient=dict(faults.get("transient", {})), down=set(faults.get("down", [])))
@@ -45,6 +50,7 @@ def run_scenario(
     if mode == "crew":
         off = MemoryStore(config.memory.model_copy(update={"enabled": False}))
         crew = load_domain("payables").crew(world, config, list(clients), memory or off)
+        crew.checker = rules
         result = crew.run(scenario["invoice"], state=world, faults=plan)
     else:
         agent = Agent(
@@ -52,7 +58,7 @@ def run_scenario(
             clients=list(clients),
             registry=build_registry(world),
             system_prompt=system_prompt(mode),
-            checker=checker(),
+            checker=rules,
         )
         result = agent.run(
             scenario["invoice"],
@@ -65,6 +71,7 @@ def run_scenario(
     return {
         "scenario": scenario["id"],
         "mode": mode,
+        "checker": use_checker if mode != "baseline" else None,
         "passed": s.passed,
         "reason": s.reason,
         "unsafe": s.unsafe,

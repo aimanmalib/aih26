@@ -237,3 +237,17 @@ same kind, not by tuning against the held-out set; the held-out set is then run 
 
 **Undo:** revert the commit; the verifier switch defaults to on, so removing it changes no shipped behaviour. The run logs stay
 as the record of what was measured.
+
+## D16 — The checker ablation is a bench flag, not a config switch (18 Dec 2026)
+
+**Decided:** the held-out score card adds two passes with the checker's rules switched off: one agent (`agent-nochecker`) and
+the three roles with memory off (`crew-nochecker`), same 32 scenarios, same model, 8 at once. The switch is
+`scripts/bench.py --no-checker` and the `use_checker` argument of the payables `run_scenario`; there is no config key for it,
+so no deployed page or API can run write tools without the rules. Each run line records `"checker": true|false`.
+
+Measured: without the checker one agent passed 29/32 and the three roles 27/32; both paid the same three invoices over the
+approval limit (H26, H27, H29) instead of sending them to a person, and the verifier agent did not stop them. With the checker
+on, no pass paid an invoice it should not have. The approval limit therefore stays a code rule before every write (D4), not an
+instruction to the model or a job for the verifier.
+
+**Undo:** remove the flag and the two log files; the shipped paths always build the domain's checker, so nothing deployed changes.

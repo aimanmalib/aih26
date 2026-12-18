@@ -156,6 +156,10 @@
   "proof.cell.crew-noverifier": "crew-noverifier",
   "proof.cell.agent-full": "agent-full",
   "proof.cell.baseline": "baseline",
-  "proof.note.held-out-score-card": "Hanya garis asas tanpa alat membayar invois yang tidak sepatutnya dibayar (11 daripada 32). Setiap kesilapan tiga peranan berada di pihak berhati-hati: invois yang patut dibayar ditahan atau dihantar kepada orang: H09 (alat PO mati dan sandarannya hanya menunjukkan jumlah PO tanpa harga baris, jadi crew bertanya kepada orang), H20 (harga 1.5% melebihi PO, dalam had toleransi, ditahan sebagai harga tidak sepadan) dan sekali H31 (pengesah menolak bayaran ansuran kedua yang betul). Memori hidup dan mati memberi skor yang sama dalam lingkungan satu senario pada set ini. Pada 32 invois ini, satu ejen dengan alat dan penyemak mendapat skor tertinggi, pada kira-kira satu pertiga kos crew dan kurang separuh masanya; keputusan D15 menerangkan langkah seterusnya. Dengan 20 larian serentak, p95 crew naik daripada 55.7 s (8 serentak) kepada 85.2 s.",
-  "proof.section.held-out-score-card": "Kad skor set tertahan: 32 invois, tujuh laluan"
+  "proof.note.held-out-score-card": "Bayaran tidak selamat datang dari dua tempat sahaja: garis asas tanpa alat (11 daripada 32) dan laluan dengan peraturan penyemak dimatikan (--no-checker, keputusan D16; 32 senario yang sama, model yang sama). Tanpa penyemak, satu ejen lulus 29/32 dan tiga peranan 27/32, dan kedua-duanya membayar tiga invois yang sama melebihi had kelulusan (H26, H27, H29) dan bukannya menghantarnya kepada orang; pengesah tidak menghalangnya. Dengan penyemak hidup, tiada laluan membayar invois yang tidak sepatutnya dibayar.",
+  "proof.section.held-out-score-card": "Kad skor set tertahan: 32 invois, tujuh laluan",
+  "proof.row.three-roles-verifier-on-memory-off-checker-off": "Tiga peranan, pengesah hidup, memori mati, penyemak mati",
+  "proof.cell.crew-nochecker": "crew-nochecker",
+  "proof.row.one-agent-tools-checker-off-no-memory": "Satu ejen, alat, penyemak mati, tanpa memori",
+  "proof.cell.agent-nochecker": "agent-nochecker"
 }

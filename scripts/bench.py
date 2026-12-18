@@ -2,7 +2,7 @@
 
 Needs API keys in the environment; not part of CI. Never prints keys.
 Usage: uv run python -m scripts.bench --split dev [--mode full|baseline|crew] [--memory FILE]
-       [--no-verifier] [--concurrency N] [--only D01,D02] [--out runs.jsonl] [--label NAME]
+       [--no-verifier] [--no-checker] [--concurrency N] [--only D01,D02] [--out runs.jsonl] [--label NAME]
 
 A pass stops starting new runs once its spend reaches `[scorecard] max_total_usd` in config/agent.toml;
 skipped scenarios are listed, never scored as failures. A memory pass always runs one scenario at a time,
@@ -44,6 +44,9 @@ def main(argv: list[str]) -> int:
         "--memory", default="", help="crew mode: memory file to read and write (default: no memory)"
     )
     ap.add_argument("--no-verifier", action="store_true", help="crew mode ablation: skip the verifier")
+    ap.add_argument(
+        "--no-checker", action="store_true", help="full/crew ablation: write tools run with no checker rules"
+    )
     ap.add_argument("--concurrency", type=int, default=0, help="runs at once (default: config)")
     a = ap.parse_args(argv)
     cfg = configure(load_config(), a.no_verifier)
@@ -64,7 +67,7 @@ def main(argv: list[str]) -> int:
                 skipped.append(s["id"])
                 return None
         started = time.time()
-        r = run_scenario(s, cfg, build_clients(cfg), mode=a.mode, memory=memory)
+        r = run_scenario(s, cfg, build_clients(cfg), mode=a.mode, memory=memory, use_checker=not a.no_checker)
         r.update(label=a.label, split=a.split, concurrency=workers, started_utc=round(started, 3))
         r["verifier"] = cfg.crew.verifier if a.mode == "crew" else None
         r["memory"] = bool(memory)

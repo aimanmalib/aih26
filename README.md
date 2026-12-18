@@ -40,6 +40,8 @@ scenarios, run with the real model on 18 Dec 2026:
   request to final answer, USD 0.265 median per invoice (first pass).
 - Without the verifier: 31/32. One agent with tools and the checker: 32/32, USD 0.095 median. The no-tools baseline: 17/32, and
   it paid 11 invoices it should have held or sent to a person.
+- With the checker switched off, one agent passed 29/32 and the three roles 27/32; both paid three invoices over the approval
+  limit that should have gone to a person, and the verifier did not stop them.
 - Every miss of the three roles held a payable invoice or sent it to a person; none paid wrongly. Why the page still runs the
   three roles: decision D15 in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md).
 

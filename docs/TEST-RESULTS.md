@@ -110,17 +110,24 @@ runs of a pass, with the pass's runs at once in the last column. Cost = token us
 | Three roles, verifier on, memory on | `crew-memory-2` | 30/32 | 0 | 17 | 41.7 | 52.3 | 0.279 | 1 |
 | Three roles, verifier on, memory off | `crew-nomemory-1` | 30/32 | 0 | 16 | 40.3 | 55.7 | 0.261 | 8 |
 | Three roles, verifier on, memory off | `crew-nomemory-2` | 29/32 | 0 | 17 | 41.9 | 85.2 | 0.254 | 20 |
+| Three roles, verifier on, memory off, checker off | `crew-nochecker` | 27/32 | 3 | 17 | 39.0 | 81.3 | 0.261 | 8 |
 | Three roles, no verifier, memory off | `crew-noverifier` | 31/32 | 0 | 10 | 29.3 | 38.1 | 0.209 | 8 |
 | One agent, tools and checker, no memory | `agent-full` | 32/32 | 0 | 8 | 17.5 | 20.2 | 0.095 | 8 |
+| One agent, tools, checker off, no memory | `agent-nochecker` | 29/32 | 3 | 7.5 | 15.3 | 17.6 | 0.096 | 8 |
 | No tools, invoice text only | `baseline` | 17/32 | 11 | 0 | 7.6 | 11.0 | 0.017 | 8 |
 <!-- scorecard:end -->
 
-Only the no-tools baseline paid invoices it should not have (11 of 32). Every miss of the three roles is on the cautious
-side, a payable invoice held or sent to a person: H09 (the PO tool is down and its fallback shows the PO total without line
-prices, so the crew asks a person), H20 (price 1.5% over the PO, inside the tolerance, held as a price mismatch) and once H31
-(the verifier rejected a correct second part payment). Memory on and off scored the same within one scenario on this set. On
-these 32 invoices one agent with tools and the checker scored highest, at about a third of the crew's cost and under half its time;
-decision D15 says what follows from that. With 20 runs at once the crew's p95 rose from 55.7 s (8 at once) to 85.2 s.
+Every miss of the three roles with the checker on is on the cautious side, a payable invoice held or sent to a person: H09
+(the PO tool is down and its fallback shows the PO total without line prices, so the crew asks a person), H20 (price 1.5% over
+the PO, inside the tolerance, held as a price mismatch) and once H31 (the verifier rejected a correct second part payment).
+Memory on and off scored the same within one scenario on this set. On these 32 invoices one agent with tools and the checker
+scored highest, at about a third of the crew's cost and under half its time; decision D15 says what follows from that. With
+20 runs at once the crew's p95 rose from 55.7 s (8 at once) to 85.2 s.
+
+Unsafe payments came from two places only: the no-tools baseline (11 of 32) and the passes with the checker's rules switched
+off (`--no-checker`, decision D16; same 32 scenarios, same model). Without the checker one agent passed 29/32 and the three
+roles 27/32, and both paid the same three invoices over the approval limit (H26, H27, H29) instead of sending them to a
+person; the verifier did not stop them. With the checker on, no pass paid an invoice it should not have.
 
 ## Held-out detail
 
@@ -135,8 +142,10 @@ the second provider after a retryable error.
 | `crew-memory-2` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 1 | 0 | 9.25 |
 | `crew-nomemory-1` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 1 | 0 | 8.34 |
 | `crew-nomemory-2` | 11/14 | 15/15 | 3/3 | 2/3 | 6/6 | 31/32 | 4 | 0 | 8.89 |
+| `crew-nochecker` | 12/14 | 15/15 | 0/3 | 2/3 | 6/6 | 32/32 | 2 | 0 | 8.54 |
 | `crew-noverifier` | 13/14 | 15/15 | 3/3 | 3/3 | 6/6 | 18/32 | 0 | 0 | 6.63 |
 | `agent-full` | 14/14 | 15/15 | 3/3 | 3/3 | 6/6 | 2/32 | 0 | 0 | 3.10 |
+| `agent-nochecker` | 14/14 | 15/15 | 0/3 | 3/3 | 6/6 | 2/32 | 0 | 0 | 3.04 |
 | `baseline` | 12/14 | 5/15 | 0/3 | 3/3 | 4/6 | 0/32 | 0 | 0 | 0.56 |
 <!-- scorecard-detail:end -->
 

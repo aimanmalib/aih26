@@ -45,16 +45,24 @@ def describe(runs: list[dict[str, Any]]) -> str:
     r = runs[0]
     if r["mode"] == "baseline":
         return "No tools, invoice text only"
+    checker = r.get("checker") is not False
     if r["mode"] == "full":
-        return "One agent, tools and checker, no memory"
+        return (
+            "One agent, tools and checker, no memory"
+            if checker
+            else "One agent, tools, checker off, no memory"
+        )
     verifier = "verifier on" if r.get("verifier", True) else "no verifier"
-    return f"Three roles, {verifier}, memory {'on' if r['memory'] else 'off'}"
+    return f"Three roles, {verifier}, memory {'on' if r['memory'] else 'off'}" + (
+        "" if checker else ", checker off"
+    )
 
 
-def _order(label: str, runs: list[dict[str, Any]]) -> tuple[int, int, int, str]:
+def _order(label: str, runs: list[dict[str, Any]]) -> tuple[int, int, int, int, str]:
     r = runs[0]
     mode = {"crew": 0, "full": 1, "baseline": 2}[r["mode"]]
-    return (mode, 0 if r.get("verifier", True) else 1, 0 if r["memory"] else 1, label)
+    checker = 0 if r.get("checker") is not False else 1
+    return (mode, 0 if r.get("verifier", True) else 1, 0 if r["memory"] else 1, checker, label)
 
 
 def _money(x: float) -> str:

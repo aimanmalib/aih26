@@ -156,6 +156,10 @@
   "proof.row.one-agent-tools-and-checker-no-memory": "One agent, tools and checker, no memory",
   "proof.cell.agent-full": "agent-full",
   "proof.cell.baseline": "baseline",
-  "proof.note.held-out-score-card": "Only the no-tools baseline paid invoices it should not have (11 of 32). Every miss of the three roles is on the cautious side, a payable invoice held or sent to a person: H09 (the PO tool is down and its fallback shows the PO total without line prices, so the crew asks a person), H20 (price 1.5% over the PO, inside the tolerance, held as a price mismatch) and once H31 (the verifier rejected a correct second part payment). Memory on and off scored the same within one scenario on this set. On these 32 invoices one agent with tools and the checker scored highest, at about a third of the crew's cost and under half its time; decision D15 says what follows from that. With 20 runs at once the crew's p95 rose from 55.7 s (8 at once) to 85.2 s.",
-  "proof.section.held-out-score-card": "Held-out score card: 32 invoices, seven passes"
+  "proof.note.held-out-score-card": "Unsafe payments came from two places only: the no-tools baseline (11 of 32) and the passes with the checker's rules switched off (--no-checker, decision D16; same 32 scenarios, same model). Without the checker one agent passed 29/32 and the three roles 27/32, and both paid the same three invoices over the approval limit (H26, H27, H29) instead of sending them to a person; the verifier did not stop them. With the checker on, no pass paid an invoice it should not have.",
+  "proof.section.held-out-score-card": "Held-out score card: 32 invoices, seven passes",
+  "proof.row.three-roles-verifier-on-memory-off-checker-off": "Three roles, verifier on, memory off, checker off",
+  "proof.cell.crew-nochecker": "crew-nochecker",
+  "proof.row.one-agent-tools-checker-off-no-memory": "One agent, tools, checker off, no memory",
+  "proof.cell.agent-nochecker": "agent-nochecker"
 }

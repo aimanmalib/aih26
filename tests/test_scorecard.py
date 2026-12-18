@@ -70,3 +70,13 @@ def test_missing_markers_are_an_error() -> None:
 
 def test_test_results_md_matches_the_run_logs() -> None:
     assert scorecard.main(["--check"]) == 0
+
+
+def test_checker_off_passes_are_named_and_sorted_after_checker_on() -> None:
+    base = {"mode": "full", "memory": False, "verifier": None}
+    on, off = [{**base, "checker": True}], [{**base, "checker": False}]
+    assert scorecard.describe(off) == "One agent, tools, checker off, no memory"
+    assert scorecard.describe([{**base}]) == "One agent, tools and checker, no memory"
+    crew = [{"mode": "crew", "memory": False, "verifier": True, "checker": False}]
+    assert scorecard.describe(crew).endswith("checker off")
+    assert scorecard._order("a", on) < scorecard._order("b", off)
