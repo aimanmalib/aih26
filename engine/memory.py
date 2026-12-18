@@ -24,6 +24,13 @@ class Note(BaseModel):
     tags: list[str] = Field(default_factory=list)  # extra words to be found by (names, numbers)
     run_id: str = ""
     at: float = Field(default_factory=time.time)
+    # Notes with the same non-empty topic are one fact (e.g. supplier + invoice + decision): a newer one
+    # replaces the older one instead of piling up. Empty = the key and text together are the topic.
+    topic: str = ""
+    seen: int = 1  # how many runs reached this same fact
+
+    def same_fact(self) -> str:
+        return self.topic or f"{self.key}\n{self.text}"
 
 
 def words(text: str) -> set[str]:
@@ -33,6 +40,15 @@ def words(text: str) -> set[str]:
         if len(w) >= 3 and w not in _STOP:
             out.add(w)
     return out
+
+
+def _merge(old: list[Note], new: list[Note]) -> list[Note]:
+    """Old notes then new ones, keeping one note per fact: the newest text and time, the summed count."""
+    by_fact: dict[str, Note] = {}
+    for n in [*old, *new]:
+        prev = by_fact.pop(n.same_fact(), None)  # pop + re-insert moves the fact to the newest end
+        by_fact[n.same_fact()] = n.model_copy(update={"seen": n.seen + prev.seen}) if prev else n
+    return list(by_fact.values())
 
 
 class MemoryStore:
@@ -61,7 +77,7 @@ class MemoryStore:
         if not self.enabled or not notes:
             return
         with self._lock:
-            kept = (self._load() + notes)[-self.settings.max_notes :]
+            kept = _merge(self._load(), notes)[-self.settings.max_notes :]
             self.path.parent.mkdir(parents=True, exist_ok=True)
             fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=".memory-", suffix=".json")
             with os.fdopen(fd, "w", encoding="utf-8") as fh:
@@ -74,7 +90,7 @@ class MemoryStore:
             return []
         want = words(text)
         scored = []
-        for n in self.notes():
+        for n in _merge([], self.notes()):
             hits = len(want & words(" ".join([n.key, n.text, *n.tags])))
             if hits >= self.settings.min_overlap:
                 scored.append((hits, n.at, n))

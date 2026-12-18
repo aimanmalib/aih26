@@ -270,3 +270,21 @@ names; a figure swapped for another real one (31/32 for 30/32) passes. Figures w
 
 **Undo:** delete `scripts/verify.py`, `config/verify.toml`, the Makefile and the CI step; the tests that already tie the tables
 to the logs (`tests/test_scorecard.py`, `tests/test_page_results.py`) stay.
+
+## D18 — Memory keeps one note per fact, not one per run (18 Dec 2026)
+
+The live page recalled the same note four times for one invoice ("SF/1187 … was held (bank_change_unverified)"), because every
+run of the same example appended its outcome. Four copies filled four of the six recall slots and told the planner nothing new.
+
+Now a note carries a `topic`; the payables domain sets it to supplier + invoice number + decision + reason code. Storing a note
+whose topic is already in the file replaces the older note (newest text and time) and adds to its `seen` count. A different
+decision on the same invoice is a different fact and is kept beside it. Notes without a topic count as the same fact when key and
+text match. Recall merges the same way, so a file written before this change (the live one) also recalls each fact once.
+
+`tests/test_memory_autorun.py` holds three tests that fail on the old store.
+
+Not changed: the planner prompt does not show `seen`; the free-text detail stays in the note but is not part of the topic, so two
+runs with different wording of the same decision keep only the newer wording.
+
+**Undo:** drop `_merge` from `engine/memory.py` (append again) and the `topic=` line in `domains/payables/crew.py`; old files
+still load because both new fields have defaults.

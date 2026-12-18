@@ -48,6 +48,37 @@ def test_oldest_notes_drop_beyond_the_cap(tmp_path: Path) -> None:
     assert not list(tmp_path.glob(".memory-*"))  # the temporary file was renamed into place
 
 
+def test_the_same_fact_is_kept_once_with_a_newer_time_and_a_count(tmp_path: Path) -> None:
+    mem = store(tmp_path)
+    held = "invoice SF/1187 from Shree Forgings V-131 was held (bank_change_unverified)"
+    for i in range(4):  # four runs reach the same decision on the same invoice
+        mem.remember([Note(key="vendor:V-131", text=held, topic="V-131|SF/1187|held|bank", at=100.0 + i)])
+    mem.remember([Note(key="vendor:V-131", text="invoice SF/1188 was paid", topic="V-131|SF/1188|paid|")])
+    notes = mem.notes()
+    assert [(n.text, n.seen, n.at) for n in notes[:1]] == [(held, 4, 103.0)]
+    assert len(notes) == 2 and notes[-1].text == "invoice SF/1188 was paid"
+    # a different decision on the same invoice is a different fact and is kept beside it
+    mem.remember([Note(key="vendor:V-131", text="invoice SF/1187 was paid", topic="V-131|SF/1187|paid|")])
+    assert len(mem.notes()) == 3
+
+
+def test_recall_skips_repeats_already_in_an_old_file(tmp_path: Path) -> None:
+    old = {"key": "vendor:V-131", "text": "invoice SF/1187 from Shree Forgings was held", "tags": []}
+    (tmp_path / "m.json").write_text(json.dumps([old] * 4))  # notes written before topics existed
+    got = store(tmp_path).recall("Shree Forgings invoice SF/1187")
+    assert [n.text for n in got] == [old["text"]]
+
+
+def test_payables_notes_name_one_fact_per_supplier_invoice_and_decision() -> None:
+    from domains.payables.crew import _notes
+
+    world = {"as_of": "2026-12-18", "vendors": {"V-1": {"name": "Kaveri Bearings"}}}
+    d = {"vendor_id": "V-1", "invoice_number": "A-1", "status": "held", "reason_code": "over_limit"}
+    a, b = _notes(world, [d], "r1")[0], _notes(world, [dict(d, detail="other words")], "r2")[0]
+    assert a.topic == b.topic != ""
+    assert _notes(world, [dict(d, status="paid", reason_code="")], "r3")[0].topic != a.topic
+
+
 def test_words_ignore_filler_and_keep_codes() -> None:
     assert words("Tax invoice KBPL/26-27/0418 from Kaveri Pvt Ltd") == {"tax", "kbpl/26-27/0418", "kaveri"}
 
