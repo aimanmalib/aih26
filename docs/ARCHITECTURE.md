@@ -126,7 +126,7 @@ sequenceDiagram
     else write tool
         X->>K: check(tool, arguments, records)
         K-->>X: allow, or block with the rule and reason
-        Note over K,X: an approval rule with no approver also blocks;<br>the model then calls request_approval
+        Note over K,X: an approval rule with no approver also blocks,<br>so the model then calls request_approval
         X-->>M: on block: "BLOCKED by checker rule ..." (tool not run)
     end
     X->>T: run
@@ -229,7 +229,8 @@ Python packages (versions locked in `uv.lock`):
 | [httpx2](https://github.com/pydantic/httpx2) | BSD-3-Clause | HTTP transport of the Anthropic SDK, mocked in tests (development only) |
 
 Fonts: [Figtree](https://github.com/erikdkennedy/figtree) and [Geist Mono](https://github.com/vercel/geist-font), SIL Open
-Font License 1.1, loaded from Google Fonts. Diagrams: [Mermaid](https://mermaid.js.org/) syntax, drawn by GitHub. Tooling:
+Font License 1.1, loaded from Google Fonts. Diagrams: [Mermaid](https://mermaid.js.org/) syntax, drawn by GitHub;
+the PDF copy is drawn by Mermaid and [marked](https://github.com/markedjs/marked) (both MIT) in `scripts/architecture_pdf.py`. Tooling:
 [uv](https://github.com/astral-sh/uv).
 
 Patterns learned from public work, no code copied: [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

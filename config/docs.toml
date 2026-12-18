@@ -1,0 +1,12 @@
+# Exported documents. Code reads these values; change them here and run the exporter again.
+
+[architecture_pdf]
+source = "docs/ARCHITECTURE.md"
+output = "docs/ARCHITECTURE.pdf"
+# Relative links in the PDF point at the repository on GitHub, so they still open from a downloaded file.
+repo_blob_base = "https://github.com/aimanmalib/aih26/blob/main/docs/"
+# Pinned browser builds of the two open-source renderers, loaded only while exporting.
+marked_js = "https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+mermaid_js = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"
+fonts_css = "https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Geist+Mono&display=swap"
+page_format = "A4"
