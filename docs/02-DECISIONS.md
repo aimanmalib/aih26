@@ -149,3 +149,14 @@ keeps the check honest. Word-match memory is enough for the identifiers invoices
 
 **Undo:** `scripts/bench.py --mode full` and the public page still run the single agent; removing `engine/crew.py`,
 `engine/plan.py`, `engine/memory.py`, `engine/autorun.py` and `domains/payables/crew.py` returns to it.
+
+## D10 — A decision cut short by a limit goes to a person, not the records (18 Dec 2026)
+
+Review found that when the executor recorded a decision and then hit a limit (`max_steps`, `max_tool_calls`, `max_cost`,
+timeout) or a model error, the crew stopped before staging it: the payment stayed in the records with verdict `skipped`, and
+in inbox mode it reached the outbox without an approval line. Now any decision recorded in an unfinished executor run is
+undone and handed to a person (`request_approval`, reason `other`, detail naming the stop), verdict `escalated`. Regression
+tests: `tests/test_crew.py` (limit after a payment) and `tests/test_memory_autorun.py` (it lands in the approvals queue).
+
+**Why:** the verifier is the guarantee; a limit must not be a way around it. **Undo:** revert the `status != "done"` block in
+`engine/crew.py`.

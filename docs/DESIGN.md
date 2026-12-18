@@ -127,7 +127,9 @@ Each role has its own prompt ([`planner.md`](../domains/payables/planner.md), [`
 ([`engine/crew.py`](../engine/crew.py)). After every batch of tool results the executor is shown its current plan (and told
 when a tool failed) and may revise it with `update_plan`; each revision is a `plan` step in the trace. The executor's decision is
 staged: while the verifier checks, the records are as they were before it. A rejection drops the decision and sends the task back
-with the reason; after `max_revisions` the task goes to a person (`request_approval`, reason `other`).
+with the reason; after `max_revisions` the task goes to a person (`request_approval`, reason `other`). An executor run cut
+short by a limit (steps, tool calls, cost, time) or a model error never reaches the verifier, so anything it recorded is dropped
+and the task goes to a person the same way: no decision lands in the records without a `CONFIRM`.
 
 ## 9. Runs on its own
 

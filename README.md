@@ -26,7 +26,8 @@ The agent engine in [`engine/`](engine):
 - **Three roles** ([`engine/crew.py`](engine/crew.py)): a planner with no tools writes the checks; the executor runs them with
   every tool and keeps the plan current through `update_plan` after each tool result ([`engine/plan.py`](engine/plan.py)); an
   independent verifier with read-only tools sees only the staged decision and confirms or rejects it. A rejection undoes the
-  decision and sends it back with the reason; if they still disagree, a person decides.
+  decision and sends it back with the reason; if they still disagree, or the executor is cut off by a limit before the
+  check, a person decides.
 - **Memory across runs** ([`engine/memory.py`](engine/memory.py)): after each run, one note per decision goes to a file in
   `state/`; the next task about the same supplier or invoice is shown those notes. Switch it off in `config/agent.toml`.
 - **Runs on its own** ([`engine/autorun.py`](engine/autorun.py)): `uv run python -m scripts.autorun` works every invoice
