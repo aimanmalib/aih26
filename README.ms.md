@@ -1,0 +1,26 @@
+<p align="center"><img src="web/logo.svg" width="112" height="112" alt="Logo Vouch"></p>
+
+<h1 align="center">Vouch</h1>
+
+<p align="center">Penyertaan untuk <b>Agentic AI Hackathon 2026</b>, anjuran Proton Solutions.</p>
+
+<p align="center"><b>Ejen akaun belum bayar yang menyemak sebelum membayar.</b><br>
+<a href="https://vouch.sasateguh.com/"><b>demo langsung</b></a> · <a href="README.md">English</a></p>
+
+Vouch mengumpul bukti bagi satu invois pembekal: pesanan belian, terimaan barang, rekod pembekal dan sejarah akaun bank.
+Kemudian ia membayar, menahan atau meminta keputusan seseorang. Setiap bayaran melalui penyemak peraturan yang ditulis dalam kod
+dahulu, dan ejen pengesah yang berasingan menyemak semula keputusan itu.
+
+## Cuba
+
+Buka <https://vouch.sasateguh.com/>, tekan **Shree Forgings**, kemudian **Check invoice**. Keputusan yang dijangka: **Hold**, kerana
+invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh ditukar ke Bahasa Melayu dari pautan di kepala laman.
+
+## Jalankan sendiri
+
+`uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`.
+
+## Had
+
+Belum ada pasukan akaun sebenar yang menggunakan Vouch. Pembekal, GSTIN dan akaun bank adalah rekaan, dan ia tidak memindahkan wang
+sebenar. Butiran penuh, keputusan ujian dan senarai pakej sumber terbuka: [README.md](README.md) (Bahasa Inggeris).

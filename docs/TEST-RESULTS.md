@@ -112,3 +112,16 @@ records that already contained the payment under review, passed 5/8: the three c
 
 These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the
 score-card run.
+
+## Live page runs
+
+Two runs pressed on the public page <https://vouch.sasateguh.com/> in desktop Chromium, 18 Dec 2026 06:20–06:30 UTC, image built
+from code `4fe40a9` (three roles, shared memory on), recorded from the browser. Seconds and cost are the page's own result
+fields (request to final answer).
+
+| Example button | Expected | Decision shown | Verifier | Tool calls | Seconds | Cost (USD) |
+|---|---|---|---|---|---|---|
+| Kaveri Bearings | pay | Pay | confirmed | 15 | 34.7 | 0.2136 |
+| Shree Forgings | hold (unverified bank change) | Hold: `bank_change_unverified` | confirmed | 15 | 39.4 | 0.2620 |
+
+Two runs, one each; they show the page works end to end, not a rate.

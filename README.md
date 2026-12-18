@@ -1,11 +1,27 @@
-# Vouch (aih26)
+<p align="center"><img src="web/logo.svg" width="112" height="112" alt="Vouch logo"></p>
 
-An entry for **Agentic AI Hackathon 2026**, organised by Proton Solutions.
+<h1 align="center">Vouch</h1>
 
-**Vouch is an accounts-payable agent that checks before it pays.** It gathers the evidence for a supplier invoice (purchase
-order, goods receipt, supplier record, bank-detail history), then pays, holds or asks a person; every payment first passes a rule
-checker written in code, and a separate verifier agent re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md).
-Every design decision and its reason: [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
+<p align="center"><img src="https://img.shields.io/badge/license-MIT-181818" alt="License: MIT"> <img src="https://img.shields.io/badge/python-3.12-181818" alt="Python 3.12"> <a href="https://vouch.sasateguh.com/"><img src="https://img.shields.io/badge/live-vouch.sasateguh.com-ff2f00" alt="Live demo"></a></p>
+
+<p align="center">An entry for <b>Agentic AI Hackathon 2026</b>, organised by Proton Solutions.</p>
+
+<p align="center"><b>An accounts-payable agent that checks before it pays.</b> · <i>Ejen akaun belum bayar yang menyemak sebelum membayar.</i><br>
+<a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+Judge's note: Vouch checks supplier invoices before paying, for an accounts-payable lead like Meera in Pune. Open
+vouch.sasateguh.com on your phone, press **Shree Forgings**, then **Check invoice**. In about 40 seconds you will see
+**Hold**: an unverified new bank account.
+
+<p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Vouch on desktop"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Vouch on iPhone"></p>
+
+Vouch gathers the evidence for a supplier invoice: purchase order, goods receipt, supplier record and bank-detail history.
+Then it pays, holds or asks a person. Every payment first passes a rule checker written in code, and a separate verifier agent
+re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md). Every design decision and its reason:
+[docs/02-DECISIONS.md](docs/02-DECISIONS.md).
+
+<p align="center"><img src="docs/images/live-run-hold.png" width="640" alt="A real run on the live page: Vouch holds an invoice that asks to be paid to an unverified new bank account, and the verifier confirms the hold"></p>
 
 ## What is built so far
 
@@ -60,11 +76,29 @@ The service and the page:
 - **Deploy** ([`deploy/`](deploy)): one container behind the host's proxy, health-checked; `deploy/deploy.sh --undur` returns
   to the previous image in one command, and `--status` shows what runs and what the rollback target is.
 
+## Run it
+
 Run it locally: `uv run python -m api.app` (needs `ANTHROPIC_API_KEY`), then open `http://127.0.0.1:8080`.
 
 Run the checks: `bash scripts/gerbang-ujian.sh` (lint, format, type check, tests; the tests use a scripted model and need no
-network or key; the browser tests run the page in Chromium and in WebKit at iPhone 13 size). One live call per provider: `uv run python -m scripts.smoke_live` with keys set as in
-[`.env.example`](.env.example).
+network or key; the browser tests run the page in Chromium and in WebKit at iPhone 13 size). One live call per provider:
+`uv run python -m scripts.smoke_live` with keys set as in [`.env.example`](.env.example).
+
+## Test results
+
+Every number this project reports comes from [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md). So far: 8 development scenarios
+with the three roles and memory on passed 8/8, and two runs on the live page (one pay, one hold) both matched the expected
+decision. The held-out set of 32 scenarios is frozen by file hash and not run yet; its score card, the ablations and latency
+percentiles are added when it runs.
+
+## Limits
+
+- No real accounts-payable team has used Vouch yet. Meera Kulkarni is a fictional persona; suppliers, GSTINs, purchase orders
+  and bank accounts are invented.
+- It does not move money. `schedule_payment` writes to the demo's own records; there is no bank or ERP connection.
+- The held-out score has not been measured yet (see Test results).
+- Each check calls a real model, so the public page limits runs per visitor and the total spend per day; a run takes tens of
+  seconds, not milliseconds.
 
 ## Status
 
@@ -72,8 +106,6 @@ network or key; the browser tests run the page in Chromium and in WebKit at iPho
   now to the published domain **06 Safe & Reliable Agentic Systems** (with 03 Intelligent Automation and 05 Domain-Specific
   Agentic Apps). If an official problem statement fits better, it will be quoted here word for word ([DESIGN.md](docs/DESIGN.md) §1).
 - Live demo: <https://vouch.sasateguh.com/>.
-- Test results: the held-out set is frozen (file hashes in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md)); held-out scores
-  are not run yet. Every number this project reports comes from that file.
 
 ## Timeline
 
