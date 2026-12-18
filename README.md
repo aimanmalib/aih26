@@ -23,6 +23,45 @@ re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md). Every design d
 
 <p align="center"><img src="docs/images/live-run-hold.png" width="640" alt="A real run on the live page: Vouch holds an invoice that asks to be paid to an unverified new bank account, and the verifier confirms the hold"></p>
 
+## Judge's path
+
+Three steps on the live page, phone or desktop. Each expected value was measured on the live page
+([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md), Live page runs).
+
+1. Open <https://vouch.sasateguh.com/>, press **Shree Forgings**, then **Check invoice**. Expected: **Hold**, "bank details
+   changed without a call-back"; the verifier confirms it. Measured: 15 tool calls, 39.4 s on desktop, 38.6 s on an iPhone 13.
+2. Press **Kaveri Bearings** and run it. Expected: **Pay**, every check passes, the verifier confirms. Measured: 15 tool calls,
+   34.7 s.
+3. Tick **Switch off the purchase-order lookup for this run, and watch the agent work around it** and run **Kaveri
+   Bearings** again. Expected: the trace shows `get_purchase_order` failing over to `search_purchase_orders`, the executor
+   revises its plan, and the result is still **Pay**, confirmed. Measured: 19 tool calls, 39.2 s.
+
+Then, with no API key: `make verify` replays the 32-invoice score card from the saved run logs.
+
+## Problem statement
+
+The official problem statements were not available when the build started, so Vouch is aligned for now to the published
+domain **06 Safe & Reliable Agentic Systems**: "Build guardrails, human-in-the-loop verification, observability, and
+evaluation harnesses for autonomous agents." If an official problem statement fits better, it will be quoted here word for
+word ([DESIGN.md](docs/DESIGN.md) §1).
+
+| Part of the domain | What Vouch does | Code | Test | Judge's path |
+|---|---|---|---|---|
+| Guardrails | a rule checker in code runs before every payment, hold or approval request | [`engine/checker.py`](engine/checker.py), [`domains/payables/policy.py`](domains/payables/policy.py) | [`tests/test_checker.py`](tests/test_checker.py) | step 1 |
+| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person | [`engine/crew.py`](engine/crew.py) | [`tests/test_crew.py`](tests/test_crew.py) | steps 1–3 |
+| Observability | every plan, model turn, tool call, rule decision, fallback and verdict streams to the page and is kept in a trace | [`engine/trace.py`](engine/trace.py), [`api/app.py`](api/app.py) | [`tests/test_api.py`](tests/test_api.py) | step 3 |
+| Evaluation harness | 32 frozen invoices, a scorer that checks the final records in code, ablations, `make verify` | [`domains/payables/scorer.py`](domains/payables/scorer.py), [`scripts/verify.py`](scripts/verify.py) | [`tests/test_verify.py`](tests/test_verify.py) | `make verify` |
+
+## Judging criteria
+
+| Criterion | Where to look |
+|---|---|
+| Agentic Autonomy & Architecture | three roles, planning with revisions, memory across runs, inbox mode with no one watching: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| Innovation & Problem Relevance | a supplier fraud that needs records, not the invoice text, to catch: the no-tools baseline passed 17/32 and paid 11 invoices wrongly; the problem statement table above |
+| Technical Execution & Reliability | retries, named fallbacks, three-provider failover, limits per run, a frozen held-out set and `make verify`; [Test results](#test-results) |
+| Practical Impact & Usability | the page works on a phone; each decision shows its evidence; [Scale](#scale) |
+| Demonstration & Documentation | this page, the [judge's path](#judges-path), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [Run it](#run-it) |
+
 ## Run it
 
 Run it locally: `uv run python -m api.app` (needs `ANTHROPIC_API_KEY`), then open `http://127.0.0.1:8080`.
@@ -53,17 +92,29 @@ score card without a key: `make verify` (or `uv run python -m scripts.verify`). 
 SHA-256 list, scores every logged run again with the deterministic scorer, rebuilds the tables and the page's figures, and
 fails if a figure in this section is not in `docs/TEST-RESULTS.md`. It does not call the model again.
 
+## Scale
+
+Each run gets its own copy of the records, so runs do not wait on each other except for the model. One container runs a
+few runs at once and queues the rest (`[runs]` in [`config/server.toml`](config/server.toml)); a full queue answers `503`
+instead of slowing every run. Measured on the held-out set: with 20 runs at once the three roles' slow-tail time rose from
+55.7 s (8 at once) to 85.2 s, and none of those runs paid wrongly ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md)). The next
+steps for a real team: more containers behind the proxy, the shared memory file moved to a database, and the single agent
+for routine invoices, which passed 32/32 on this set at about a third of the crew's cost (decision D15).
+
 ## Limits
 
 - No real accounts-payable team has used Vouch yet. Meera Kulkarni is a fictional persona; suppliers, GSTINs, purchase orders
   and bank accounts are invented.
 - It does not move money. `schedule_payment` writes to the demo's own records; there is no bank or ERP connection.
 - 32 held-out invoices is a small set; the score card shows two passes per memory setting, not a confidence interval.
+- Page runs share one memory but each starts from fresh records, so a note can mention a payment the records do not show; the
+  agents go by the records.
 - Each check calls a real model, so the public page limits runs per visitor and the total spend per day; a run takes tens of
   seconds, not milliseconds.
 
-## What is built so far
+## What is in the code
 
+Diagrams of the workflows, autonomy, tool usage and reasoning loops: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 The agent engine in [`engine/`](engine):
 
 - **Agent loop** ([`engine/loop.py`](engine/loop.py)): asks the model, runs the tools it asks for, feeds the results back, and stops
@@ -115,13 +166,6 @@ The service and the page:
   roles (add `--memory state/memory.json` for memory); `--mode baseline` runs the same invoices with no tools.
 - **Deploy** ([`deploy/`](deploy)): one container behind the host's proxy, health-checked; `deploy/deploy.sh --undur` returns
   to the previous image in one command, and `--status` shows what runs and what the rollback target is.
-
-## Status
-
-- Problem statement: the official problem statements were not available when the build started, so the project is aligned for
-  now to the published domain **06 Safe & Reliable Agentic Systems** (with 03 Intelligent Automation and 05 Domain-Specific
-  Agentic Apps). If an official problem statement fits better, it will be quoted here word for word ([DESIGN.md](docs/DESIGN.md) §1).
-- Live demo: <https://vouch.sasateguh.com/>.
 
 ## Timeline
 

@@ -33,4 +33,5 @@ peranan dengan memori lulus 32/32. Semua angka:
 ## Had
 
 Belum ada pasukan akaun sebenar yang menggunakan Vouch. Pembekal, GSTIN dan akaun bank adalah rekaan, dan ia tidak memindahkan wang
-sebenar. Butiran penuh, keputusan ujian dan senarai pakej sumber terbuka: [README.md](README.md) (Bahasa Inggeris).
+sebenar. Butiran penuh, laluan juri, keputusan ujian dan senarai pakej sumber terbuka: [README.md](README.md); rajah aliran kerja ejen,
+autonomi, penggunaan alat dan gelung penaakulan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (kedua-duanya Bahasa Inggeris).

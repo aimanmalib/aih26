@@ -650,10 +650,40 @@
             "text": "0.2282",
             "num": true
           }
+        ],
+        [
+          {
+            "text": "Kaveri Bearings, PO lookup off",
+            "key": "proof.row.kaveri-bearings-po-lookup-off"
+          },
+          {
+            "text": "Pay",
+            "key": "proof.cell.pay"
+          },
+          {
+            "text": "Pay",
+            "key": "proof.cell.pay"
+          },
+          {
+            "text": "confirmed",
+            "key": "proof.cell.confirmed"
+          },
+          {
+            "text": "19",
+            "num": true
+          },
+          {
+            "text": "39.2",
+            "num": true
+          },
+          {
+            "text": "0.2337",
+            "num": true
+          }
         ]
       ],
       "note": {
-        "text": "Three runs, one per row; they show the page works end to end on desktop and phone, not a rate.",
+        "text": "Four runs, one per row; they show the page works end to end on desktop and phone and around a missing tool, not a rate.",
         "key": "proof.note.live-page-runs"
       }
     }
@@ -661,7 +691,7 @@
   "unit_cost": {
     "min": 0.2136,
     "max": 0.262,
-    "runs": 3,
+    "runs": 4,
     "section": "live-page-runs"
   }
 }

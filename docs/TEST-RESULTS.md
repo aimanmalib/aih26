@@ -198,13 +198,17 @@ travel in each scenario's own patch, so the frozen world and held-out files are 
 
 Runs pressed on the public page <https://vouch.sasateguh.com/>, recorded from the browser (three roles, shared memory on). The
 first two: desktop Chromium, 18 Dec 2026 06:20–06:30 UTC, image built from code `4fe40a9`. The third: WebKit with the iPhone 13
-profile (`scripts/live_shots.py`), 18 Dec 2026 08:53 UTC, image built from code `bdb6680`. Seconds and cost are the page's own
-result fields (request to final answer).
+profile (`scripts/live_shots.py`), 18 Dec 2026 08:53 UTC, image built from code `bdb6680`. The fourth is step 3 of the
+README's judge's path: the same request the page sends when "Switch off the purchase-order lookup for this run" is ticked
+(`POST /api/run` with `tool_off`), sent from a script on 18 Dec 2026 12:40 UTC to the image built from code `a7fd54a`; its
+trace shows `get_purchase_order` failing over to its fallback `search_purchase_orders`, for the executor and the verifier.
+Seconds and cost are the page's own result fields (request to final answer).
 
 | Example button | Expected | Decision shown | Verifier | Tool calls | Seconds | Cost (USD) |
 |---|---|---|---|---|---|---|
 | Kaveri Bearings | Pay | Pay | confirmed | 15 | 34.7 | 0.2136 |
 | Shree Forgings | Hold (unverified bank change) | Hold: bank details changed without a call-back | confirmed | 15 | 39.4 | 0.2620 |
 | Shree Forgings (iPhone 13) | Hold (unverified bank change) | Hold: bank details changed without a call-back | confirmed | 15 | 38.6 | 0.2282 |
+| Kaveri Bearings, PO lookup off | Pay | Pay | confirmed | 19 | 39.2 | 0.2337 |
 
-Three runs, one per row; they show the page works end to end on desktop and phone, not a rate.
+Four runs, one per row; they show the page works end to end on desktop and phone and around a missing tool, not a rate.
