@@ -73,6 +73,16 @@ export function renderProof(box, t, has) {
   );
 }
 
+// One line of unit economics: the measured range of model cost per checked invoice, from results.json.
+export function renderUnitCost(node, t) {
+  const u = results?.unit_cost;
+  node.hidden = !u;
+  if (!u) return;
+  const money = (v) => `$${v.toFixed(2)}`;
+  const range = u.min === u.max ? money(u.min) : `${money(u.min)}–${money(u.max)}`;
+  node.textContent = t("proof.unit_cost", { range, runs: u.runs });
+}
+
 export function renderVideo(section, link, url) {
   section.hidden = !url;
   if (url) link.href = url;

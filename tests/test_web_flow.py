@@ -89,6 +89,9 @@ def check_page_sections(page: Any) -> None:
     assert figures.first.locator("tbody tr").count() == len(first["rows"])
     assert figures.first.locator("tbody tr").first.locator("td").first.inner_text() == first["rows"][0][1]
     assert figures.first.locator("figcaption").inner_text() == first["note"]
+    u = RESULTS["unit_cost"]
+    assert page.locator("#unit-cost").inner_text().endswith(f"over {u['runs']} measured runs.")
+    assert f"${u['min']:.2f}" in page.locator("#unit-cost").inner_text()
     faq = page.locator("#faq details.qa")
     assert faq.count() >= 5
     faq.last.locator("summary").click()

@@ -31,6 +31,13 @@ def test_a_section_becomes_its_table_and_caveat() -> None:
     assert out["note"] == "These are eight runs, not the score card."
 
 
+def test_unit_cost_is_the_measured_range_of_one_column() -> None:
+    out = build(SAMPLE, ["Runs"], "Runs", "Cost (USD)")["unit_cost"]
+    assert out == {"min": 0.01, "max": 0.07, "runs": 2, "section": "runs"}
+    with pytest.raises(ValueError, match="Seconds"):
+        build(SAMPLE, ["Runs"], "Runs", "Seconds")
+
+
 def test_a_missing_section_is_an_error_not_an_empty_table() -> None:
     with pytest.raises(ValueError, match="Nope"):
         build(SAMPLE, ["Nope"])

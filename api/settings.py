@@ -39,6 +39,8 @@ class PageSection(BaseModel):
     switchable_tools: list[str] = Field(default_factory=list)
     video_url: str = ""
     results_sections: list[str] = Field(default_factory=list)
+    unit_cost_section: str = ""
+    unit_cost_column: str = ""
 
 
 class RateLimitSection(BaseModel):

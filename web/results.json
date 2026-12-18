@@ -70,5 +70,11 @@
       ],
       "note": "Two runs, one each; they show the page works end to end, not a rate."
     }
-  ]
+  ],
+  "unit_cost": {
+    "min": 0.2136,
+    "max": 0.262,
+    "runs": 2,
+    "section": "live-page-runs"
+  }
 }

@@ -50,13 +50,36 @@ def section(markdown: str, title: str) -> dict[str, Any]:
     }
 
 
-def build(markdown: str, titles: list[str]) -> dict[str, Any]:
-    return {"source": "docs/TEST-RESULTS.md", "sections": [section(markdown, t) for t in titles]}
+def unit_cost(sections: list[dict[str, Any]], title: str, column: str) -> dict[str, Any] | None:
+    """Lowest and highest measured cost per invoice, from one column of one section."""
+    if not title:
+        return None
+    found = next((s for s in sections if s["title"] == title), None)
+    if found is None or column not in found["columns"]:
+        raise ValueError(f"unit cost: no column '{column}' in section '{title}'")
+    i = found["columns"].index(column)
+    values = [float(r[i]) for r in found["rows"]]
+    return {"min": min(values), "max": max(values), "runs": len(values), "section": found["id"]}
+
+
+def build(markdown: str, titles: list[str], cost_section: str = "", cost_column: str = "") -> dict[str, Any]:
+    sections = [section(markdown, t) for t in titles]
+    return {
+        "source": "docs/TEST-RESULTS.md",
+        "sections": sections,
+        "unit_cost": unit_cost(sections, cost_section, cost_column),
+    }
 
 
 def render() -> str:
-    titles = load_server_config().page.results_sections
-    return json.dumps(build(SOURCE.read_text(encoding="utf-8"), titles), ensure_ascii=False, indent=2) + "\n"
+    page = load_server_config().page
+    out = build(
+        SOURCE.read_text(encoding="utf-8"),
+        page.results_sections,
+        page.unit_cost_section,
+        page.unit_cost_column,
+    )
+    return json.dumps(out, ensure_ascii=False, indent=2) + "\n"
 
 
 def main() -> int:

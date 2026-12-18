@@ -37,6 +37,7 @@ function renderPage() {
   page.renderToolSwitch($("tool-switch"), meta.switchable_tools || [], t, has);
   page.renderProof($("proof-tables"), t, has);
   page.renderFaq($("faq"), t, has);
+  page.renderUnitCost($("unit-cost"), t);
   page.renderVideo($("video"), $("video-link"), meta.video_url);
 }
 

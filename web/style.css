@@ -172,6 +172,7 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 .proof, .video, .faq-wrap { padding-block: 0 var(--section); }
 .proof h2, .video h2, .faq-wrap h2 { font-size: var(--h2); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
 .section-lede { color: var(--ink-2); max-width: 62ch; margin: calc(var(--u) * 1.5) 0 0; }
+.unit-cost { margin: calc(var(--u) * 3) 0 0; font-size: var(--h3); font-weight: 700; letter-spacing: -0.01em; max-width: 40ch; }
 .measured-list { display: grid; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 4); }
 .measured { margin: 0; min-width: 0; }
 .measured h3 { margin: 0 0 var(--u); font-size: var(--h3); letter-spacing: -0.01em; }
