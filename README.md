@@ -57,6 +57,24 @@ Three steps on the live page, phone or desktop. Each expected value was measured
 
 Then, with no API key: `make verify` replays the 32-invoice score card from the saved run logs.
 
+## Why this matters
+
+- **Supplier payment fraud is large and growing.** In 2025 the FBI's Internet Crime Complaint Center received 24,768
+  business email compromise complaints, with reported losses of $3,046,598,558, second only to investment fraud
+  ([IC3 2025 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), pages 25–26). The year
+  before it was 21,442 complaints and $2,770,151,146
+  ([IC3 2024 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf), pages 18–19).
+- **It targets the payment Vouch checks.** The same report defines the scam as one "targeting businesses or individuals
+  working with suppliers and/or businesses regularly performing wire transfer payments" (2025 report, Appendix B).
+- **Fake invoices are common inside companies too.** Across 2,402 fraud cases in 143 countries, billing schemes appeared in
+  21 per cent of cases, with a median loss of $90,000
+  ([ACFE, Occupational Fraud 2026: A Report to the Nations, key findings](https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2026/infographics/key-findings.pdf)).
+
+The suppliers, GSTINs and bank accounts in the demo are invented. The GSTIN check is also run, unchanged, on real
+registrations that four listed companies publish (IDBI Bank, IDFC FIRST Bank, Kotak Mahindra Bank, Bharti Airtel): one
+GSTIN for every state code, each with the link to the document that prints it, and every one-character change to them is
+rejected ([`tests/data/real_gstins.csv`](tests/data/real_gstins.csv), [`tests/test_real_gstins.py`](tests/test_real_gstins.py)).
+
 ## Problem statement
 
 Problem statement: "Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents."

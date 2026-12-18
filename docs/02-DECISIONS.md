@@ -445,3 +445,23 @@ The figures check skips that line, since its numbers are policy, not measurement
 `policy.toml` must not leave an old number in the documents.
 
 **Undo:** remove `[pay_rule]` and the check in `scripts/verify.py`; the documents then quote the rule as ordinary text.
+
+## D28 — Sourced problem figures, and real GSTINs as test data only (19 Dec 2026)
+
+**Decided:** README "Why this matters" (and README.ms, DESIGN References, one FAQ entry on the page) quotes figures only from
+reports read in full for this entry: the FBI IC3 2025 and 2024 Internet Crime Reports (business email compromise complaints
+and losses, and the report's own definition of the scam) and the ACFE 2026 Report to the Nations key findings (billing
+schemes). Each figure carries its link and year. Figures from sources that could not be read here (the RBI annual report's
+fraud tables, the AFP payments fraud survey) are not used. `tests/data/real_gstins.csv` holds one real GSTIN for every
+state code in `domains/payables/gstin.py`, taken from state-wise lists that four listed companies publish (IDBI Bank,
+IDFC FIRST Bank, Kotak Mahindra Bank, Bharti Airtel), with the source URL and the state name as printed;
+`tests/test_real_gstins.py` requires the unchanged validator to accept each one, read the printed state, and reject every
+one-character change. The demo's suppliers and GSTINs stay invented, and the README says so.
+
+**Why:** a judge should be able to check that the problem is real and that the GSTIN rule holds on registrations that exist,
+without the demo world (and so the measured score card) changing. One row per state code also checks the state table
+against real data: dropping a code or attaching a code to the wrong state turns the test red. Airtel's list still carries a
+pre-2020 code 25 (Daman and Diu) registration; the validator rejects code 25, as current registrations there use code 26, so
+that row is not in the file.
+
+**Undo:** delete the CSV, the test and the README section; nothing in the agent reads them.

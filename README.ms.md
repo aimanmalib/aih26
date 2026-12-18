@@ -27,6 +27,23 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 Penyedia 2 dan 3 (Gemini, kemudian Llama 3.3 70B di Cloudflare Workers AI) dipanggil melalui mana-mana gerbang serasi OpenAI:
 tetapkan `AIH26_GATEWAY_BASE_URL` kepada alamat gerbang dan kuncinya dengan nama dalam [`.env.example`](.env.example).
 
+## Kenapa ini penting
+
+- Pada 2025, Internet Crime Complaint Center FBI menerima 24,768 aduan *business email compromise* (penipuan e-mel
+  perniagaan) dengan kerugian dilaporkan $3,046,598,558, kedua selepas penipuan pelaburan
+  ([IC3 2025 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), halaman 25–26); setahun
+  sebelumnya 21,442 aduan dan $2,770,151,146
+  ([IC3 2024 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf), halaman 18–19).
+- Laporan itu mentakrifkannya sebagai penipuan yang menyasarkan perniagaan yang berurusan dengan pembekal dan kerap membayar
+  melalui pindahan wang (laporan 2025, Lampiran B).
+- Daripada 2,402 kes penipuan di 143 negara, skim pengebilan (invois palsu) muncul dalam 21 peratus kes, dengan kerugian median
+  $90,000 ([ACFE, Occupational Fraud 2026: A Report to the Nations](https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2026/infographics/key-findings.pdf)).
+
+Pembekal, GSTIN dan akaun bank dalam demo direka. Semakan GSTIN turut dijalankan, tanpa diubah, atas pendaftaran sebenar yang
+diterbitkan empat syarikat tersenarai (IDBI Bank, IDFC FIRST Bank, Kotak Mahindra Bank, Bharti Airtel): satu GSTIN untuk
+setiap kod negeri, setiap satu dengan pautan dokumen yang mencetaknya, dan setiap perubahan satu aksara ditolak
+([`tests/data/real_gstins.csv`](tests/data/real_gstins.csv), [`tests/test_real_gstins.py`](tests/test_real_gstins.py)).
+
 ## Pernyataan masalah
 
 Problem statement: "Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents."

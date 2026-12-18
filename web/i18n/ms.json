@@ -135,6 +135,8 @@
   "faq.4.a": "Alat itu gagal untuk larian anda sahaja. Ejen beralih kepada carian pesanan belian, atau menahan invois jika tidak dapat dipadankan. Jejak menandakan kegagalan itu dan apa yang ejen buat seterusnya.",
   "faq.5.q": "Apa yang belum boleh dibuatnya?",
   "faq.5.a": "Ia membaca teks invois, bukan PDF atau imbasan. Ia tidak disambung ke bank atau sistem perakaunan sebenar. Halaman ini berkongsi satu memori antara pelawat dan ia bermula kosong bila servis dimulakan semula. Larian setiap pelawat dan setiap hari dihadkan kerana setiap larian menggunakan masa model sebenar.",
+  "faq.6.q": "Adakah ini masalah sebenar?",
+  "faq.6.a": "Ya. Pada 2025, Internet Crime Complaint Center FBI menerima 24,768 aduan penipuan e-mel perniagaan (business email compromise), dengan kerugian dilaporkan $3,046,598,558 (IC3 2025 Internet Crime Report). Ia menyifatkan penipuan ini menyasarkan perniagaan yang berurusan dengan pembekal dan membayar melalui pindahan wang, iaitu bayaran yang Vouch semak. Pembekal di sini direka, tetapi semakan GSTIN turut diuji atas pendaftaran sebenar yang diterbitkan empat syarikat tersenarai, satu untuk setiap kod negeri.",
   "proof.unit_cost": "Kos model setiap invois yang disemak di halaman ini: {range}, daripada {runs} larian yang diukur.",
   "shown.title": "Semakan yang sama, di telefon dan di meja",
   "shown.lede": "Skrin daripada larian sebenar yang ditekan di halaman ini: invois Shree Forgings, ditahan kerana butiran banknya berubah tanpa panggilan balik. Terang atau gelap ikut peranti anda.",

@@ -135,6 +135,8 @@
   "faq.4.a": "That tool fails for your run only. The agent falls back to searching purchase orders, or holds the invoice if it cannot match it. The trace marks the failure and what it did next.",
   "faq.5.q": "What can it not do yet?",
   "faq.5.a": "It reads invoice text, not PDFs or scans. It is not connected to a real bank or accounting system. The page shares one memory between visitors and it starts empty when the service restarts. Runs per visitor and per day are limited because each run costs real model time.",
+  "faq.6.q": "Is this a real problem?",
+  "faq.6.a": "Yes. In 2025 the FBI’s Internet Crime Complaint Center received 24,768 business email compromise complaints, with $3,046,598,558 in reported losses (IC3 2025 Internet Crime Report). It describes the scam as aimed at businesses that work with suppliers and pay by wire transfer, which is the payment Vouch checks. The suppliers here are invented, but the GSTIN check is also tested on real registrations that four listed companies publish, one for every state code.",
   "proof.unit_cost": "Model cost per checked invoice on this page: {range}, over {runs} measured runs.",
   "shown.title": "The same check, on a phone and at a desk",
   "shown.lede": "Screens from real runs pressed on this page: the Shree Forgings invoice, held because its bank details changed without a call-back. Light or dark follows your device.",
