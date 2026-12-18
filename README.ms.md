@@ -20,6 +20,13 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 
 `uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`.
 
+## Keputusan ujian
+
+Pada 32 senario set tertahan yang dibekukan, dengan model sebenar (18 Dis 2026): tiga peranan dengan memori lulus 30/32 dalam
+dua laluan, tanpa bayaran tidak selamat; p50 41.2 s, p95 53.5 s dari permintaan hingga jawapan akhir. Satu ejen dengan alat dan
+penyemak: 32/32. Garis asas tanpa alat: 17/32, dan ia membayar 11 invois yang patut ditahan. Semua angka:
+[docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) (Bahasa Inggeris).
+
 ## Had
 
 Belum ada pasukan akaun sebenar yang menggunakan Vouch. Pembekal, GSTIN dan akaun bank adalah rekaan, dan ia tidak memindahkan wang

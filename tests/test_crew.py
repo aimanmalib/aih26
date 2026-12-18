@@ -228,3 +228,19 @@ def test_decision_cut_short_by_a_limit_goes_to_a_person_not_the_records(
     assert "executor stopped before verification" in world["decisions"][0]["detail"]
     assert clients["verifier"][0].seen == []  # nothing was confirmed on its behalf
     assert "escalate" in result.trace.kinds()
+
+
+def test_verifier_off_keeps_the_executor_decision_unchecked(config: AgentConfig, tmp_path: Path) -> None:
+    """Score-card ablation: with the verifier off, no verifier model call is made and the decision stands."""
+    world = load_world()
+    off = config.model_copy(update={"crew": config.crew.model_copy(update={"verifier": False})})
+    clients = roles([hold("price_mismatch"), say("Decision: HOLD")], [])
+    result = crew_for(world, off, clients, memory(tmp_path, enabled=False)).run(KAVERI, state=world)
+
+    assert result.verdict == "off"
+    assert [s.role for s in result.trace.steps if s.kind == "model"] == ["planner", "executor", "executor"]
+    assert [d["status"] for d in world["decisions"]] == ["held"]
+
+
+def test_verifier_is_on_in_the_shipped_config(config: AgentConfig) -> None:
+    assert config.crew.verifier is True

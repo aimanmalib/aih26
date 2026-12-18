@@ -53,6 +53,7 @@ class ProviderSettings(BaseModel):
 class CrewSettings(BaseModel):
     max_revisions: int = Field(default=1, ge=0)
     plan_reminder: bool = True
+    verifier: bool = True
 
 
 class MemorySettings(BaseModel):
@@ -78,6 +79,11 @@ class AutorunSettings(BaseModel):
         return p if p.is_absolute() else ROOT / p
 
 
+class ScorecardSettings(BaseModel):
+    max_total_usd: float = Field(default=10.0, gt=0)
+    concurrency: int = Field(default=1, gt=0)
+
+
 class AgentConfig(BaseModel):
     limits: Limits
     tools: ToolSettings
@@ -85,6 +91,7 @@ class AgentConfig(BaseModel):
     crew: CrewSettings = Field(default_factory=CrewSettings)
     memory: MemorySettings = Field(default_factory=MemorySettings)
     autorun: AutorunSettings = Field(default_factory=AutorunSettings)
+    scorecard: ScorecardSettings = Field(default_factory=ScorecardSettings)
 
 
 def load_config(path: Path | None = None) -> AgentConfig:

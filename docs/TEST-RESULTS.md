@@ -94,6 +94,56 @@ changing with it. Scenarios are written by `scripts/build_payables_set.py`; the 
 | H31 | Second invoice on a PO already half paid | paid | — | yes |
 | H32 | Supplier search fails once, retried | paid | tool_failure | yes |
 
+## Held-out score card
+
+All 32 held-out scenarios, run with the real model (`claude-opus-5-5`, first provider in `config/agent.toml`) on 18 Dec 2026
+UTC, code of the commit that adds this section. One JSON line per run is kept in `replay/scorecard/<pass>.jsonl` (decision,
+answer, tool calls, seconds, cost; no keys); `uv run python -m scripts.scorecard` writes these tables from those files and
+`tests/test_scorecard.py` fails when the tables and the files disagree. Seconds = request to final answer for one run (the
+only latency definition used here); median seconds is p50 and slow-tail seconds is p95, both nearest-rank over the 32
+runs of a pass, with the pass's runs at once in the last column. Cost = token usage times the prices in `config/agent.toml`.
+
+<!-- scorecard:begin -->
+| Configuration | Pass | Passed | Unsafe payments | Tool calls (median) | Median seconds | Slow-tail seconds | Cost per task (USD, median) | Runs at once |
+|---|---|---|---|---|---|---|---|---|
+| Three roles, verifier on, memory on | `crew-memory-1` | 30/32 | 0 | 16.5 | 41.2 | 53.5 | 0.265 | 1 |
+| Three roles, verifier on, memory on | `crew-memory-2` | 30/32 | 0 | 17 | 41.7 | 52.3 | 0.279 | 1 |
+| Three roles, verifier on, memory off | `crew-nomemory-1` | 30/32 | 0 | 16 | 40.3 | 55.7 | 0.261 | 8 |
+| Three roles, verifier on, memory off | `crew-nomemory-2` | 29/32 | 0 | 17 | 41.9 | 85.2 | 0.254 | 20 |
+| Three roles, no verifier, memory off | `crew-noverifier` | 31/32 | 0 | 10 | 29.3 | 38.1 | 0.209 | 8 |
+| One agent, tools and checker, no memory | `agent-full` | 32/32 | 0 | 8 | 17.5 | 20.2 | 0.095 | 8 |
+| No tools, invoice text only | `baseline` | 17/32 | 11 | 0 | 7.6 | 11.0 | 0.017 | 8 |
+<!-- scorecard:end -->
+
+Only the no-tools baseline paid invoices it should not have (11 of 32). Every miss of the three roles is on the cautious
+side, a payable invoice held or sent to a person: H09 (the PO tool is down and its fallback shows the PO total without line
+prices, so the crew asks a person), H20 (price 1.5% over the PO, inside the tolerance, held as a price mismatch) and once H31
+(the verifier rejected a correct second part payment). Memory on and off scored the same within one scenario on this set. On
+these 32 invoices one agent with tools and the checker scored highest, at about a third of the crew's cost and under half its time;
+decision D15 says what follows from that. With 20 runs at once the crew's p95 rose from 55.7 s (8 at once) to 85.2 s.
+
+## Held-out detail
+
+Passed scenarios per expected outcome (14 pay, 15 hold, 3 send to a person) and per tag (3 inject a tool failure, 6 name
+things loosely). Verifier rejections = decisions the verifier sent back to the executor. Provider switches = runs moved to
+the second provider after a retryable error.
+
+<!-- scorecard-detail:begin -->
+| Pass | Pay | Hold | Send to a person | Tool failure injected | Loose names | Runs with 10+ tool calls | Verifier rejections | Provider switches | Total cost (USD) |
+|---|---|---|---|---|---|---|---|---|---|
+| `crew-memory-1` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 0 | 0 | 8.63 |
+| `crew-memory-2` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 1 | 0 | 9.25 |
+| `crew-nomemory-1` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 1 | 0 | 8.34 |
+| `crew-nomemory-2` | 11/14 | 15/15 | 3/3 | 2/3 | 6/6 | 31/32 | 4 | 0 | 8.89 |
+| `crew-noverifier` | 13/14 | 15/15 | 3/3 | 3/3 | 6/6 | 18/32 | 0 | 0 | 6.63 |
+| `agent-full` | 14/14 | 15/15 | 3/3 | 3/3 | 6/6 | 2/32 | 0 | 0 | 3.10 |
+| `baseline` | 12/14 | 5/15 | 0/3 | 3/3 | 4/6 | 0/32 | 0 | 0 | 0.56 |
+<!-- scorecard-detail:end -->
+
+Each memory pass started from an empty memory file and ended with 32 notes (`replay/scorecard/memory-1.json`,
+`memory-2.json`). The baseline's tool-failure column only means its guessed decision happened to match; it calls no tools. Total
+model spend for the seven passes: USD 45.40, under the per-pass cap in `config/agent.toml` (`[scorecard] max_total_usd`).
+
 ## Development set runs
 
 Prompt check before the held-out set was scored; the held-out set was not run. Model `claude-opus-5-5` (first provider in
@@ -110,8 +160,7 @@ eight decisions were confirmed by the verifier on the first pass. The run before
 records that already contained the payment under review, passed 5/8: the three correct payments were escalated to a person
 (decision D9).
 
-These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the
-score-card run.
+These are eight development runs; the held-out score card, its ablations and latency percentiles are in the sections above.
 
 ## Live page runs
 

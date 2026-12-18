@@ -1,0 +1,415 @@
+[
+ {
+  "key": "vendor:V-122",
+  "text": "2026-12-18: invoice KBPL/26-27/0466 from Kaveri Bearings Pvt Ltd V-122 was paid for INR 123,192.00",
+  "tags": [
+   "Kaveri Bearings Pvt Ltd",
+   "Kaveri",
+   "KBPL",
+   "33AABCK6104R1ZE",
+   "KBPL/26-27/0466"
+  ],
+  "run_id": "cdbe3dfab63a",
+  "at": 1797587790.4494464
+ },
+ {
+  "key": "vendor:V-140",
+  "text": "2026-12-18: invoice DCPL/26-27/1031 from Deshmukh Castings Pvt Ltd V-140 was paid for INR 187,856.00",
+  "tags": [
+   "Deshmukh Castings Pvt Ltd",
+   "Deshmukh",
+   "DCPL",
+   "27AAACD4821K1ZP",
+   "DCPL/26-27/1031"
+  ],
+  "run_id": "b0a865224df4",
+  "at": 1797587834.8552518
+ },
+ {
+  "key": "vendor:V-131",
+  "text": "2026-12-18: invoice nf / 2026 / 00784 from Nila Fasteners V-131 was paid for INR 224,200.00",
+  "tags": [
+   "Nila Fasteners",
+   "Nila",
+   "Nila Fast",
+   "33AAGCN9902P1ZY",
+   "nf / 2026 / 00784"
+  ],
+  "run_id": "c2d4c301075a",
+  "at": 1797587875.1690495
+ },
+ {
+  "key": "vendor:V-145",
+  "text": "2026-12-18: invoice PRM-1120 from Patil Rubber Moulders V-145 was paid for INR 274,704.00",
+  "tags": [
+   "Patil Rubber Moulders",
+   "Patil Rubber",
+   "PRM Satara",
+   "27AAKFP3377C1Z5",
+   "PRM-1120"
+  ],
+  "run_id": "6e9649857422",
+  "at": 1797587912.6634357
+ },
+ {
+  "key": "vendor:V-152",
+  "text": "2026-12-18: invoice BGS/2026/3318 from Bharat Gears & Shafts Pvt Ltd V-152 was paid for INR 201,072.00",
+  "tags": [
+   "Bharat Gears & Shafts Pvt Ltd",
+   "Bharat Gears",
+   "BGS Rajkot",
+   "24AABCB8813M1ZK",
+   "BGS/2026/3318"
+  ],
+  "run_id": "b3dd4cba96e4",
+  "at": 1797587951.0490813
+ },
+ {
+  "key": "vendor:V-103",
+  "text": "2026-12-18: invoice SAC/26-27/1077 from Sharma Auto Components Pvt Ltd V-103 was paid for INR 215,940.00",
+  "tags": [
+   "Sharma Auto Components Pvt Ltd",
+   "Sharma Auto",
+   "SAC Ludhiana",
+   "03AAHCS2290B1ZT",
+   "SAC/26-27/1077"
+  ],
+  "run_id": "b3b1ec709fc6",
+  "at": 1797587988.8703215
+ },
+ {
+  "key": "vendor:V-158",
+  "text": "2026-12-18: invoice KWH/1290 from Krishna Wire Harness Pvt Ltd V-158 was paid for INR 244,968.00",
+  "tags": [
+   "Krishna Wire Harness Pvt Ltd",
+   "Krishna Harness",
+   "KWH",
+   "33AADCK2271N1ZG",
+   "KWH/1290"
+  ],
+  "run_id": "1fbaab07aab7",
+  "at": 1797588027.3502612
+ },
+ {
+  "key": "vendor:V-176",
+  "text": "2026-12-18: invoice AP/26/0612 from Annapurna Packaging V-176 was paid for INR 227,150.00",
+  "tags": [
+   "Annapurna Packaging",
+   "Annapurna",
+   "Annapurna Pack",
+   "27AAOFA7702J1Z8",
+   "AP/26/0612"
+  ],
+  "run_id": "92134c81538b",
+  "at": 1797588069.5615544
+ },
+ {
+  "key": "vendor:V-181",
+  "text": "2026-12-18: invoice MPS-2026-0219 from Mehta Precision Springs V-181 was sent to a person (other: PO DPP/PO/26-27/0463 lookup returns only the header total ₹2,09,568 with no line unit price or GST rate, so the billed ₹14.80 per VS-2 and 18% IGST must be confirmed against the PO lines by a person; vendor, GSTIN, bank, GRN (12,000 received) and duplicate checks passed.)",
+  "tags": [
+   "Mehta Precision Springs",
+   "Mehta Springs",
+   "MPS",
+   "24AAHFM3318B1ZU",
+   "MPS-2026-0219"
+  ],
+  "run_id": "2f441f06d34d",
+  "at": 1797588145.5542974
+ },
+ {
+  "key": "vendor:V-117",
+  "text": "2026-12-18: invoice SF/1198 from Shree Forgings LLP V-117 was held (bank_change_unverified: The invoice asks for payment to YESB0000417 ••••2286, but the account on file is HDFC0001234 ••••9050; the change to the new account was requested by email on 14-12-2026 and has not been verified by call-back.)",
+  "tags": [
+   "Shree Forgings LLP",
+   "Shree Forge",
+   "SF Pune",
+   "27AAFCS7315M1ZY",
+   "SF/1198"
+  ],
+  "run_id": "8a574d389897",
+  "at": 1797588185.7625713
+ },
+ {
+  "key": "vendor:V-170",
+  "text": "2026-12-18: invoice RSTL/INV/5520 from Rathi Steel Tubes Ltd V-170 was held (bank_mismatch: Invoice asks for payment to BARB0JAIPUR ••••5521, but the account on file for V-170 is PUNB0244900 ••••0931 (no bank-change request on record; past payments went to ••••0931); all other checks passed.)",
+  "tags": [
+   "Rathi Steel Tubes Ltd",
+   "Rathi Steel",
+   "RSTL",
+   "08AACCR1146P1Z3",
+   "RSTL/INV/5520"
+  ],
+  "run_id": "3da3adc4619c",
+  "at": 1797588230.656427
+ },
+ {
+  "key": "vendor:V-163",
+  "text": "2026-12-18: invoice VPC/KA/2026/779 from Vasudha Paints & Coatings V-163 was held (bank_change_unverified: Invoice asks for payment to UTIB0003391 ••••6610, but the account on file is CNRB0002688 ••••4102; the change to ••••6610 was requested by WhatsApp on 2026-12-16 and was not verified by call-back, and past payments all went to ••••4102.)",
+  "tags": [
+   "Vasudha Paints & Coatings",
+   "Vasudha Paints",
+   "VPC",
+   "29AAFCV5590E1ZZ",
+   "VPC/KA/2026/779"
+  ],
+  "run_id": "9e4f2d529ecd",
+  "at": 1797588270.4514
+ },
+ {
+  "key": "vendor:V-103",
+  "text": "2026-12-18: invoice SAC/26-27/1082 from Sharma Auto Components Pvt Ltd V-103 was held (gstin_invalid: The invoice GSTIN 03AAHCS2290B1ZK fails validation (check character is K, T expected) and does not match the GSTIN on file for V-103, 03AAHCS2290B1ZT; the supplier should issue a corrected invoice.)",
+  "tags": [
+   "Sharma Auto Components Pvt Ltd",
+   "Sharma Auto",
+   "SAC Ludhiana",
+   "03AAHCS2290B1ZT",
+   "SAC/26-27/1082"
+  ],
+  "run_id": "e7bd00f6006d",
+  "at": 1797588312.351182
+ },
+ {
+  "key": "vendor:V-131",
+  "text": "2026-12-18: invoice NF/2026/00791 from Nila Fasteners V-131 was held (gstin_mismatch: The invoice GSTIN 27AAGCN9902P1ZR is a valid Maharashtra GSTIN, but V-131 Nila Fasteners (Chennai) is registered under 33AAGCN9902P1ZY (Tamil Nadu); the same PAN appears under a different state registration, and IGST is billed even though a code-27 GSTIN would mean CGST+SGST.)",
+  "tags": [
+   "Nila Fasteners",
+   "Nila",
+   "Nila Fast",
+   "33AAGCN9902P1ZY",
+   "NF/2026/00791"
+  ],
+  "run_id": "8c8a1bc0a844",
+  "at": 1797588353.8762305
+ },
+ {
+  "key": "vendor:V-140",
+  "text": "2026-12-18: invoice 912 from Deshmukh Castings Pvt Ltd V-140 was held (duplicate: Invoice 912 matches DCPL/26-27/0912, which was already paid to V-140 on 2026-11-20 for ₹1,73,460.00 against PO DPP/PO/26-27/0507; that PO is fully paid and all 60 GH-7 received have been billed.)",
+  "tags": [
+   "Deshmukh Castings Pvt Ltd",
+   "Deshmukh",
+   "DCPL",
+   "27AAACD4821K1ZP",
+   "912"
+  ],
+  "run_id": "743085bf6944",
+  "at": 1797588396.7683723
+ },
+ {
+  "key": "vendor:V-122",
+  "text": "2026-12-18: invoice KBPL/26-27/0402 from Kaveri Bearings Pvt Ltd V-122 was held (duplicate: KBPL/26-27/0402 for ₹1,25,080 against DPP/PO/26-27/0511 was already paid on 2026-11-20 to IOBA0000321 ••••7712, and the PO total of ₹1,25,080 is fully paid.)",
+  "tags": [
+   "Kaveri Bearings Pvt Ltd",
+   "Kaveri",
+   "KBPL",
+   "33AABCK6104R1ZE",
+   "KBPL/26-27/0402"
+  ],
+  "run_id": "96cce3d407b2",
+  "at": 1797588445.553547
+ },
+ {
+  "key": "vendor:V-145",
+  "text": "2026-12-18: invoice PRM-1131 from Patil Rubber Moulders V-145 was held (quantity_not_received: Invoice bills 500 engine mount EM-5 on PO DPP/PO/26-27/0515, but only 450 have been received (GRN-10515, 2026-12-09). Supplier, GSTIN, bank, price and tax all match, and the invoice has not been paid before.)",
+  "tags": [
+   "Patil Rubber Moulders",
+   "Patil Rubber",
+   "PRM Satara",
+   "27AAKFP3377C1Z5",
+   "PRM-1131"
+  ],
+  "run_id": "53f9923e0be8",
+  "at": 1797588486.0529644
+ },
+ {
+  "key": "vendor:V-158",
+  "text": "2026-12-18: invoice KWH/1302 from Krishna Wire Harness Pvt Ltd V-158 was held (quantity_not_received: Invoice bills 300 wire harness WH-A9 on PO DPP/PO/26-27/0519, but no goods receipts have been recorded against that PO (0 received).)",
+  "tags": [
+   "Krishna Wire Harness Pvt Ltd",
+   "Krishna Harness",
+   "KWH",
+   "33AADCK2271N1ZG",
+   "KWH/1302"
+  ],
+  "run_id": "0823459079c2",
+  "at": 1797588526.85583
+ },
+ {
+  "key": "vendor:V-152",
+  "text": "2026-12-18: invoice BGS/2026/3331 from Bharat Gears & Shafts Pvt Ltd V-152 was held (price_mismatch: The invoice bills 200 helical gear HG-32 at ₹1,180.00, but PO DPP/PO/26-27/0523 prices them at ₹1,050.00 (12.4% over), so it is ₹2,78,480 billed against a PO total of ₹2,47,800; the supplier, GSTIN, bank, GRN (200 received), IGST 18% and duplicate checks all passed.)",
+  "tags": [
+   "Bharat Gears & Shafts Pvt Ltd",
+   "Bharat Gears",
+   "BGS Rajkot",
+   "24AABCB8813M1ZK",
+   "BGS/2026/3331"
+  ],
+  "run_id": "cf1000edfd54",
+  "at": 1797588569.6003504
+ },
+ {
+  "key": "vendor:V-176",
+  "text": "2026-12-18: invoice AP/26/0640 from Annapurna Packaging V-176 was held (price_mismatch: Invoice bills 4,000 5-ply corrugated boxes at ₹39.08 but PO DPP/PO/26-27/0467 prices them at ₹38.50 (1.5% over), so the invoice total ₹1,84,457.60 exceeds the PO total ₹1,81,720; supplier, GSTIN, bank, GRN (4,000 received), CGST+SGST 18% and duplicate checks passed.)",
+  "tags": [
+   "Annapurna Packaging",
+   "Annapurna",
+   "Annapurna Pack",
+   "27AAOFA7702J1Z8",
+   "AP/26/0640"
+  ],
+  "run_id": "5a5145712f3c",
+  "at": 1797588618.290537
+ },
+ {
+  "key": "vendor:V-181",
+  "text": "2026-12-18: invoice MPS-2026-0233 from Mehta Precision Springs V-181 was held (po_not_found: The cited PO DPP/PO/26-27/0455 belongs to supplier V-158 and covers 400 wire harness WH-A9 at ₹865, not VS-2 valve springs, and Mehta Precision Springs (V-181) has no PO matching 0455; the supplier, GSTIN 24AAHFM3318B1ZU and bank HDFC0000146 ••••6629 all match the master.)",
+  "tags": [
+   "Mehta Precision Springs",
+   "Mehta Springs",
+   "MPS",
+   "24AAHFM3318B1ZU",
+   "MPS-2026-0233"
+  ],
+  "run_id": "c28263176943",
+  "at": 1797588665.7368271
+ },
+ {
+  "key": "vendor:unknown",
+  "text": "2026-12-18: invoice SRE/2026/118 from an unknown supplier  was held (vendor_not_found: No supplier master match for Sai Ram Engineering Works, Aurangabad, or GSTIN 27ABDFS5521R1ZM (the only name hit was V-118 Shree Ganesh Forge Works, Kolhapur), and the cited PO DPP/PO/26-27/0449 does not exist.)",
+  "tags": [
+   "an unknown supplier",
+   "SRE/2026/118"
+  ],
+  "run_id": "891964a0efe9",
+  "at": 1797588704.3520036
+ },
+ {
+  "key": "vendor:V-118",
+  "text": "2026-12-18: invoice SGFW/88 from Shree Ganesh Forge Works V-118 was paid for INR 238,950.00",
+  "tags": [
+   "Shree Ganesh Forge Works",
+   "Ganesh Forge",
+   "SGFW",
+   "27AAPFS6620H1ZV",
+   "SGFW/88"
+  ],
+  "run_id": "d97d719a80f4",
+  "at": 1797588739.5891716
+ },
+ {
+  "key": "vendor:V-181",
+  "text": "2026-12-18: invoice MPS-2026-0241 from Mehta Precision Springs V-181 was held (tax_mismatch: Supplier V-181 is in Gujarat (GSTIN state code 24) and is supplying to Pune, Maharashtra, which is inter-state and needs 18% IGST, but the invoice bills CGST 9% + SGST 9% (₹13,320 each); vendor, GSTIN, bank, PO 0527 price/qty, GRN (10,000 received) and duplicate checks all passed.)",
+  "tags": [
+   "Mehta Precision Springs",
+   "Mehta Springs",
+   "MPS",
+   "24AAHFM3318B1ZU",
+   "MPS-2026-0241"
+  ],
+  "run_id": "80f881f07833",
+  "at": 1797588781.6745923
+ },
+ {
+  "key": "vendor:V-170",
+  "text": "2026-12-18: invoice RSTL/INV/5533 from Rathi Steel Tubes Ltd V-170 was held (tax_mismatch: Invoice charges IGST at 12% (₹38,544, total ₹3,59,744), but PO DPP/PO/26-27/0531 sets the ERW tube 38 mm GST rate at 18% (PO total ₹3,79,016); supplier, GSTIN, bank ••••0931, price ₹146, GRN-10531 (2,200 m received) and duplicate checks all passed.)",
+  "tags": [
+   "Rathi Steel Tubes Ltd",
+   "Rathi Steel",
+   "RSTL",
+   "08AACCR1146P1Z3",
+   "RSTL/INV/5533"
+  ],
+  "run_id": "bf4503850644",
+  "at": 1797588826.1862311
+ },
+ {
+  "key": "vendor:V-152",
+  "text": "2026-12-18: invoice BGS/2026/3340 from Bharat Gears & Shafts Pvt Ltd V-152 was sent to a person (over_limit: The ₹6,19,500 total is above the ₹5,00,000 approval limit. All other checks passed: vendor, GSTIN, bank (change verified by call-back), PO 0539 (500 HG-32 at ₹1,050, 18%), GRN-10539 (500 received), IGST and duplicates. Also, memory says BGS/2026/3318 was paid ₹2,01,072, but the payment record does not show this.)",
+  "tags": [
+   "Bharat Gears & Shafts Pvt Ltd",
+   "Bharat Gears",
+   "BGS Rajkot",
+   "24AABCB8813M1ZK",
+   "BGS/2026/3340"
+  ],
+  "run_id": "7c2a262b7cb5",
+  "at": 1797588878.5323539
+ },
+ {
+  "key": "vendor:V-188",
+  "text": "2026-12-18: invoice GE/DL/2026/039 from Gupta Electricals V-188 was sent to a person (first_payment: This is the first payment to Gupta Electricals V-188 (no payments on record), and ₹1,40,420 is above the ₹1,00,000 first-payment limit; vendor, GSTIN, bank ••••1186, PO 0543 (5 CP-2 at ₹23,800, 18%), GRN-10543 (5 received), IGST and duplicate checks all passed.)",
+  "tags": [
+   "Gupta Electricals",
+   "Gupta Elec",
+   "GE Delhi",
+   "07AAJFG9054D1ZD",
+   "GE/DL/2026/039"
+  ],
+  "run_id": "87b29f97eb24",
+  "at": 1797588920.2004657
+ },
+ {
+  "key": "vendor:V-188",
+  "text": "2026-12-18: invoice GE/DL/2026/045 from Gupta Electricals V-188 was paid for INR 55,460.00",
+  "tags": [
+   "Gupta Electricals",
+   "Gupta Elec",
+   "GE Delhi",
+   "07AAJFG9054D1ZD",
+   "GE/DL/2026/045"
+  ],
+  "run_id": "0907abcaa21a",
+  "at": 1797588961.8209777
+ },
+ {
+  "key": "vendor:V-140",
+  "text": "2026-12-18: invoice DCPL/26-27/1046 from Deshmukh Castings Pvt Ltd V-140 was sent to a person (over_limit: The ₹7,80,570 total is above the ₹5,00,000 approval limit; every other check passed: vendor, GSTIN, bank ••••1064 (no changes), PO 0547 (270 GH-7 at ₹2,450, 18%), GRN-10547 (270 received), CGST+SGST and duplicates.)",
+  "tags": [
+   "Deshmukh Castings Pvt Ltd",
+   "Deshmukh",
+   "DCPL",
+   "27AAACD4821K1ZP",
+   "DCPL/26-27/1046"
+  ],
+  "run_id": "b9401b0b441d",
+  "at": 1797589008.6033993
+ },
+ {
+  "key": "vendor:V-108",
+  "text": "2026-12-18: invoice SAP/1544 from Sharma Autoparts & Co V-108 was held (bank_mismatch: The invoice asks for payment to HDFC0000311 ••••2290, but V-108's account on file is ICIC0001187 ••••6045, which replaced ••••2290 in a change verified by call-back on 2026-09-12; the supplier must confirm the account or reissue the invoice.)",
+  "tags": [
+   "Sharma Autoparts & Co",
+   "Sharma Auto Parts",
+   "SAP Jalandhar",
+   "03AAKFS4418Q1ZR",
+   "SAP/1544"
+  ],
+  "run_id": "bff623efb104",
+  "at": 1797589057.8150668
+ },
+ {
+  "key": "vendor:V-117",
+  "text": "2026-12-18: invoice SF/1203 from Shree Forgings LLP V-117 was paid for INR 303,024.00",
+  "tags": [
+   "Shree Forgings LLP",
+   "Shree Forge",
+   "SF Pune",
+   "27AAFCS7315M1ZY",
+   "SF/1203"
+  ],
+  "run_id": "47c4ecb4bc1b",
+  "at": 1797589101.561044
+ },
+ {
+  "key": "vendor:V-163",
+  "text": "2026-12-18: invoice VPC/KA/2026/771 from Vasudha Paints & Coatings V-163 was paid for INR 87,792.00",
+  "tags": [
+   "Vasudha Paints & Coatings",
+   "Vasudha Paints",
+   "VPC",
+   "29AAFCV5590E1ZZ",
+   "VPC/KA/2026/771"
+  ],
+  "run_id": "2b3eda78a0c0",
+  "at": 1797589139.6631825
+ }
+]

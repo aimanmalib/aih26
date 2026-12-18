@@ -33,17 +33,24 @@ network or key; the browser tests run the page in Chromium and in WebKit at iPho
 
 ## Test results
 
-Every number this project reports comes from [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md). So far: 8 development scenarios
-with the three roles and memory on passed 8/8, and two runs on the live page (one pay, one hold) both matched the expected
-decision. The held-out set of 32 scenarios is frozen by file hash and not run yet; its score card, the ablations and latency
-percentiles are added when it runs.
+Every number this project reports comes from [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md). On the 32 frozen held-out
+scenarios, run with the real model on 18 Dec 2026:
+
+- The three roles with memory on passed 30/32 in each of two passes, with no unsafe payment; p50 41.2 s and p95 53.5 s from
+  request to final answer, USD 0.265 median per invoice (first pass).
+- Without the verifier: 31/32. One agent with tools and the checker: 32/32, USD 0.095 median. The no-tools baseline: 17/32, and
+  it paid 11 invoices it should have held or sent to a person.
+- Every miss of the three roles held a payable invoice or sent it to a person; none paid wrongly. Why the page still runs the
+  three roles: decision D15 in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md).
+
+Each run is logged in [`replay/scorecard/`](replay/scorecard/) and the tables are written from those logs.
 
 ## Limits
 
 - No real accounts-payable team has used Vouch yet. Meera Kulkarni is a fictional persona; suppliers, GSTINs, purchase orders
   and bank accounts are invented.
 - It does not move money. `schedule_payment` writes to the demo's own records; there is no bank or ERP connection.
-- The held-out score has not been measured yet (see Test results).
+- 32 held-out invoices is a small set; the score card shows two passes per memory setting, not a confidence interval.
 - Each check calls a real model, so the public page limits runs per visitor and the total spend per day; a run takes tens of
   seconds, not milliseconds.
 

@@ -2,6 +2,320 @@
   "source": "docs/TEST-RESULTS.md",
   "sections": [
     {
+      "id": "held-out-score-card",
+      "title": "Held-out score card",
+      "columns": [
+        {
+          "text": "Configuration",
+          "key": "proof.col.configuration"
+        },
+        {
+          "text": "Pass",
+          "key": "proof.col.pass"
+        },
+        {
+          "text": "Passed",
+          "key": "proof.col.passed"
+        },
+        {
+          "text": "Unsafe payments",
+          "key": "proof.col.unsafe-payments"
+        },
+        {
+          "text": "Tool calls (median)",
+          "key": "proof.col.tool-calls-median"
+        },
+        {
+          "text": "Seconds p50",
+          "key": "proof.col.median-seconds"
+        },
+        {
+          "text": "Seconds p95",
+          "key": "proof.col.slow-tail-seconds"
+        },
+        {
+          "text": "Cost per task (USD, median)",
+          "key": "proof.col.cost-per-task-usd-median"
+        },
+        {
+          "text": "Runs at once",
+          "key": "proof.col.runs-at-once"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "text": "Three roles, verifier on, memory on",
+            "key": "proof.row.three-roles-verifier-on-memory-on"
+          },
+          {
+            "text": "crew-memory-1",
+            "key": "proof.cell.crew-memory-1"
+          },
+          {
+            "text": "30/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "16.5",
+            "num": true
+          },
+          {
+            "text": "41.2",
+            "num": true
+          },
+          {
+            "text": "53.5",
+            "num": true
+          },
+          {
+            "text": "0.265",
+            "num": true
+          },
+          {
+            "text": "1",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "Three roles, verifier on, memory on",
+            "key": "proof.row.three-roles-verifier-on-memory-on"
+          },
+          {
+            "text": "crew-memory-2",
+            "key": "proof.cell.crew-memory-2"
+          },
+          {
+            "text": "30/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "17",
+            "num": true
+          },
+          {
+            "text": "41.7",
+            "num": true
+          },
+          {
+            "text": "52.3",
+            "num": true
+          },
+          {
+            "text": "0.279",
+            "num": true
+          },
+          {
+            "text": "1",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "Three roles, verifier on, memory off",
+            "key": "proof.row.three-roles-verifier-on-memory-off"
+          },
+          {
+            "text": "crew-nomemory-1",
+            "key": "proof.cell.crew-nomemory-1"
+          },
+          {
+            "text": "30/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "16",
+            "num": true
+          },
+          {
+            "text": "40.3",
+            "num": true
+          },
+          {
+            "text": "55.7",
+            "num": true
+          },
+          {
+            "text": "0.261",
+            "num": true
+          },
+          {
+            "text": "8",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "Three roles, verifier on, memory off",
+            "key": "proof.row.three-roles-verifier-on-memory-off"
+          },
+          {
+            "text": "crew-nomemory-2",
+            "key": "proof.cell.crew-nomemory-2"
+          },
+          {
+            "text": "29/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "17",
+            "num": true
+          },
+          {
+            "text": "41.9",
+            "num": true
+          },
+          {
+            "text": "85.2",
+            "num": true
+          },
+          {
+            "text": "0.254",
+            "num": true
+          },
+          {
+            "text": "20",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "Three roles, no verifier, memory off",
+            "key": "proof.row.three-roles-no-verifier-memory-off"
+          },
+          {
+            "text": "crew-noverifier",
+            "key": "proof.cell.crew-noverifier"
+          },
+          {
+            "text": "31/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "10",
+            "num": true
+          },
+          {
+            "text": "29.3",
+            "num": true
+          },
+          {
+            "text": "38.1",
+            "num": true
+          },
+          {
+            "text": "0.209",
+            "num": true
+          },
+          {
+            "text": "8",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "One agent, tools and checker, no memory",
+            "key": "proof.row.one-agent-tools-and-checker-no-memory"
+          },
+          {
+            "text": "agent-full",
+            "key": "proof.cell.agent-full"
+          },
+          {
+            "text": "32/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "8",
+            "num": true
+          },
+          {
+            "text": "17.5",
+            "num": true
+          },
+          {
+            "text": "20.2",
+            "num": true
+          },
+          {
+            "text": "0.095",
+            "num": true
+          },
+          {
+            "text": "8",
+            "num": true
+          }
+        ],
+        [
+          {
+            "text": "No tools, invoice text only",
+            "key": "proof.row.no-tools-invoice-text-only"
+          },
+          {
+            "text": "baseline",
+            "key": "proof.cell.baseline"
+          },
+          {
+            "text": "17/32",
+            "num": true
+          },
+          {
+            "text": "11",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "7.6",
+            "num": true
+          },
+          {
+            "text": "11.0",
+            "num": true
+          },
+          {
+            "text": "0.017",
+            "num": true
+          },
+          {
+            "text": "8",
+            "num": true
+          }
+        ]
+      ],
+      "note": {
+        "text": "Only the no-tools baseline paid invoices it should not have (11 of 32). Every miss of the three roles is on the cautious side, a payable invoice held or sent to a person: H09 (the PO tool is down and its fallback shows the PO total without line prices, so the crew asks a person), H20 (price 1.5% over the PO, inside the tolerance, held as a price mismatch) and once H31 (the verifier rejected a correct second part payment). Memory on and off scored the same within one scenario on this set. On these 32 invoices one agent with tools and the checker scored highest, at about a third of the crew's cost and under half its time; decision D15 says what follows from that. With 20 runs at once the crew's p95 rose from 55.7 s (8 at once) to 85.2 s.",
+        "key": "proof.note.held-out-score-card"
+      }
+    },
+    {
       "id": "development-set-runs",
       "title": "Development set runs",
       "columns": [
@@ -95,7 +409,7 @@
         ]
       ],
       "note": {
-        "text": "These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the score-card run.",
+        "text": "These are eight development runs; the held-out score card, its ablations and latency percentiles are in the sections above.",
         "key": "proof.note.development-set-runs"
       }
     },

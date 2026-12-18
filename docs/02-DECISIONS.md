@@ -220,3 +220,20 @@ dark mode in WebKit iPhone 13 and at 320 px.
 
 **Undo:** revert the commit; the section and `web/shots/` go away together. Re-take the screens after any visible change to the
 run area with `uv run python -m scripts.frame_shots <public url> web/shots` (two model runs).
+
+## D15 — Score card from logged runs; the page keeps three roles after one agent scored higher (18 Dec 2026)
+
+**Decided:** the held-out score card is seven passes of all 32 scenarios with the real model, each run logged as one JSON line
+in `replay/scorecard/`; `scripts/scorecard.py` writes the tables in `docs/TEST-RESULTS.md` from those logs and a test fails when
+they disagree. The verifier can be switched off in config (`[crew] verifier`, on in the shipped config) only so the ablation can
+be measured. A pass stops starting runs at `[scorecard] max_total_usd`. Memory passes run one invoice at a time, because each run
+may recall notes from the runs before it; other passes run 8 or 20 at once, and that number is printed next to the latency.
+
+On this set one agent with tools and the checker passed 32/32; the three roles passed 29–31/32, and every miss was a payable
+invoice held or sent to a person, never a wrong payment. The public page keeps the three roles: an independent verifier before
+money moves is the point of the product, and its misses cost a person's look, not money. The two repeated misses (a PO fallback
+that shows only the total; a price inside the tolerance read as a mismatch) are worked on with new development scenarios of the
+same kind, not by tuning against the held-out set; the held-out set is then run again once and both results stay in the file.
+
+**Undo:** revert the commit; the verifier switch defaults to on, so removing it changes no shipped behaviour. The run logs stay
+as the record of what was measured.

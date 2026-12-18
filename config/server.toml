@@ -30,7 +30,7 @@ switchable_tools = ["get_purchase_order"]
 # Demo video shown on the page; empty = the video section is hidden.
 video_url = ""
 # Sections of docs/TEST-RESULTS.md copied to web/results.json for the page (scripts/page_results.py).
-results_sections = ["Development set runs", "Live page runs"]
+results_sections = ["Held-out score card", "Development set runs", "Live page runs"]
 # The page's cost-per-invoice line: the lowest and highest value of this column in this section.
 unit_cost_section = "Live page runs"
 unit_cost_column = "Cost (USD)"

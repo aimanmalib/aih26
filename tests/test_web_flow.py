@@ -147,9 +147,11 @@ def run_flow(page: Any, base_url: str) -> None:
     assert page.locator("#steps .role-head strong").first.inner_text() == "Perancang"
     assert page.locator("#r-status").inner_text() == "Status larian: selesai"
     assert page.locator("#proof-title").inner_text() == "Diukur setakat ini"
-    assert page.locator("#proof-tables h3").first.inner_text() == "Lapan invois latihan"
     # Column heads, word cells and captions of the measured tables follow the language; figures do not change.
     ms = json.loads((RESULTS_JSON.parent / "i18n" / "ms.json").read_text(encoding="utf-8"))
+    first = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))["sections"][0]["id"]
+    heads = page.locator("#proof-tables h3").all_inner_texts()
+    assert heads[0] == ms[f"proof.section.{first}"] and "Lapan invois latihan" in heads, heads
     live = page.locator("#proof-tables figure.measured").last
     assert (
         live.locator("thead th").nth(2).inner_text() == ms["proof.col.decision-shown"] == "Keputusan dipapar"

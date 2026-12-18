@@ -75,5 +75,8 @@ def run_scenario(
         "decisions": decisions,
         "answer": result.answer,
         "verdict": getattr(result, "verdict", ""),
+        "failovers": [st.name for st in result.trace.steps if st.kind == "failover"],
+        "run_id": result.run_id,
         "revisions": getattr(result, "revisions", 0),
+        "plan_revisions": getattr(result, "plan_revisions", 0),
     }

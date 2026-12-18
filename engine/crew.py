@@ -27,7 +27,7 @@ from engine.plan import Plan, parse_plan
 from engine.tools import ToolRegistry
 from engine.trace import Listener, Trace
 
-Verdict = Literal["confirmed", "escalated", "skipped"]
+Verdict = Literal["confirmed", "escalated", "skipped", "off"]
 _VERDICT = re.compile(r"Verdict:\s*\**\s*(CONFIRM|REJECT)\b\**\s*[—:-]*\s*(.*)", re.IGNORECASE)
 
 
@@ -159,6 +159,11 @@ class Crew:
                     self.hooks.escalate(state, stopped, why)
                     trace.add("system", "escalate", name="person", output={"reason": why})
                     verdict = "escalated"
+                break
+            if not self.config.crew.verifier:
+                # Ablation only (score card): the executor's decision stands without an independent check.
+                trace.add("verifier", "verdict", name="OFF", output="verifier switched off in config")
+                verdict = "off"
                 break
             # The decision is staged: the verifier checks the records as they were before it, so a payment
             # under review does not show up as an earlier payment of the same invoice.

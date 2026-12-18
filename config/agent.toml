@@ -17,6 +17,7 @@ max_result_chars = 6000   # tool output is truncated to this before it is shown 
 [crew]
 max_revisions = 1         # executor re-tries after a verifier rejection; then the task goes to a person
 plan_reminder = true      # after every tool result the executor sees its current plan and may revise it
+verifier = true           # false only for the score card's ablation: the executor's decision stands unchecked
 
 # Memory across runs: short notes about earlier decisions, kept in a JSON file under state/.
 [memory]
@@ -32,6 +33,11 @@ inbox = "state/inbox"
 outbox = "state/outbox.jsonl"
 approvals = "state/approvals.jsonl"
 interval_s = 30           # how often the watcher looks at the inbox
+
+# Score card (scripts/bench.py): one pass stops starting new runs once its model spend reaches this cap.
+[scorecard]
+max_total_usd = 12.0      # per pass of the held-out set (32 scenarios)
+concurrency = 8           # runs at once in a pass without memory; memory passes run one at a time
 
 # Providers are tried in order. A retryable failure (HTTP 429, 5xx, timeout, connection error, refusal)
 # moves the run to the next provider and the switch is written to the trace.
