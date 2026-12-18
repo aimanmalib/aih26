@@ -194,3 +194,15 @@ answer. Three choices came with it:
 - **Video slot.** `[page] video_url`; empty keeps the section hidden.
 
 **Undo:** empty `switchable_tools` and `results_sections` in config (no code change), or revert the commits.
+
+## D13 — Words in the measured tables are translated; figures are not (18 Dec 2026)
+
+`scripts/page_results.py` now gives every column head, row label, word cell and caption a stable i18n key
+(`proof.col.*`, `proof.row.*`, `proof.cell.*`, `proof.note.<section>`) and marks figures as numbers. `web/i18n/en.json` holds the
+exact TEST-RESULTS text for each key and `ms.json` the Malay; a test fails when a key is missing or the English no longer matches
+the source, so editing TEST-RESULTS forces the translation to be revisited. Figures are never translated. Two different texts on
+one key are refused. The "Decision shown" column of TEST-RESULTS is written in the words the page shows, not the reason code.
+The tool switch is now covered by an API test that runs a scripted purchase-order lookup and fails if the switched-off tool does
+not actually fail and hand over to its fallback.
+
+**Undo:** revert the commit; the page falls back to the raw TEST-RESULTS text for any key it lacks.

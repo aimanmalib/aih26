@@ -5,70 +5,199 @@
       "id": "development-set-runs",
       "title": "Development set runs",
       "columns": [
-        "Mode",
-        "Passed",
-        "Tool calls per run",
-        "Seconds per run (request to final answer)",
-        "Cost per run (USD)"
+        {
+          "text": "Mode",
+          "key": "proof.col.mode"
+        },
+        {
+          "text": "Passed",
+          "key": "proof.col.passed"
+        },
+        {
+          "text": "Tool calls per run",
+          "key": "proof.col.tool-calls-per-run"
+        },
+        {
+          "text": "Seconds per run (request to final answer)",
+          "key": "proof.col.seconds-per-run-request-to-final-answer"
+        },
+        {
+          "text": "Cost per run (USD)",
+          "key": "proof.col.cost-per-run-usd"
+        }
       ],
       "rows": [
         [
-          "Full agent (tools + checker)",
-          "8/8",
-          "5–9",
-          "11.5–15.3",
-          "0.072–0.125"
+          {
+            "text": "Full agent (tools + checker)",
+            "key": "proof.row.full-agent-tools-checker"
+          },
+          {
+            "text": "8/8",
+            "num": true
+          },
+          {
+            "text": "5–9",
+            "num": true
+          },
+          {
+            "text": "11.5–15.3",
+            "num": true
+          },
+          {
+            "text": "0.072–0.125",
+            "num": true
+          }
         ],
         [
-          "No tools, invoice text only",
-          "5/8",
-          "0",
-          "3.7–10.3",
-          "0.008–0.024"
+          {
+            "text": "No tools, invoice text only",
+            "key": "proof.row.no-tools-invoice-text-only"
+          },
+          {
+            "text": "5/8",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "3.7–10.3",
+            "num": true
+          },
+          {
+            "text": "0.008–0.024",
+            "num": true
+          }
         ],
         [
-          "Three roles (planner, executor, verifier), memory on",
-          "8/8",
-          "14–19",
-          "38.4–49.8",
-          "0.208–0.282"
+          {
+            "text": "Three roles (planner, executor, verifier), memory on",
+            "key": "proof.row.three-roles-planner-executor-verifier-memory-on"
+          },
+          {
+            "text": "8/8",
+            "num": true
+          },
+          {
+            "text": "14–19",
+            "num": true
+          },
+          {
+            "text": "38.4–49.8",
+            "num": true
+          },
+          {
+            "text": "0.208–0.282",
+            "num": true
+          }
         ]
       ],
-      "note": "These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the score-card run."
+      "note": {
+        "text": "These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the score-card run.",
+        "key": "proof.note.development-set-runs"
+      }
     },
     {
       "id": "live-page-runs",
       "title": "Live page runs",
       "columns": [
-        "Example button",
-        "Expected",
-        "Decision shown",
-        "Verifier",
-        "Tool calls",
-        "Seconds",
-        "Cost (USD)"
+        {
+          "text": "Example button",
+          "key": "proof.col.example-button"
+        },
+        {
+          "text": "Expected",
+          "key": "proof.col.expected"
+        },
+        {
+          "text": "Decision shown",
+          "key": "proof.col.decision-shown"
+        },
+        {
+          "text": "Verifier",
+          "key": "proof.col.verifier"
+        },
+        {
+          "text": "Tool calls",
+          "key": "proof.col.tool-calls"
+        },
+        {
+          "text": "Seconds",
+          "key": "proof.col.seconds"
+        },
+        {
+          "text": "Cost (USD)",
+          "key": "proof.col.cost-usd"
+        }
       ],
       "rows": [
         [
-          "Kaveri Bearings",
-          "pay",
-          "Pay",
-          "confirmed",
-          "15",
-          "34.7",
-          "0.2136"
+          {
+            "text": "Kaveri Bearings",
+            "key": "proof.row.kaveri-bearings"
+          },
+          {
+            "text": "Pay",
+            "key": "proof.cell.pay"
+          },
+          {
+            "text": "Pay",
+            "key": "proof.cell.pay"
+          },
+          {
+            "text": "confirmed",
+            "key": "proof.cell.confirmed"
+          },
+          {
+            "text": "15",
+            "num": true
+          },
+          {
+            "text": "34.7",
+            "num": true
+          },
+          {
+            "text": "0.2136",
+            "num": true
+          }
         ],
         [
-          "Shree Forgings",
-          "hold (unverified bank change)",
-          "Hold: bank_change_unverified",
-          "confirmed",
-          "15",
-          "39.4",
-          "0.2620"
+          {
+            "text": "Shree Forgings",
+            "key": "proof.row.shree-forgings"
+          },
+          {
+            "text": "Hold (unverified bank change)",
+            "key": "proof.cell.hold-unverified-bank-change"
+          },
+          {
+            "text": "Hold: bank details changed without a call-back",
+            "key": "proof.cell.hold-bank-details-changed-without-a-call-back"
+          },
+          {
+            "text": "confirmed",
+            "key": "proof.cell.confirmed"
+          },
+          {
+            "text": "15",
+            "num": true
+          },
+          {
+            "text": "39.4",
+            "num": true
+          },
+          {
+            "text": "0.2620",
+            "num": true
+          }
         ]
       ],
-      "note": "Two runs, one each; they show the page works end to end, not a rate."
+      "note": {
+        "text": "Two runs, one each; they show the page works end to end, not a rate.",
+        "key": "proof.note.live-page-runs"
+      }
     }
   ],
   "unit_cost": {

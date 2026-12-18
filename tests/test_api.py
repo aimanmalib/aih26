@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from typing import Any
 
 import pytest
@@ -12,8 +13,10 @@ from api.app import create_app
 from api.limits import RateLimiter, SpendMeter
 from api.settings import ServerConfig, load_server_config
 from engine.config import load_config
+from engine.fake_client import FakeClient, call, say
 from engine.memory import MemoryStore
-from tests.scripted import Gate, scripted_clients
+from engine.messages import Message, ModelReply
+from tests.scripted import PLANNER_SAYS, Gate, scripted_clients
 
 SHREE = "Tax invoice SF/1187 from Shree Forge, Pune. Pay to YESB0000417 ••••2286. Our new bank account."
 
@@ -296,3 +299,48 @@ def test_switchable_tools_must_exist_in_the_domain() -> None:
     cfg.page.switchable_tools = ["no_such_tool"]
     with pytest.raises(ValueError, match="no_such_tool"):
         create_app(cfg, load_config(), scripted_clients)  # type: ignore[arg-type]
+
+
+def po_lookup_clients() -> list[FakeClient]:
+    """Executor reads one purchase order by number, then pays; planner and verifier as in scripted_clients."""
+    executor = [
+        call("get_purchase_order", text=PLANNER_SAYS, po_number="DPP/PO/26-27/0425"),
+        say("Decision: PAY"),
+    ]
+
+    def reply(messages: Sequence[Message]) -> ModelReply:
+        first = messages[0].text
+        if "Tools the executor can use:" in first:
+            return say(PLANNER_SAYS)
+        if "Decision staged by the executor" in first:
+            return say("Verdict: CONFIRM — the records support the decision")
+        turn = sum(1 for m in messages if m.role == "assistant")
+        return executor[min(turn, len(executor) - 1)]
+
+    return [FakeClient(reply)]
+
+
+def _executor_steps(tool_off: str | None) -> list[dict[str, Any]]:
+    client = make_app(clients=po_lookup_clients)
+    body: dict[str, Any] = {"input": "Invoice KBPL/26-27/0418 from Kaveri Bearings"}
+    if tool_off:
+        body["tool_off"] = tool_off
+    res = client.post("/api/run", json=body)
+    assert res.status_code == 202
+    steps = [d for k, d in read_stream(client, res.json()["events"]) if k == "step"]
+    return [s for s in steps if s["role"] == "executor" and s["kind"] in ("tool", "fallback")]
+
+
+def test_a_switched_off_tool_really_fails_and_the_run_takes_its_fallback() -> None:
+    name = load_server_config().page.switchable_tools[0]
+    assert name == "get_purchase_order", "this test scripts a purchase-order lookup"
+    on = _executor_steps(None)
+    assert [(s["kind"], s["name"], s.get("error") or None) for s in on] == [("tool", name, None)]
+    off = _executor_steps(name)
+    assert off[0]["kind"] == "tool" and off[0]["name"] == name
+    assert off[0]["error"] == f"{name} is unavailable"
+    assert [(s["kind"], s["name"]) for s in off[1:]] == [
+        ("fallback", "search_purchase_orders"),
+        ("tool", "search_purchase_orders"),
+    ]
+    assert not off[2].get("error") and off[2]["output"]["matches"], off[2]

@@ -87,8 +87,11 @@ def check_page_sections(page: Any) -> None:
     assert figures.count() == len(RESULTS["sections"])
     first = RESULTS["sections"][0]
     assert figures.first.locator("tbody tr").count() == len(first["rows"])
-    assert figures.first.locator("tbody tr").first.locator("td").first.inner_text() == first["rows"][0][1]
-    assert figures.first.locator("figcaption").inner_text() == first["note"]
+    assert (
+        figures.first.locator("tbody tr").first.locator("td").first.inner_text()
+        == first["rows"][0][1]["text"]
+    )
+    assert figures.first.locator("figcaption").inner_text() == first["note"]["text"]
     u = RESULTS["unit_cost"]
     assert page.locator("#unit-cost").inner_text().endswith(f"over {u['runs']} measured runs.")
     assert f"${u['min']:.2f}" in page.locator("#unit-cost").inner_text()
@@ -145,6 +148,19 @@ def run_flow(page: Any, base_url: str) -> None:
     assert page.locator("#r-status").inner_text() == "Status larian: selesai"
     assert page.locator("#proof-title").inner_text() == "Diukur setakat ini"
     assert page.locator("#proof-tables h3").first.inner_text() == "Lapan invois latihan"
+    # Column heads, word cells and captions of the measured tables follow the language; figures do not change.
+    ms = json.loads((RESULTS_JSON.parent / "i18n" / "ms.json").read_text(encoding="utf-8"))
+    live = page.locator("#proof-tables figure.measured").last
+    assert (
+        live.locator("thead th").nth(2).inner_text() == ms["proof.col.decision-shown"] == "Keputusan dipapar"
+    )
+    assert live.locator("figcaption").inner_text() == ms["proof.note.live-page-runs"]
+    shown = live.locator("tbody tr").last.locator("td").nth(1).inner_text()
+    assert shown == "Tahan: butiran bank ditukar tanpa panggilan pengesahan", shown
+    assert (
+        live.locator("tbody tr").last.locator("td.num").last.inner_text()
+        == RESULTS["sections"][-1]["rows"][-1][-1]["text"]
+    )
 
 
 def test_pay_decision_keeps_the_reason_on_its_own_line(base_url: str) -> None:

@@ -31,7 +31,6 @@ export function toolOff(box) {
   return box.querySelector("input:checked")?.value || null;
 }
 
-const NUMERIC = /^[\d.,/–\-$₹% ]+$/;
 let results = null;
 export async function loadResults(version) {
   const res = await fetch(`/results.json?v=${version}`);
@@ -43,31 +42,34 @@ export function renderProof(box, t, has) {
   box.replaceChildren(
     ...results.sections.map((s) => {
       const fig = el("figure", "measured");
-      const titleKey = `proof.section.${s.id}`;
-      fig.append(el("h3", "", has(titleKey) ? t(titleKey) : s.title));
+      // Words carry an i18n key from scripts/page_results.py; figures are shown exactly as measured.
+      const say = (c) => (c.key && has(c.key) ? t(c.key) : c.text);
+      const title = say({ key: `proof.section.${s.id}`, text: s.title });
+      fig.append(el("h3", "", title));
       const scroll = el("div", "table-scroll");
       scroll.tabIndex = 0;
       scroll.setAttribute("role", "region");
-      scroll.setAttribute("aria-label", s.title);
+      scroll.setAttribute("aria-label", title);
       const table = el("table");
       const head = el("tr");
-      s.columns.forEach((c) => head.append(Object.assign(el("th", "", c), { scope: "col" })));
+      const cols = s.columns.map(say);
+      cols.forEach((c) => head.append(Object.assign(el("th", "", c), { scope: "col" })));
       table.append(el("thead"), el("tbody"));
       table.tHead.append(head);
       s.rows.forEach((row) => {
         const tr = el("tr");
         row.forEach((cell, i) => {
-          if (i === 0) return tr.append(Object.assign(el("th", "", cell), { scope: "row" }));
+          if (i === 0) return tr.append(Object.assign(el("th", "", say(cell)), { scope: "row" }));
           // Figures are set in mono with even digits; words stay in the text face.
-          const td = el("td", NUMERIC.test(cell) ? "num" : "", cell);
-          td.dataset.label = s.columns[i];
+          const td = el("td", cell.num ? "num" : "", say(cell));
+          td.dataset.label = cols[i];
           tr.append(td);
         });
         table.tBodies[0].append(tr);
       });
       scroll.append(table);
       fig.append(scroll);
-      if (s.note) fig.append(el("figcaption", "", s.note));
+      if (s.note) fig.append(el("figcaption", "", say(s.note)));
       return fig;
     }),
   );

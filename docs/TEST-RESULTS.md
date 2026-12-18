@@ -121,7 +121,7 @@ fields (request to final answer).
 
 | Example button | Expected | Decision shown | Verifier | Tool calls | Seconds | Cost (USD) |
 |---|---|---|---|---|---|---|
-| Kaveri Bearings | pay | Pay | confirmed | 15 | 34.7 | 0.2136 |
-| Shree Forgings | hold (unverified bank change) | Hold: `bank_change_unverified` | confirmed | 15 | 39.4 | 0.2620 |
+| Kaveri Bearings | Pay | Pay | confirmed | 15 | 34.7 | 0.2136 |
+| Shree Forgings | Hold (unverified bank change) | Hold: bank details changed without a call-back | confirmed | 15 | 39.4 | 0.2620 |
 
 Two runs, one each; they show the page works end to end, not a rate.

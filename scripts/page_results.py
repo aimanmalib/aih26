@@ -30,6 +30,35 @@ def _cells(line: str) -> list[str]:
     return [_plain(c) for c in line.strip().strip("|").split("|")]
 
 
+NUMERIC = re.compile(r"^[\d.,/–\-$₹% ]+$")
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _cell(text: str, kind: str) -> dict[str, Any]:
+    """A table cell. Figures stay as measured; words carry an i18n key (proof.<kind>.<slug>) for the page."""
+    if NUMERIC.match(text):
+        return {"text": text, "num": True}
+    return {"text": text, "key": f"proof.{kind}.{slug(text)}"}
+
+
+def i18n_keys(out: dict[str, Any]) -> dict[str, str]:
+    """Every i18n key the page needs for these sections, with the English source text it stands for."""
+    keys: dict[str, str] = {}
+    for s in out["sections"]:
+        cells = [*s["columns"], *(c for row in s["rows"] for c in row), *([s["note"]] if s["note"] else [])]
+        for c in cells:
+            if "key" not in c:
+                continue
+            if keys.setdefault(c["key"], c["text"]) != c["text"]:
+                raise ValueError(
+                    f"two different texts share {c['key']}: {keys[c['key']]!r} and {c['text']!r}"
+                )
+    return keys
+
+
 def section(markdown: str, title: str) -> dict[str, Any]:
     """One '## title' section: its first table and its last paragraph (the caveat that goes with it)."""
     m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", markdown, re.S | re.M)
@@ -41,12 +70,14 @@ def section(markdown: str, title: str) -> dict[str, Any]:
         raise ValueError(f"section '{title}' has no table")
     prose = "\n".join(ln for ln in lines if not ln.startswith("|"))
     paragraphs = [p for p in prose.split("\n\n") if p.strip()]
+    sid = slug(title)
+    note = _plain(" ".join(paragraphs[-1].split())) if paragraphs else ""
     return {
-        "id": re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"),
+        "id": sid,
         "title": title,
-        "columns": _cells(rows[0]),
-        "rows": [_cells(r) for r in rows[2:]],
-        "note": _plain(" ".join(paragraphs[-1].split())) if paragraphs else "",
+        "columns": [{"text": c, "key": f"proof.col.{slug(c)}"} for c in _cells(rows[0])],
+        "rows": [[_cell(c, "row" if i == 0 else "cell") for i, c in enumerate(_cells(r))] for r in rows[2:]],
+        "note": {"text": note, "key": f"proof.note.{sid}"} if note else None,
     }
 
 
@@ -55,10 +86,11 @@ def unit_cost(sections: list[dict[str, Any]], title: str, column: str) -> dict[s
     if not title:
         return None
     found = next((s for s in sections if s["title"] == title), None)
-    if found is None or column not in found["columns"]:
+    names = [c["text"] for c in found["columns"]] if found else []
+    if found is None or column not in names:
         raise ValueError(f"unit cost: no column '{column}' in section '{title}'")
-    i = found["columns"].index(column)
-    values = [float(r[i]) for r in found["rows"]]
+    i = names.index(column)
+    values = [float(r[i]["text"]) for r in found["rows"]]
     return {"min": min(values), "max": max(values), "runs": len(values), "section": found["id"]}
 
 
