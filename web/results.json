@@ -26,11 +26,11 @@
           "key": "proof.col.tool-calls-median"
         },
         {
-          "text": "Seconds p50",
+          "text": "Median seconds",
           "key": "proof.col.median-seconds"
         },
         {
-          "text": "Seconds p95",
+          "text": "Slow-tail seconds",
           "key": "proof.col.slow-tail-seconds"
         },
         {
