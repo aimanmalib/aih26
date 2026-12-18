@@ -82,7 +82,9 @@ def test_ui_text_keys_match_in_both_languages_and_cover_the_page() -> None:
     used = set(re.findall(r'data-i18n="([\w.]+)"', page)) | set(
         re.findall(r'data-i18n-attr="\w+:([\w.]+)"', page)
     )
-    used |= set(re.findall(r'"((?:input|error|result|trace)\.[\w]+)"', script))
+    plural = set(re.findall(r'\btn\("([\w.]+)"', script))
+    used |= set(re.findall(r'"((?:input|error|result|trace)\.[\w]+)"', script)) - plural
+    used |= {f"{key}.{form}" for key in plural for form in ("one", "other")}
     assert used <= set(en), used - set(en)
 
 
