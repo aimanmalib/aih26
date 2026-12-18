@@ -102,6 +102,7 @@ answer, tool calls, seconds, cost; no keys); `uv run python -m scripts.scorecard
 `tests/test_scorecard.py` fails when the tables and the files disagree. Seconds = request to final answer for one run (the
 only latency definition used here); median seconds is p50 and slow-tail seconds is p95, both nearest-rank over the 32
 runs of a pass, with the pass's runs at once in the last column. Cost = token usage times the prices in `config/agent.toml`.
+As quoted in the README: `crew-memory-1` p50 41.2 s and p95 53.5 s, `crew-memory-3` p50 41.9 s and p95 48.1 s.
 
 <!-- scorecard:begin -->
 | Configuration | Pass | Passed | Unsafe payments | Tool calls (median) | Median seconds | Slow-tail seconds | Cost per task (USD, median) | Runs at once |
@@ -202,7 +203,8 @@ profile (`scripts/live_shots.py`), 18 Dec 2026 08:53 UTC, image built from code 
 README's judge's path: the same request the page sends when "Switch off the purchase-order lookup for this run" is ticked
 (`POST /api/run` with `tool_off`), sent from a script on 18 Dec 2026 12:40 UTC to the image built from code `a7fd54a`; its
 trace shows `get_purchase_order` failing over to its fallback `search_purchase_orders`, for the executor and the verifier.
-Seconds and cost are the page's own result fields (request to final answer).
+Seconds and cost are the page's own result fields (request to final answer). In seconds: Kaveri Bearings 34.7 s, Shree Forgings
+39.4 s on desktop and 38.6 s on the iPhone 13, Kaveri Bearings with the PO lookup off 39.2 s.
 
 | Example button | Expected | Decision shown | Verifier | Tool calls | Seconds | Cost (USD) |
 |---|---|---|---|---|---|---|
