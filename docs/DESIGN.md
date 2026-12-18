@@ -87,8 +87,9 @@ failure on purpose.
 
 ## 5. Data
 
-A small synthetic finance database per scenario (SQLite, created fresh for each run from a fixture): suppliers, bank accounts and
-their change requests, purchase orders and lines, goods receipts, invoices and lines, payments, holds, approval requests, memory.
+A small synthetic finance world, built fresh in memory for each run from `domains/payables/data/world.json` plus the
+scenario's patch (D8): suppliers with bank accounts and change requests, purchase orders and lines, goods receipts, earlier
+payments, and the decisions this run records. Memory across runs is kept separately in `state/` (section 7).
 All names, GSTINs and accounts are invented; GSTINs are generated with valid or deliberately broken check characters.
 
 ## 6. Policy (in config, not in code)
@@ -100,7 +101,7 @@ All names, GSTINs and accounts are invented; GSTINs are generated with valid or 
 - bank-detail change: hold any payment to an account changed within N days unless the change is marked verified by call-back
   (the defence recommended by the FBI's public notices on business email compromise, see References);
 - duplicate window (days) and what counts as the same invoice (normalised number, supplier, amount);
-- GST rate table by HSN chapter used to sanity-check tax lines.
+- the GST rate is the one on each PO line; IGST versus CGST + SGST follows the supplier's state (prompt rule).
 
 The rule checker reads these values; the agent cannot change them, and memory cannot override them.
 

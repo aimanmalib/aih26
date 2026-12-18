@@ -35,9 +35,16 @@ The service and the page:
   (pay, hold or ask a person) with its evidence, tool-call count, seconds and model cost. An invoice slip moves past three gates as
   the run goes and turns red where it is stopped. Static HTML, CSS and one ES module; fonts from Google Fonts; text in English and Malay
   ([`web/i18n/`](web/i18n)).
-- **Payables tools, first set** ([`domains/payables/`](domains/payables)): `search_vendors` (loose supplier names),
-  `get_vendor` (GSTIN and bank account on file, bank-change history) and `validate_gstin` (structure, state code, check
-  character). Suppliers and accounts are invented. Payment, hold and approval tools come next.
+- **Payables domain** ([`domains/payables/`](domains/payables)): eight read tools (supplier search and record, GSTIN check,
+  purchase order lookup with a loose-number search as fallback, goods receipts, earlier invoices, payment history) and three
+  write tools (`schedule_payment`, `hold_invoice`, `request_approval`). Before any write, the checker applies the policy in
+  [`policy.toml`](domains/payables/policy.toml): GSTIN on file, account on file (no unverified bank change), no duplicate,
+  three-way match of PO, goods received and amount, approval limits. Suppliers, GSTINs and accounts are invented.
+- **Held-out scenarios and scorer**: 32 frozen held-out scenarios and 8 development scenarios
+  ([`domains/payables/scenarios/`](domains/payables/scenarios)), each with the expected final state. The scorer
+  ([`scorer.py`](domains/payables/scorer.py)) compares the decisions a run recorded with that state; no model grades the
+  agent. `uv run python -m scripts.bench --split dev` runs them against the configured model; `--mode baseline` runs the same
+  invoices with no tools.
 - **Deploy** ([`deploy/`](deploy)): one container behind the host's proxy, health-checked; `deploy/deploy.sh --undur` returns
   to the previous image in one command, and `--status` shows what runs and what the rollback target is.
 
@@ -52,8 +59,9 @@ network or key; the browser tests run the page in Chromium and in WebKit at iPho
 - Problem statement: the official problem statements were not available when the build started, so the project is aligned for
   now to the published domain **06 Safe & Reliable Agentic Systems** (with 03 Intelligent Automation and 05 Domain-Specific
   Agentic Apps). If an official problem statement fits better, it will be quoted here word for word ([DESIGN.md](docs/DESIGN.md) §1).
-- Live demo: not deployed yet.
-- Test results: none yet. Every number this project reports will come from `docs/TEST-RESULTS.md`.
+- Live demo: <https://vouch.sasateguh.com/>.
+- Test results: the held-out set is frozen (file hashes in [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md)); held-out scores
+  are not run yet. Every number this project reports comes from that file.
 
 ## Timeline
 
