@@ -176,6 +176,7 @@
       "kriteria": "Demonstration & Documentation",
       "poin": [
         "Live page: https://vouch.sasateguh.com",
+        "Video (2:02): https://youtu.be/ppvSmagaRnY",
         "Press Shree Forgings, then Check invoice. Expected: Hold, confirmed by the verifier.",
         "Code, tests and the score card: https://github.com/aimanmalib/aih26",
         "Run locally: uv run python -m api.app"

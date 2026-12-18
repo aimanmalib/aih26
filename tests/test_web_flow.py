@@ -99,7 +99,12 @@ def check_page_sections(page: Any) -> None:
     assert faq.count() >= 5
     faq.last.locator("summary").click()
     assert faq.last.locator("p").is_visible()
-    assert page.locator("#video").is_hidden()  # no video URL in config yet
+    video_url = load_server_config().page.video_url
+    if video_url:
+        assert page.locator("#video").is_visible()
+        assert page.locator("#video-link").get_attribute("href") == video_url
+    else:
+        assert page.locator("#video").is_hidden()
     assert no_sideways_scroll(page)
 
 

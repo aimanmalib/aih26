@@ -7,7 +7,7 @@
 <p align="center">An entry for <b>Agentic AI Hackathon 2026</b>, organised by Proton Solutions.</p>
 
 <p align="center"><b>An accounts-payable agent that checks before it pays.</b> · <i>Ejen akaun belum bayar yang menyemak sebelum membayar.</i><br>
-<a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="docs/ARCHITECTURE.pdf">architecture (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a>
+<a href="https://youtu.be/ppvSmagaRnY">▶︎ video, 2:02</a> · <a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="docs/ARCHITECTURE.pdf">architecture (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a>
 <br>Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Judge's note: Vouch checks supplier invoices before paying, for an accounts-payable lead like Meera in Pune. Open
@@ -45,12 +45,12 @@ domain **06 Safe & Reliable Agentic Systems**: "Build guardrails, human-in-the-l
 evaluation harnesses for autonomous agents." If an official problem statement fits better, it will be quoted here word for
 word ([DESIGN.md](docs/DESIGN.md) §1).
 
-| Part of the domain | What Vouch does | Code | Test | Judge's path |
-|---|---|---|---|---|
-| Guardrails | a rule checker in code runs before every payment, hold or approval request | [`engine/checker.py`](engine/checker.py), [`domains/payables/policy.py`](domains/payables/policy.py) | [`tests/test_checker.py`](tests/test_checker.py) | step 1 |
-| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person | [`engine/crew.py`](engine/crew.py) | [`tests/test_crew.py`](tests/test_crew.py) | steps 1–3 |
-| Observability | every plan, model turn, tool call, rule decision, fallback and verdict streams to the page and is kept in a trace | [`engine/trace.py`](engine/trace.py), [`api/app.py`](api/app.py) | [`tests/test_api.py`](tests/test_api.py) | step 3 |
-| Evaluation harness | 32 frozen invoices, a scorer that checks the final records in code, ablations, `make verify` | [`domains/payables/scorer.py`](domains/payables/scorer.py), [`scripts/verify.py`](scripts/verify.py) | [`tests/test_verify.py`](tests/test_verify.py) | `make verify` |
+| Part of the domain | What Vouch does | Code | Test | Judge's path | Video |
+|---|---|---|---|---|---|
+| Guardrails | a rule checker in code runs before every payment, hold or approval request | [`engine/checker.py`](engine/checker.py), [`domains/payables/policy.py`](domains/payables/policy.py) | [`tests/test_checker.py`](tests/test_checker.py) | step 1 | [0:07](https://youtu.be/ppvSmagaRnY?t=7) |
+| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person | [`engine/crew.py`](engine/crew.py) | [`tests/test_crew.py`](tests/test_crew.py) | steps 1–3 | [1:11](https://youtu.be/ppvSmagaRnY?t=71) |
+| Observability | every plan, model turn, tool call, rule decision, fallback and verdict streams to the page and is kept in a trace | [`engine/trace.py`](engine/trace.py), [`api/app.py`](api/app.py) | [`tests/test_api.py`](tests/test_api.py) | step 3 | [0:07](https://youtu.be/ppvSmagaRnY?t=7), [1:01](https://youtu.be/ppvSmagaRnY?t=61) |
+| Evaluation harness | 32 frozen invoices, a scorer that checks the final records in code, ablations, `make verify` | [`domains/payables/scorer.py`](domains/payables/scorer.py), [`scripts/verify.py`](scripts/verify.py) | [`tests/test_verify.py`](tests/test_verify.py) | `make verify` | [1:38](https://youtu.be/ppvSmagaRnY?t=98) |
 
 ## Judging criteria
 

@@ -44,19 +44,26 @@
   "links": []
  },
  {
-  "text": "AGENTIC AI HACKATHON 2026\nDEMONSTRATION & DOCUMENTATION\nTRY IT\nLive page: https://vouch.sasateguh.com\nPress Shree Forgings, then Check invoice. Expected: Hold, confirmed by the verifier.\nCode, tests and the score card: https://github.com/aimanmalib/aih26\nRun locally: uv run python -m api.app",
+  "text": "AGENTIC AI HACKATHON 2026\nDEMONSTRATION & DOCUMENTATION\nTRY IT\nLive page: https://vouch.sasateguh.com\nVideo (2:02): https://youtu.be/ppvSmagaRnY\nPress Shree Forgings, then Check invoice. Expected: Hold, confirmed by the verifier.\nCode, tests and the score card: https://github.com/aimanmalib/aih26\nRun locally: uv run python -m api.app",
   "links": [
    {
     "href": "https://vouch.sasateguh.com/",
     "x": 377,
-    "y": 460.875,
+    "y": 418.875,
     "w": 523,
+    "h": 51
+   },
+   {
+    "href": "https://youtu.be/ppvSmagaRnY",
+    "x": 422,
+    "y": 502.875,
+    "w": 563,
     "h": 51
    },
    {
     "href": "https://github.com/aimanmalib/aih26",
     "x": 738,
-    "y": 628.875,
+    "y": 670.875,
     "w": 662,
     "h": 51
    }
