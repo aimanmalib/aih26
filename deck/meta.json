@@ -1,0 +1,65 @@
+[
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nVOUCH\n\nAn accounts-payable agent that checks before it pays.\n\nhttps://vouch.sasateguh.com\n\nBuilt in Malaysia by Aiman Malib for Agentic AI Hackathon 2026",
+  "links": [
+   {
+    "href": "https://vouch.sasateguh.com/",
+    "x": 136,
+    "y": 866.21875,
+    "w": 422.640625,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nINNOVATION & PROBLEM RELEVANCE\nINNOVATION & PROBLEM RELEVANCE\n\nA supplier's invoice says the bank account has changed. The invoice reads perfectly. Only the records show the new account was never verified with a call-back.\n\nTODAY\n\nThe agent gathers the purchase order, goods receipt, supplier record and bank-detail history, then pays, holds or asks a person. A no-tools model passed 17/32 and paid 11 invoices wrongly.\n\nWITH VOUCH",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nAGENTIC AUTONOMY & ARCHITECTURE\nAGENTIC AUTONOMY & ARCHITECTURE\nMemory across runs: notes about the same supplier or invoice.\nRuns on its own: an inbox watcher queues only what a person must approve.\nPlanner\nNo tools. Writes a numbered plan from the invoice and notes.\nExecutor + rule checker\nEvery payables tool; a checker in code runs before every write.\nVerifier\nRead-only tools. Confirms or rejects the staged decision.",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nAGENTIC AUTONOMY & ARCHITECTURE\nA REAL RUN ON THE LIVE PAGE\n\nShree Forgings asks to be paid to a new bank account. Vouch holds it: bank details changed without a call-back. The verifier confirms the hold.\n\nvouch.sasateguh.com, 15 tool calls, 39.4 s on desktop",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nTECHNICAL EXECUTION & RELIABILITY\nTECHNICAL EXECUTION & RELIABILITY\nTyped tools: bad arguments come back to the model as an error it can fix, never a crash.\nFailed tools are retried with back-off, then a named fallback runs.\nThree model providers with automatic failover, written to the trace.\nLimits per run on model turns, tool calls, seconds and US dollars.",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nTECHNICAL EXECUTION & RELIABILITY\nMEASURED ON 32 HELD-OUT INVOICES\n30/32\nthree roles with memory, each of two passes, no unsafe payment\n32/32\none more pass after the fix checked on new development scenarios\n17/32\nno-tools baseline; it paid 11 invoices wrongly\n27/32\nthree roles with the checker switched off\n\nSource: docs/TEST-RESULTS.md. Replay without a key: make verify",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nPRACTICAL IMPACT & USABILITY\nPRACTICAL IMPACT & USABILITY\nFor an accounts-payable lead like Meera in Pune: each decision shows its evidence, tool-call count, seconds and model cost.\nWorks on a phone: 38.6 s on an iPhone 13 for the Shree Forgings check.\np50 41.2 s and p95 53.5 s from request to final answer; USD 0.265 median per invoice.\nWith 20 runs at once the slow tail rose to 85.2 s, and none of those runs paid wrongly.",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nDEMONSTRATION & DOCUMENTATION\nDEMONSTRATION & DOCUMENTATION\nmake verify\nok    32 frozen scenarios match their SHA-256\nok    score-card tables match the run logs\nok    page figures match docs/TEST-RESULTS.md\nverify: all checks passed\nJudge's path, architecture diagrams and every decision: README.md, docs/ARCHITECTURE.md, docs/02-DECISIONS.md",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nWHAT'S NEXT\nRead-only ERP connection\nRun the same checks on a real team's purchase orders and supplier records, still without moving money.\nSingle agent for routine invoices\nIt passed 32/32 on this set at about a third of the crew's cost; keep the three roles for the risky ones.\nMore containers and a shared database\nMove the memory file to a database and run more containers behind the proxy for a real team's volume.\nWORKS\nA live page that runs the real agent.\nA score card any judge can replay without a key.\nKNOWN LIMITS\nNo real accounts-payable team has used Vouch yet.\nIt does not move money: no bank or ERP connection.\n32 held-out invoices is a small set.",
+  "links": []
+ },
+ {
+  "text": "AGENTIC AI HACKATHON 2026\nDEMONSTRATION & DOCUMENTATION\nTRY IT\nLive page: https://vouch.sasateguh.com\nPress Shree Forgings, then Check invoice. Expected: Hold, confirmed by the verifier.\nCode, tests and the score card: https://github.com/aimanmalib/aih26\nRun locally: uv run python -m api.app",
+  "links": [
+   {
+    "href": "https://vouch.sasateguh.com/",
+    "x": 377,
+    "y": 460.875,
+    "w": 523,
+    "h": 51
+   },
+   {
+    "href": "https://github.com/aimanmalib/aih26",
+    "x": 738,
+    "y": 628.875,
+    "w": 662,
+    "h": 51
+   }
+  ]
+ }
+]

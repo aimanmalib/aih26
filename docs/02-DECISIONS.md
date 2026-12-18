@@ -354,3 +354,20 @@ fabricated output. They set no length. One crew run on the live page takes about
 - Timings, card text and the takes' settings live in `video/edit.json` and `video/takes.json`; the narration in
   `video/skrip.json`.
 
+
+## D22 — Slides and an architecture PDF, both generated from files in the repository (18 Dec 2026)
+
+- The rules ask for any supplementary deck the guidelines name, and the guidelines have not been published, so ten slides
+  are kept ready: the title, one or two slides per judging criterion in the rules' order, a "What's next" slide with known
+  limits, and a "Try it" slide. The text lives in `deck/kandungan.json` and is turned into `deck/index.html`,
+  `docs/deck.pdf` and `deck/deck.pptx`; every figure on a slide must appear in `README.md` or `docs/TEST-RESULTS.md`, or the
+  build stops. The slides use the page's colours (`deck/tema.css` maps the page's tokens) and embed Barlow and IBM Plex
+  Mono because the page's fonts come from Google Fonts and the PDF is printed with the network off. If the organisers
+  publish a slide template, the same JSON is poured into it.
+- `docs/ARCHITECTURE.pdf` is exported from `docs/ARCHITECTURE.md` by `scripts/architecture_pdf.py`: marked and Mermaid,
+  pinned in `config/docs.toml`, render the Markdown and diagrams in Chromium with the page's tokens; relative links point
+  at the repository on GitHub so they work from a downloaded file.
+- The first export showed that the tool-call sequence diagram did not parse: a `;` inside a note ends a Mermaid statement.
+  GitHub would have shown an error box there. The note now uses a comma, and a test fails if a sequence-diagram note
+  contains `;` again.
+- Re-export both after changing `docs/ARCHITECTURE.md`, the README figures or the slide text.

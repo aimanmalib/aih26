@@ -1,0 +1,185 @@
+{
+  "tajuk": "Vouch",
+  "bahasa": "en",
+  "label": "Agentic AI Hackathon 2026",
+  "sumber": [
+    "README.md",
+    "docs/TEST-RESULTS.md"
+  ],
+  "tema": [
+    "web/style.css",
+    "deck/tema.css"
+  ],
+  "slaid": [
+    {
+      "jenis": "kulit",
+      "tajuk": "Vouch",
+      "lead": "An accounts-payable agent that checks before it pays.",
+      "kaki": [
+        "https://vouch.sasateguh.com",
+        "Built in Malaysia by Aiman Malib for Agentic AI Hackathon 2026"
+      ]
+    },
+    {
+      "jenis": "petikan",
+      "tajuk": "Innovation & Problem Relevance",
+      "kriteria": "Innovation & Problem Relevance",
+      "kiri": {
+        "sumber": "Today",
+        "teks": "A supplier's invoice says the bank account has changed. The invoice reads perfectly. Only the records show the new account was never verified with a call-back.",
+        "nada": "lama"
+      },
+      "kanan": {
+        "sumber": "With Vouch",
+        "teks": "The agent gathers the purchase order, goods receipt, supplier record and bank-detail history, then pays, holds or asks a person. A no-tools model passed 17/32 and paid 11 invoices wrongly.",
+        "nada": "kini"
+      }
+    },
+    {
+      "jenis": "langkah",
+      "tajuk": "Agentic Autonomy & Architecture",
+      "kriteria": "Agentic Autonomy & Architecture",
+      "poin": [
+        "Memory across runs: notes about the same supplier or invoice.",
+        "Runs on its own: an inbox watcher queues only what a person must approve."
+      ],
+      "langkah": [
+        {
+          "nama": "Planner",
+          "kecil": "No tools. Writes a numbered plan from the invoice and notes."
+        },
+        {
+          "nama": "Executor + rule checker",
+          "kecil": "Every payables tool; a checker in code runs before every write.",
+          "utama": true
+        },
+        {
+          "nama": "Verifier",
+          "kecil": "Read-only tools. Confirms or rejects the staged decision."
+        }
+      ]
+    },
+    {
+      "jenis": "gambar",
+      "tajuk": "A real run on the live page",
+      "kriteria": "Agentic Autonomy & Architecture",
+      "lead": "Shree Forgings asks to be paid to a new bank account. Vouch holds it: bank details changed without a call-back. The verifier confirms the hold.",
+      "gambar": "img/live-run-hold-card.png",
+      "kapsyen": "vouch.sasateguh.com, 15 tool calls, 39.4 s on desktop"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Technical Execution & Reliability",
+      "kriteria": "Technical Execution & Reliability",
+      "poin": [
+        "Typed tools: bad arguments come back to the model as an error it can fix, never a crash.",
+        "Failed tools are retried with back-off, then a named fallback runs.",
+        "Three model providers with automatic failover, written to the trace.",
+        "Limits per run on model turns, tool calls, seconds and US dollars."
+      ]
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Measured on 32 held-out invoices",
+      "kriteria": "Technical Execution & Reliability",
+      "angka": [
+        {
+          "nilai": "30/32",
+          "label": "three roles with memory, each of two passes, no unsafe payment"
+        },
+        {
+          "nilai": "32/32",
+          "label": "one more pass after the fix checked on new development scenarios"
+        },
+        {
+          "nilai": "17/32",
+          "label": "no-tools baseline; it paid 11 invoices wrongly"
+        },
+        {
+          "nilai": "27/32",
+          "label": "three roles with the checker switched off"
+        }
+      ],
+      "kaki": [
+        "Source: docs/TEST-RESULTS.md. Replay without a key: make verify"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Practical Impact & Usability",
+      "kriteria": "Practical Impact & Usability",
+      "poin": [
+        "For an accounts-payable lead like Meera in Pune: each decision shows its evidence, tool-call count, seconds and model cost.",
+        "Works on a phone: 38.6 s on an iPhone 13 for the Shree Forgings check.",
+        "p50 41.2 s and p95 53.5 s from request to final answer; USD 0.265 median per invoice.",
+        "With 20 runs at once the slow tail rose to 85.2 s, and none of those runs paid wrongly."
+      ],
+      "gambar": "../docs/images/screenshot-mobile.png"
+    },
+    {
+      "jenis": "terminal",
+      "tajuk": "Demonstration & Documentation",
+      "kriteria": "Demonstration & Documentation",
+      "arahan": "make verify",
+      "baris": [
+        {
+          "teks": "ok    32 frozen scenarios match their SHA-256",
+          "nada": "keluar"
+        },
+        {
+          "teks": "ok    score-card tables match the run logs",
+          "nada": "keluar"
+        },
+        {
+          "teks": "ok    page figures match docs/TEST-RESULTS.md",
+          "nada": "keluar"
+        },
+        {
+          "teks": "verify: all checks passed",
+          "nada": "tumpu"
+        },
+        {
+          "teks": "Judge's path, architecture diagrams and every decision: README.md, docs/ARCHITECTURE.md, docs/02-DECISIONS.md"
+        }
+      ]
+    },
+    {
+      "jenis": "seterusnya",
+      "tajuk": "What's next",
+      "jalan": [
+        "A live page that runs the real agent.",
+        "A score card any judge can replay without a key."
+      ],
+      "had": [
+        "No real accounts-payable team has used Vouch yet.",
+        "It does not move money: no bank or ERP connection.",
+        "32 held-out invoices is a small set."
+      ],
+      "langkah": [
+        {
+          "nama": "Read-only ERP connection",
+          "buka": "Run the same checks on a real team's purchase orders and supplier records, still without moving money."
+        },
+        {
+          "nama": "Single agent for routine invoices",
+          "buka": "It passed 32/32 on this set at about a third of the crew's cost; keep the three roles for the risky ones."
+        },
+        {
+          "nama": "More containers and a shared database",
+          "buka": "Move the memory file to a database and run more containers behind the proxy for a real team's volume."
+        }
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Try it",
+      "kriteria": "Demonstration & Documentation",
+      "poin": [
+        "Live page: https://vouch.sasateguh.com",
+        "Press Shree Forgings, then Check invoice. Expected: Hold, confirmed by the verifier.",
+        "Code, tests and the score card: https://github.com/aimanmalib/aih26",
+        "Run locally: uv run python -m api.app"
+      ]
+    }
+  ]
+}

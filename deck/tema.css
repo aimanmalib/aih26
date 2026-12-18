@@ -1,0 +1,16 @@
+/* Deck colours: the page's tokens (web/style.css) under the names the deck builder reads. */
+:root {
+  --paper: #fffcf6;
+  --bg: #fffcf6;
+  --ink: #181818;
+  --fg: #181818;
+  --text: #181818;
+  --muted: #57534c;
+  --ink-2: #57534c;
+  --rule: #e3e1db;
+  --line: #e3e1db;
+  --accent: #ff2f00;
+  --brand: #ff2f00;
+  --accent-ink: #c42400;
+  --dark: #0b1010;
+}

@@ -5,7 +5,7 @@
 <p align="center">Penyertaan untuk <b>Agentic AI Hackathon 2026</b>, anjuran Proton Solutions.</p>
 
 <p align="center"><b>Ejen akaun belum bayar yang menyemak sebelum membayar.</b><br>
-<a href="https://vouch.sasateguh.com/"><b>demo langsung</b></a> · <a href="README.md">English</a></p>
+<a href="https://vouch.sasateguh.com/"><b>demo langsung</b></a> · <a href="docs/deck.pdf">slaid (PDF, Inggeris)</a> · <a href="docs/ARCHITECTURE.pdf">seni bina (PDF, Inggeris)</a> · <a href="README.md">English</a></p>
 
 Vouch mengumpul bukti bagi satu invois pembekal: pesanan belian, terimaan barang, rekod pembekal dan sejarah akaun bank.
 Kemudian ia membayar, menahan atau meminta keputusan seseorang. Setiap bayaran melalui penyemak peraturan yang ditulis dalam kod

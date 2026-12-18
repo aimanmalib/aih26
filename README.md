@@ -7,7 +7,7 @@
 <p align="center">An entry for <b>Agentic AI Hackathon 2026</b>, organised by Proton Solutions.</p>
 
 <p align="center"><b>An accounts-payable agent that checks before it pays.</b> · <i>Ejen akaun belum bayar yang menyemak sebelum membayar.</i><br>
-<a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a>
+<a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="docs/ARCHITECTURE.pdf">architecture (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a>
 <br>Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Judge's note: Vouch checks supplier invoices before paying, for an accounts-payable lead like Meera in Pune. Open
@@ -114,7 +114,9 @@ for routine invoices, which passed 32/32 on this set at about a third of the cre
 
 ## What is in the code
 
-Diagrams of the workflows, autonomy, tool usage and reasoning loops: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Diagrams of the workflows, autonomy, tool usage and reasoning loops: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+(also as [`docs/ARCHITECTURE.pdf`](docs/ARCHITECTURE.pdf)). Ten slides, one per judging criterion and the next steps:
+[`docs/deck.pdf`](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json).
 The agent engine in [`engine/`](engine):
 
 - **Agent loop** ([`engine/loop.py`](engine/loop.py)): asks the model, runs the tools it asks for, feeds the results back, and stops
@@ -199,7 +201,14 @@ Python packages (from [`pyproject.toml`](pyproject.toml), versions locked in `uv
 Fonts, loaded from Google Fonts: [Figtree](https://github.com/erikdkennedy/figtree) and
 [Geist Mono](https://github.com/vercel/geist-font), both under the SIL Open Font License 1.1.
 
+The slides embed [Barlow](https://github.com/jpt/barlow) and [IBM Plex Mono](https://github.com/IBM/plex), both under the
+SIL Open Font License 1.1.
+
 Tooling: [uv](https://github.com/astral-sh/uv) (Apache-2.0 / MIT) manages Python and the lock file.
+
+The architecture PDF and its diagram images are exported by [`scripts/architecture_pdf.py`](scripts/architecture_pdf.py)
+in Chromium with [marked](https://github.com/markedjs/marked) (MIT) and [Mermaid](https://github.com/mermaid-js/mermaid)
+(MIT), pinned in [`config/docs.toml`](config/docs.toml) and loaded only while exporting.
 
 The walkthrough video is cut by [`video/compose.py`](video/compose.py) from live runs recorded on the demo page
 ([`video/record_live.py`](video/record_live.py)) with [FFmpeg](https://ffmpeg.org/) (LGPL-2.1+ / GPL); the score frame
