@@ -22,9 +22,9 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 
 ## Pernyataan masalah
 
-Problem statement: domain 06, **Safe & Reliable Agentic Systems**, seperti yang diterbitkan di
-[laman rasmi hackathon](https://project-uoyfu.vercel.app/): "Build guardrails, human-in-the-loop verification,
-observability, and evaluation harnesses for autonomous agents." Vouch meliputi setiap bahagian:
+Problem statement: "Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents."
+Ini domain 06, **Safe & Reliable Agentic Systems**, dipetik kata demi kata seperti yang diterbitkan di
+[laman rasmi hackathon](https://project-uoyfu.vercel.app/). Vouch meliputi setiap bahagian:
 
 | Bahagian domain | Apa Vouch buat |
 |---|---|

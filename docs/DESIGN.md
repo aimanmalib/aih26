@@ -9,9 +9,9 @@ Live demo (planned): `https://vouch.sasateguh.com` · Decisions and their reason
 
 ## 1. Problem statement and official domain
 
-**Problem statement:** domain 06, Safe & Reliable Agentic Systems, as published on the
-[official hackathon site](https://project-uoyfu.vercel.app/): «Build guardrails, human-in-the-loop verification, observability, and
-evaluation harnesses for autonomous agents.» Vouch covers each part. Guardrails: a rule checker in code runs before every payment,
+Problem statement: "Build guardrails, human-in-the-loop verification, observability, and evaluation harnesses for autonomous agents."
+This is domain 06, Safe & Reliable Agentic Systems, quoted word for word as published on the
+[official hackathon site](https://project-uoyfu.vercel.app/). Vouch covers each part. Guardrails: a rule checker in code runs before every payment,
 hold or approval request. Human-in-the-loop: an invoice over the approval limit, or a change Vouch cannot clear, goes to a person
 instead of being paid. Observability: every plan, tool call, rule decision and verdict streams to the page and is saved in a trace.
 Evaluation harness: 32 frozen invoices, a scorer that checks the final state in code, ten measured passes, and `make verify` to
