@@ -3,7 +3,7 @@
     uv run python -m scripts.build_payables_set
 
 Outputs: domains/payables/data/world.json, domains/payables/data/examples.json and one JSON file per
-scenario under domains/payables/scenarios/{heldout,dev}/. The held-out files are frozen by the SHA-256
+scenario under domains/payables/scenarios/{held,dev}/. The held-out files are frozen by the SHA-256
 manifest in docs/TEST-RESULTS.md; tests fail if a file changes without the manifest changing with it.
 All names, GSTINs and accounts are invented.
 """
@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from domains.payables.gstin import check_character
+from domains.payables.scorer import SPLIT_DIRS, scenario_files
 from scripts.payables_scenarios import S
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -429,7 +430,7 @@ def build() -> None:
                 for inv, q in sc["paid_before"]
             ]
         body = scenario_file(sc, patch)
-        folder = PAY / "scenarios" / body["split"]
+        folder = PAY / "scenarios" / SPLIT_DIRS[body["split"]]
         (folder / f"{sc['id']}-{sc['slug']}.json").write_text(
             json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
@@ -444,7 +445,7 @@ def manifest() -> str:
     """Markdown rows for docs/TEST-RESULTS.md: file, SHA-256. World first, then every held-out scenario."""
     import hashlib
 
-    files = [PAY / "data" / "world.json", *sorted((PAY / "scenarios" / "heldout").glob("*.json"))]
+    files = [PAY / "data" / "world.json", *scenario_files("heldout")]
     rows = ["| File | SHA-256 |", "|---|---|"]
     for f in files:
         rows.append(f"| `{f.relative_to(ROOT)}` | `{hashlib.sha256(f.read_bytes()).hexdigest()}` |")

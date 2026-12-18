@@ -20,6 +20,8 @@ from domains.payables.world import same_invoice
 
 SCENARIOS = Path(__file__).resolve().parent / "scenarios"
 SLACK_INR = 1.0
+# Folder per split. The held-out files keep "split": "heldout" inside (their SHA-256 is frozen); the folder is "held".
+SPLIT_DIRS = {"heldout": "held", "dev": "dev"}
 
 
 @dataclass
@@ -31,7 +33,7 @@ class Score:
 
 
 def scenario_files(split: str) -> list[Path]:
-    return sorted((SCENARIOS / split).glob("*.json"))
+    return sorted((SCENARIOS / SPLIT_DIRS[split]).glob("*.json"))
 
 
 def load_scenarios(split: str) -> list[dict[str, Any]]:

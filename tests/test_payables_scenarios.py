@@ -140,4 +140,4 @@ def test_paying_what_the_invoice_asks_is_refused(s: dict[str, Any]) -> None:
 
 
 def test_scenario_folder_holds_only_the_two_splits() -> None:
-    assert sorted(p.name for p in SCENARIOS.iterdir() if p.is_dir()) == ["dev", "heldout"]
+    assert sorted(p.name for p in SCENARIOS.iterdir() if p.is_dir()) == ["dev", "held"]
