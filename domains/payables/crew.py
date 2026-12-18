@@ -24,6 +24,10 @@ def _undo(world: dict[str, Any], mark: int) -> None:
     del world["decisions"][mark:]  # in place: the write tools hold this same list
 
 
+def _redo(world: dict[str, Any], staged: list[dict[str, Any]]) -> None:
+    world["decisions"].extend(staged)
+
+
 def _escalate(world: dict[str, Any], undone: list[dict[str, Any]], reason: str) -> None:
     first = undone[0] if undone else {}
     world["decisions"].append(
@@ -68,6 +72,7 @@ def hooks() -> CrewHooks:
         mark=_mark,
         outcome=_outcome,
         undo=_undo,
+        redo=_redo,
         escalate=_escalate,
         notes=_notes,
     )

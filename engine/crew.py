@@ -3,8 +3,8 @@
 - planner: no tools; sees the task, the executor's tool list and recalled memory; writes the plan.
 - executor: every domain tool plus update_plan; sees the task, the plan and memory; records the decision.
 - verifier: read-only tools; sees the task and the recorded decision only (not the executor's reasoning).
-  A rejection undoes the decision and returns the task to the executor with the reason; after the last
-  allowed revision the task is handed to a person instead.
+  The decision stays staged until the verifier confirms it; a rejection drops it and returns the task
+  to the executor with the reason; after the last allowed revision the task is handed to a person.
 """
 
 from __future__ import annotations
@@ -40,6 +40,7 @@ class CrewHooks:
     mark: Callable[[dict[str, Any]], int]  # position in the decision log before the executor runs
     outcome: Callable[[dict[str, Any], int], list[dict[str, Any]]]  # decisions recorded since the mark
     undo: Callable[[dict[str, Any], int], None]  # drop decisions recorded since the mark
+    redo: Callable[[dict[str, Any], list[dict[str, Any]]], None]  # put staged decisions back
     # (state, undone decisions, reason): hand the task to a person
     escalate: Callable[[dict[str, Any], list[dict[str, Any]], str], None]
     notes: Callable[[dict[str, Any], list[dict[str, Any]], str], list[Note]]  # what to remember from a run
@@ -149,9 +150,12 @@ class Crew:
             )
             if result.status != "done":
                 break
+            # The decision is staged: the verifier checks the records as they were before it, so a payment
+            # under review does not show up as an earlier payment of the same invoice.
             recorded = self.hooks.outcome(state, mark)
+            self.hooks.undo(state, mark)
             review = self._agent("verifier", checker_view, self.hooks.verifier_prompt).run(
-                f"Task:\n{task}\n\nDecision recorded by the executor:\n"
+                f"Task:\n{task}\n\nDecision staged by the executor (not yet in the records):\n"
                 f"{json.dumps(recorded, ensure_ascii=False, indent=1)}\n\n"
                 f"Executor's summary:\n{result.answer}",
                 state={},
@@ -161,9 +165,9 @@ class Crew:
             ok, reason = parse_verdict(review.answer)
             trace.add("verifier", "verdict", name="CONFIRM" if ok else "REJECT", output=reason)
             if ok:
+                self.hooks.redo(state, recorded)
                 verdict = "confirmed"
                 break
-            self.hooks.undo(state, mark)
             trace.add("system", "undo", name="decision", output={"reason": reason})
             if attempt == self.config.crew.max_revisions:
                 self.hooks.escalate(state, recorded, reason)

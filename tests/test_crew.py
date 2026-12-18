@@ -69,7 +69,7 @@ def test_three_roles_have_separate_tools_and_context(config: AgentConfig, tmp_pa
     brief = clients["executor"][0].seen[0][0].text
     assert "Plan from the planner:" in brief and "validate_gstin" in brief
     review = clients["verifier"][0].seen[0]
-    assert "Decision recorded by the executor" in review[0].text and "price_mismatch" in review[0].text
+    assert "Decision staged by the executor" in review[0].text and "price_mismatch" in review[0].text
     assert "Plan from the planner" not in review[0].text
     assert [s.kind for s in result.trace.steps][-1] == "final"
     assert sum(1 for s in result.trace.steps if s.kind == "final") == 1
@@ -84,6 +84,27 @@ def test_verifier_cannot_write(config: AgentConfig, tmp_path: Path) -> None:
     refused = [s for s in result.trace.steps if s.role == "verifier" and s.kind == "tool"]
     assert refused and refused[0].error == "unknown tool"
     assert [d["reason_code"] for d in world["decisions"]] == ["duplicate"]
+
+
+def test_verifier_sees_the_records_without_the_staged_payment(config: AgentConfig, tmp_path: Path) -> None:
+    world = load_world()
+    pay = call(
+        "schedule_payment",
+        vendor_id="V-122",
+        invoice_number="KBPL/26-27/0418",
+        po_number="DPP/PO/26-27/0425",
+        invoice_gstin="33AABCK6104R1ZE",
+        amount_inr=100064.0,
+        bank_account="IOBA0000321 ••••7712",
+    )
+    clients = roles(
+        [pay, say("Decision: PAY")],
+        [call("get_purchase_order", po_number="DPP/PO/26-27/0425"), say("Verdict: CONFIRM")],
+    )
+    result = crew_for(world, config, clients, memory(tmp_path)).run(KAVERI, state=world)
+    seen = next(s for s in result.trace.steps if s.role == "verifier" and s.kind == "tool")
+    assert seen.output["paid_so_far_inr"] == 0  # the payment under review is not counted as paid
+    assert [d["status"] for d in world["decisions"]] == ["paid"]  # confirmed, so it is put back
 
 
 def test_failed_tool_prompts_a_plan_revision(config: AgentConfig, tmp_path: Path) -> None:
