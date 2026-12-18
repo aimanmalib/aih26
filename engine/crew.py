@@ -149,6 +149,16 @@ class Crew:
                 else None,
             )
             if result.status != "done":
+                # A run cut short (step/cost/time limit, model error) never reaches the verifier, so
+                # anything it recorded is unchecked: drop it and hand the task to a person.
+                stopped = self.hooks.outcome(state, mark)
+                if stopped:
+                    self.hooks.undo(state, mark)
+                    why = f"{result.status}: executor stopped before verification"
+                    trace.add("system", "undo", name="decision", output={"reason": why})
+                    self.hooks.escalate(state, stopped, why)
+                    trace.add("system", "escalate", name="person", output={"reason": why})
+                    verdict = "escalated"
                 break
             # The decision is staged: the verifier checks the records as they were before it, so a payment
             # under review does not show up as an earlier payment of the same invoice.
@@ -170,7 +180,7 @@ class Crew:
                 break
             trace.add("system", "undo", name="decision", output={"reason": reason})
             if attempt == self.config.crew.max_revisions:
-                self.hooks.escalate(state, recorded, reason)
+                self.hooks.escalate(state, recorded, f"the verifier rejected the decision: {reason}")
                 trace.add("system", "escalate", name="person", output={"reason": reason})
                 verdict = "escalated"
                 break

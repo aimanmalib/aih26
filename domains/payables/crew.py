@@ -36,7 +36,7 @@ def _escalate(world: dict[str, Any], undone: list[dict[str, Any]], reason: str) 
             "vendor_id": first.get("vendor_id", ""),
             "invoice_number": first.get("invoice_number", ""),
             "reason_code": "other",
-            "detail": f"Verifier and executor disagree: {reason}"[:400],
+            "detail": f"Needs a person: {reason}"[:400],
         }
     )
 

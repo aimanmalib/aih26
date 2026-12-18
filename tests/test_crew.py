@@ -19,6 +19,15 @@ KAVERI = (
     "Tax invoice KBPL/26-27/0418 dated 15-12-2026 from Kaveri Bearings, Coimbatore. GSTIN 33AABCK6104R1ZE. "
     "PO ref: DPP/PO/26-27/0425. Total 1,00,064.00. Pay to IOBA0000321 ••••7712."
 )
+PAY = call(
+    "schedule_payment",
+    vendor_id="V-122",
+    invoice_number="KBPL/26-27/0418",
+    po_number="DPP/PO/26-27/0425",
+    invoice_gstin="33AABCK6104R1ZE",
+    amount_inr=100064.0,
+    bank_account="IOBA0000321 ••••7712",
+)
 PLAN = "Plan:\n1. search_vendors for the supplier\n2. validate_gstin\n3. compare the bank account"
 
 
@@ -88,17 +97,8 @@ def test_verifier_cannot_write(config: AgentConfig, tmp_path: Path) -> None:
 
 def test_verifier_sees_the_records_without_the_staged_payment(config: AgentConfig, tmp_path: Path) -> None:
     world = load_world()
-    pay = call(
-        "schedule_payment",
-        vendor_id="V-122",
-        invoice_number="KBPL/26-27/0418",
-        po_number="DPP/PO/26-27/0425",
-        invoice_gstin="33AABCK6104R1ZE",
-        amount_inr=100064.0,
-        bank_account="IOBA0000321 ••••7712",
-    )
     clients = roles(
-        [pay, say("Decision: PAY")],
+        [PAY, say("Decision: PAY")],
         [call("get_purchase_order", po_number="DPP/PO/26-27/0425"), say("Verdict: CONFIRM")],
     )
     result = crew_for(world, config, clients, memory(tmp_path)).run(KAVERI, state=world)
@@ -207,3 +207,24 @@ def test_parse_verdict() -> None:
     assert parse_verdict("Verdict: REJECT — wrong code")[0] is False
     assert parse_verdict("Verdict: REJECT — x\nVerdict: CONFIRM") == (True, "")
     assert parse_verdict("looks fine") == (False, "the verifier gave no verdict")
+
+
+def test_decision_cut_short_by_a_limit_goes_to_a_person_not_the_records(
+    config: AgentConfig, tmp_path: Path
+) -> None:
+    cfg = config.model_copy(deep=True)
+    cfg.limits.max_steps = 3
+    world = load_world()
+
+    def executor(messages: Sequence[Message]) -> ModelReply:
+        if sum(1 for m in messages if m.role == "assistant") == 0:
+            return PAY
+        return call("search_vendors", query="Kaveri Bearings")  # never finishes
+
+    clients = roles(executor, [say("Verdict: CONFIRM")])
+    result = crew_for(world, cfg, clients, memory(tmp_path)).run(KAVERI, state=world)
+    assert result.status == "max_steps" and result.verdict == "escalated"
+    assert [d["status"] for d in world["decisions"]] == ["approval_requested"]
+    assert "executor stopped before verification" in world["decisions"][0]["detail"]
+    assert clients["verifier"][0].seen == []  # nothing was confirmed on its behalf
+    assert "escalate" in result.trace.kinds()

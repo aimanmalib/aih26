@@ -110,3 +110,52 @@ def test_inbox_runs_without_a_person_and_queues_only_approvals(config: AgentConf
     assert sorted(p.name for p in (tmp_path / "inbox" / "done").iterdir()) == sorted(TASKS)
     assert runner.pending() == [] and (tmp_path / "inbox" / "notes.md").exists()
     assert runner.watch(rounds=2, sleep=lambda _: None) == 0
+
+
+def test_inbox_payment_cut_short_by_a_limit_is_queued_for_a_person(
+    config: AgentConfig, tmp_path: Path
+) -> None:
+    cfg = config.model_copy(deep=True)
+    cfg.limits.max_steps = 3
+    settings = AutorunSettings(
+        inbox=str(tmp_path / "inbox"),
+        outbox=str(tmp_path / "outbox.jsonl"),
+        approvals=str(tmp_path / "approvals.jsonl"),
+    )
+    (tmp_path / "inbox").mkdir()
+    (tmp_path / "inbox" / "a-kaveri.txt").write_text(TASKS["a-kaveri.txt"], encoding="utf-8")
+
+    def executor(messages: Sequence[Message]) -> ModelReply:
+        if sum(1 for m in messages if m.role == "assistant") == 0:
+            return call(
+                "schedule_payment",
+                vendor_id="V-122",
+                invoice_number="KBPL/26-27/0418",
+                po_number="DPP/PO/26-27/0425",
+                invoice_gstin="33AABCK6104R1ZE",
+                amount_inr=100064.0,
+                bank_account="IOBA0000321 ••••7712",
+            )
+        return call("search_vendors", query="Kaveri Bearings")
+
+    clients = {
+        "planner": [FakeClient([say("Plan:\n1. search_vendors")])],
+        "executor": [FakeClient(executor)],
+        "verifier": [FakeClient([say("Verdict: CONFIRM")])],
+    }
+    domain = load_domain("payables")
+    runner = Autorun(
+        settings=settings,
+        make_crew=lambda world: domain.crew(world, cfg, clients, store(tmp_path)),
+        new_state=domain.new_world,
+        decisions=lambda world: list(world["decisions"]),
+        needs_person=lambda d: d["status"] == "approval_requested",
+    )
+
+    rows = runner.once()
+
+    assert [(r["status"], r["verdict"]) for r in rows] == [("max_steps", "escalated")]
+    outbox = [json.loads(x) for x in (tmp_path / "outbox.jsonl").read_text().splitlines()]
+    assert [d["status"] for d in outbox[0]["decisions"]] == ["approval_requested"]
+    approvals = [json.loads(x) for x in (tmp_path / "approvals.jsonl").read_text().splitlines()]
+    assert [a["file"] for a in approvals] == ["a-kaveri.txt"]
