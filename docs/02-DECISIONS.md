@@ -126,3 +126,26 @@ depend on another model's opinion.
 
 **Undo:** the world functions in `domains/payables/world.py` are the only place that knows the storage; a SQLite store can
 replace them behind the same tools. Changing a held-out file means regenerating, updating the hash table and saying why here.
+
+## D9 — Three roles with a staged decision, a revisable plan, word-match memory, an inbox for self-running (18 Dec 2026)
+
+- **Roles.** A tool-less planner writes the first plan; the executor has every domain tool plus `update_plan`; the verifier has
+  the read-only tools and sees only the invoice and the staged decision. All three write to one trace, labelled by role
+  (`engine/crew.py`). Each role can be given its own provider list; by default they share `config/agent.toml`.
+- **Staged decision.** The verifier checks the records as they were before the executor's decision. The first real dev run
+  without this escalated all three correct payments (the PO already showed the payment under review); with it they pass.
+  A rejection drops the decision and returns the task with the reason, `max_revisions` times, then a person decides.
+  A reply without a clear `Verdict:` line counts as a rejection.
+- **Plan revision.** After each batch of tool results the executor is shown its plan (flagged when a tool failed) and may
+  replace it with `update_plan`. This is a prompt plus a tool, not a hidden re-planner, so every revision is visible.
+- **Memory.** One JSON file in `state/`, written atomically, capped by count; recall is by shared words (names, GSTIN,
+  invoice number) above a threshold. No embeddings: the matches that matter here are exact identifiers, and the result
+  is the same on every run. Switched off in config or by not passing `--memory` to the scenario runner.
+- **Self-running.** `scripts/autorun.py` works `.txt` files from an inbox folder (once, or on an interval) and writes an outbox
+  and an approvals queue. It is a CLI and not wired into the public page, which keeps the page's spend limits simple.
+
+**Why:** separate contexts make the verifier an independent check rather than a second opinion on the same reasoning. Staging
+keeps the check honest. Word-match memory is enough for the identifiers invoices repeat and needs no extra model or service.
+
+**Undo:** `scripts/bench.py --mode full` and the public page still run the single agent; removing `engine/crew.py`,
+`engine/plan.py`, `engine/memory.py`, `engine/autorun.py` and `domains/payables/crew.py` returns to it.

@@ -107,25 +107,35 @@ The rule checker reads these values; the agent cannot change them, and memory ca
 
 ## 7. Memory
 
-Per-supplier facts kept across runs in `state/` (SQLite): invoice-number format, verified bank changes, approver notes ("Meera:
-Sharma Auto always bills freight separately — OK under ₹5,000"). Memory can be switched off in config; the test card reports
-results with memory on and off on the same scenarios. Memory informs the agent; it never relaxes a rule.
+After each run the crew writes one short note per decision to a JSON file in `state/` (path, size cap and recall threshold in
+`config/agent.toml` `[memory]`): the invoice number, supplier, outcome and reason code, tagged with the supplier's name, aliases
+and GSTIN. Before the next task the planner is shown the notes that share enough words with the invoice (a resubmitted invoice,
+an earlier hold for the same supplier) and the executor sees them under "facts to re-check". Memory can be switched off in
+config (`enabled = false`, or no `--memory` file for the scenario runner); the score card reports memory on and off. Memory informs
+the agent; it never relaxes a checker rule ([`engine/memory.py`](../engine/memory.py)).
 
 ## 8. Three agent roles
 
 | Role | Sees | Tools | Output |
 |---|---|---|---|
-| Planner | the invoice, the policy summary, memory for this supplier | none | ordered list of checks |
-| Executor | the plan, tool results | all read tools + the four write tools (writes pass the checker) | per-invoice outcome with evidence |
-| Verifier | the invoice, the final database state, the evidence list — not the executor's reasoning | read tools only | agree / disagree with a reason; disagreement turns a payment into a hold |
+| Planner | the invoice, the executor's tool list, recalled memory | none | numbered checks (the first plan) |
+| Executor | the invoice, the plan, recalled memory, the verifier's reason after a rejection | every domain tool + `update_plan` (writes pass the checker) | one staged decision with evidence |
+| Verifier | the invoice and the staged decision only — not the executor's reasoning or tool results | read tools only | `Verdict: CONFIRM` or `Verdict: REJECT — <reason>` |
 
-Each role has its own prompt, tool list and context; the trace labels every step with its role.
+Each role has its own prompt ([`planner.md`](../domains/payables/planner.md), [`prompt.md`](../domains/payables/prompt.md),
+[`verifier.md`](../domains/payables/verifier.md)), tool list and context; the trace labels every step with its role
+([`engine/crew.py`](../engine/crew.py)). After every batch of tool results the executor is shown its current plan (and told
+when a tool failed) and may revise it with `update_plan`; each revision is a `plan` step in the trace. The executor's decision is
+staged: while the verifier checks, the records are as they were before it. A rejection drops the decision and sends the task back
+with the reason; after `max_revisions` the task goes to a person (`request_approval`, reason `other`).
 
 ## 9. Runs on its own
 
-- **Event:** an invoice posted to the inbox endpoint starts a run.
-- **Schedule:** a sweep processes the unprocessed queue on an interval set in config.
-- A person is needed only at the approval gate. A held action with nobody to approve it is not run.
+- **Event:** an invoice saved as a `.txt` file in the inbox folder (`[autorun]` in config) is picked up by
+  `uv run python -m scripts.autorun` ([`engine/autorun.py`](../engine/autorun.py)).
+- **Schedule:** the watcher sweeps the inbox every `interval_s`; `--once` sweeps it once (for cron).
+- Each result is appended to the outbox; only decisions that need a person go to the approvals queue. A person is needed only
+  at that gate. A held action with nobody to approve it is not run.
 
 ## 10. How success is checked (deterministic)
 

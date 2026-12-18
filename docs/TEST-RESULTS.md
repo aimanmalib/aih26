@@ -103,6 +103,12 @@ Prompt check before the held-out set was scored; the held-out set was not run. M
 |---|---|---|---|---|
 | Full agent (tools + checker) | 8/8 | 5–9 | 11.5–15.3 | 0.072–0.125 |
 | No tools, invoice text only | 5/8 | 0 | 3.7–10.3 | 0.008–0.024 |
+| Three roles (planner, executor, verifier), memory on | 8/8 | 14–19 | 38.4–49.8 | 0.208–0.282 |
+
+The three-role row is from code `a6eaa5b`; its tool calls count the executor's and the verifier's calls and `update_plan`. All
+eight decisions were confirmed by the verifier on the first pass. The run before that commit, with the verifier looking at
+records that already contained the payment under review, passed 5/8: the three correct payments were escalated to a person
+(decision D9).
 
 These are eight development runs, not the score card. Held-out results, ablations and latency percentiles are added by the
 score-card run.

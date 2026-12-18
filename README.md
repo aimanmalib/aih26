@@ -23,6 +23,14 @@ The agent engine in [`engine/`](engine):
 - **Three model providers with automatic failover** ([`engine/model_client.py`](engine/model_client.py)): a rate limit,
   server error, timeout or refusal moves the run to the next provider in `config/agent.toml`, and the switch is written to the trace.
 - **Trace** ([`engine/trace.py`](engine/trace.py)): every step records role, kind, tool, input, output, time, cost and error.
+- **Three roles** ([`engine/crew.py`](engine/crew.py)): a planner with no tools writes the checks; the executor runs them with
+  every tool and keeps the plan current through `update_plan` after each tool result ([`engine/plan.py`](engine/plan.py)); an
+  independent verifier with read-only tools sees only the staged decision and confirms or rejects it. A rejection undoes the
+  decision and sends it back with the reason; if they still disagree, a person decides.
+- **Memory across runs** ([`engine/memory.py`](engine/memory.py)): after each run, one note per decision goes to a file in
+  `state/`; the next task about the same supplier or invoice is shown those notes. Switch it off in `config/agent.toml`.
+- **Runs on its own** ([`engine/autorun.py`](engine/autorun.py)): `uv run python -m scripts.autorun` works every invoice
+  dropped in the inbox folder, writes each result to an outbox, and queues only the decisions a person must approve.
 
 The service and the page:
 
@@ -43,8 +51,8 @@ The service and the page:
 - **Held-out scenarios and scorer**: 32 frozen held-out scenarios and 8 development scenarios
   ([`domains/payables/scenarios/`](domains/payables/scenarios)), each with the expected final state. The scorer
   ([`scorer.py`](domains/payables/scorer.py)) compares the decisions a run recorded with that state; no model grades the
-  agent. `uv run python -m scripts.bench --split dev` runs them against the configured model; `--mode baseline` runs the same
-  invoices with no tools.
+  agent. `uv run python -m scripts.bench --split dev` runs them against the configured model; `--mode crew` runs the three
+  roles (add `--memory state/memory.json` for memory); `--mode baseline` runs the same invoices with no tools.
 - **Deploy** ([`deploy/`](deploy)): one container behind the host's proxy, health-checked; `deploy/deploy.sh --undur` returns
   to the previous image in one command, and `--status` shows what runs and what the rollback target is.
 
