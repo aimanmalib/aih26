@@ -6,6 +6,7 @@
 figure_sections = [
     ["README.md", "Test results"],
     ["README.ms.md", "Keputusan ujian"],
+    ["docs/QA-JUDGES.md", "Questions and answers"],
 ]
 # The split whose frozen files and run logs are replayed.
 split = "heldout"

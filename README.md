@@ -116,7 +116,8 @@ for routine invoices, which passed 32/32 on this set at about a third of the cre
 
 Diagrams of the workflows, autonomy, tool usage and reasoning loops: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 (also as [`docs/ARCHITECTURE.pdf`](docs/ARCHITECTURE.pdf)). Ten slides, one per judging criterion and the next steps:
-[`docs/deck.pdf`](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json).
+[`docs/deck.pdf`](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json). Questions a judge may ask, with
+short answers that point at the code, and the live demo script: [`docs/QA-JUDGES.md`](docs/QA-JUDGES.md).
 The agent engine in [`engine/`](engine):
 
 - **Agent loop** ([`engine/loop.py`](engine/loop.py)): asks the model, runs the tools it asks for, feeds the results back, and stops

@@ -371,3 +371,23 @@ fabricated output. They set no length. One crew run on the live page takes about
   GitHub would have shown an error box there. The note now uses a comma, and a test fails if a sequence-diagram note
   contains `;` again.
 - Re-export both after changing `docs/ARCHITECTURE.md`, the README figures or the slide text.
+
+## D23 — Judges' questions with checked code references; a code tour rendered from the files (18 Dec 2026)
+
+**Decided:** `docs/QA-JUDGES.md` holds a map of the repository, seventeen questions a judge may ask with two-sentence
+answers, a three-minute live demo script and what to do when the live page fails. Each answer names where to look as
+`file:line` plus the text on that line; `tests/test_qa_judges.py` fails when an edit moves the code away from the named line,
+because a reference that only checks "the line exists" stays green after every edit. The answers section is added to
+`[verify] figure_sections`, so every figure in it must appear in `docs/TEST-RESULTS.md`. The fallback links point at the
+recorded live runs in the walkthrough video and are computed from `video/timeline.json` like the README's.
+
+- The answers state what was measured, including what does not favour the product: one agent scored 32/32, memory did not
+  change the score, the verifier did not stop the over-limit payments with the checker off, and the held-out set has no
+  prompt-injection scenario.
+- The code tour is a list of stops in `video/tour.json` (file, lines, a string those lines must contain, caption, seconds).
+  `video/tour.py` renders each stop from the file as it is now, in the page's tokens read from `web/style.css`, and an
+  ffmpeg concat joins the frames; the render runs off the web host. Still frames of the real files, not a screen recording
+  of an editor: the same frames rebuild after a code change, and a recording would go stale silently. Stops show at most
+  `max_lines` lines so the code stays readable at 1080p.
+
+**Undo:** delete `docs/QA-JUDGES.md`, `video/tour.*` and the test, and drop the line from `config/verify.toml`.
