@@ -1,0 +1,12 @@
+{
+ "_note": "Takes recorded by video/record_live.py on the live page. Times in milliseconds. Change here, not in the script.",
+ "width": 1920,
+ "height": 1080,
+ "layout_width": 1440,
+ "font_tries": 5,
+ "presenter_header": "X-Presenter-Token",
+ "takes": {
+  "shree": {"example": "Shree Forgings", "settle_ms": 1500, "pause_ms": 1200, "follow_ms": 450, "hold_ms": 6000, "timeout_ms": 150000},
+  "kaveri-po-off": {"example": "Kaveri Bearings", "tool_off": ["get_purchase_order"], "settle_ms": 1000, "pause_ms": 1000, "follow_ms": 450, "hold_ms": 5000, "timeout_ms": 150000}
+ }
+}

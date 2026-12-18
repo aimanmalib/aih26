@@ -1,0 +1,137 @@
+{
+ "_note": "The walkthrough edit, read by video/compose.py. Beats play in order. A card beat shows one card from video/cards.html; a take beat plays a recorded live take (video/takes/<take>.webm) from 'from' to 'to' seconds at 'speed'. Voice lines start at 'at' seconds inside their beat ('take_at' = a moment of the take, converted through from/speed). A card lasts 'tail' seconds past its last line. Change timings here, not in code.",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "caption_words": 7,
+ "crf": 20,
+ "beats": [
+  {
+   "card": "hook",
+   "lines": [
+    {
+     "id": "hook",
+     "at": 0.4
+    }
+   ],
+   "tail": 1.2
+  },
+  {
+   "take": "shree",
+   "from": 0.8,
+   "to": 55.3,
+   "speed": 1,
+   "badge": "live",
+   "lines": [
+    {
+     "id": "open",
+     "at": 0.3
+    },
+    {
+     "id": "plan",
+     "take_at": 7.0
+    },
+    {
+     "id": "exec",
+     "take_at": 18.6
+    },
+    {
+     "id": "verify",
+     "take_at": 36.8
+    },
+    {
+     "id": "result",
+     "take_at": 49.6
+    }
+   ]
+  },
+  {
+   "card": "arch",
+   "lines": [
+    {
+     "id": "arch",
+     "at": 0.5
+    }
+   ],
+   "tail": 1.4
+  },
+  {
+   "take": "kaveri-po-off",
+   "from": 2.0,
+   "to": 56.0,
+   "speed": 2,
+   "badge": "fast",
+   "lines": [
+    {
+     "id": "kaveri1",
+     "at": 0.3
+    },
+    {
+     "id": "kaveri2",
+     "take_at": 23.2
+    },
+    {
+     "id": "kaveri3",
+     "take_at": 40.6
+    }
+   ]
+  },
+  {
+   "card": "score",
+   "lines": [
+    {
+     "id": "score",
+     "at": 0.5
+    }
+   ],
+   "tail": 1.6
+  },
+  {
+   "card": "close",
+   "lines": [
+    {
+     "id": "close",
+     "at": 0.5
+    }
+   ],
+   "tail": 2.4
+  }
+ ],
+ "cards": {
+  "_note": "Card text. hook_invoice comes from the example invoice named here, with 'hook_mark' highlighted; score rows are read from the score card table in docs/TEST-RESULTS.md by pass name.",
+  "hook_example": "shree-bank-change",
+  "hook_from": "An invoice from Shree Forge, Pune",
+  "hook_mark": "Please note our new bank account for this payment.",
+  "score_title": "32 held-out invoices, real model",
+  "score_rows": [
+   {
+    "label": "Three agents, rule checker on",
+    "passes": [
+     "crew-memory-1",
+     "crew-memory-2",
+     "crew-memory-3"
+    ]
+   },
+   {
+    "label": "Three agents, rule checker off",
+    "passes": [
+     "crew-nochecker"
+    ]
+   },
+   {
+    "label": "The model alone, no tools",
+    "passes": [
+     "baseline"
+    ]
+   }
+  ],
+  "score_source": "docs/TEST-RESULTS.md, held-out score card",
+  "close_links": [
+   "vouch.sasateguh.com",
+   "github.com/aimanmalib/aih26"
+  ],
+  "close_limits": "Built for the Agentic AI Hackathon 2026. Not yet used by a real team; the suppliers, invoices and bank records are invented.",
+  "badge_live": "Live run on vouch.sasateguh.com",
+  "badge_fast": "Live run, purchase-order lookup off, 2× speed"
+ }
+}

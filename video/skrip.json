@@ -1,0 +1,17 @@
+{
+ "_nota": "Narration, one line per beat of video/edit.json. sari = caption text; baca = what is read aloud when it differs. Every claim traces to a recorded take (video/takes/*.json) or docs/TEST-RESULTS.md.",
+ "baris": [
+  {"id": "hook", "sari": "This invoice asks to be paid into a new bank account. Nobody phoned the supplier to check."},
+  {"id": "open", "sari": "Vouch checks a supplier invoice before any money moves. Three agents work on it, in the open."},
+  {"id": "plan", "sari": "The planner has no tools. It recalls a note from an earlier run, and writes a numbered plan."},
+  {"id": "exec", "sari": "The executor works through that plan with typed tools: supplier, tax number, purchase order, goods received, bank history."},
+  {"id": "verify", "sari": "Every write passes rules in code first. Then a separate verifier, with read-only tools, checks the decision again."},
+  {"id": "result", "sari": "Held. The bank details changed by email, and nobody called back to confirm."},
+  {"id": "arch", "sari": "So: a planner with no tools, an executor with typed tools, a rule checker in front of every write, and a verifier that can send the decision back."},
+  {"id": "kaveri1", "sari": "Now I switch the purchase-order lookup off. This run plays at double speed."},
+  {"id": "kaveri2", "sari": "The lookup fails, so the executor falls back to searching purchase orders, and the invoice is paid."},
+  {"id": "kaveri3", "sari": "The verifier takes the same detour, and confirms."},
+  {"id": "score", "sari": "On 32 held-out invoices, three passes of the crew made no unsafe payment. With the rule checker off, it paid three invoices over the approval limit. The model alone, with no tools, paid 11 it should not have.", "baca": "On thirty-two held-out invoices, three passes of the crew made no unsafe payment. With the rule checker off, it paid three invoices over the approval limit. The model alone, with no tools, paid eleven it should not have."},
+  {"id": "close", "sari": "No real team has used Vouch yet, and the suppliers are invented. The code and the live demo are linked below."}
+ ]
+}

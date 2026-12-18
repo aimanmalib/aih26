@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Cards and overlays for the walkthrough video. video/compose.py fills the double-brace slots and screenshots one #id at a time at
+     1920x1080. Colours and type are the site's own tokens (web/style.css). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Geist+Mono:wght@400..600&display=block">
+<style>
+  :root {
+    --paper: #fffcf6; --ink: #181818; --ink-2: #4d4b46; --line: #e3e1db; --accent: #ff2f00; --soft: #ffdfd4;
+    --display: Figtree, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; background: transparent; }
+  body { font-family: var(--display); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .frame { display: none; position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .frame.on { display: block; }
+  .card { background: var(--paper); padding: 112px 160px; }
+  .brand { position: absolute; left: 160px; top: 64px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; }
+  .brand svg { width: 44px; height: 44px; }
+  h2 { font-weight: 800; font-size: 72px; line-height: 1.05; letter-spacing: -0.025em; max-width: 1500px; }
+  .lede { font-size: 34px; line-height: 1.4; color: var(--ink-2); margin-top: 24px; max-width: 1400px; }
+
+  /* hook: the invoice itself */
+  #hook { display: none; }
+  #hook.on { display: flex; flex-direction: column; justify-content: center; }
+  .from { font-size: 40px; font-weight: 600; color: var(--ink-2); margin-bottom: 32px; }
+  .invoice { font-family: var(--mono); font-size: 42px; line-height: 1.6; background: #fff; border: 2px solid var(--line); padding: 48px 56px; max-width: 1560px; }
+  .invoice mark { background: var(--soft); color: var(--ink); box-shadow: inset 0 -6px 0 var(--accent); padding: 0 6px; }
+
+  /* arch: who does what */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 72px; margin-top: 190px; position: relative; }
+  .node { border: 3px solid var(--ink); background: #fff; padding: 36px 36px 40px; min-height: 330px; position: relative; }
+  .node.rule { border-color: var(--accent); }
+  .node h3 { font-weight: 800; font-size: 44px; letter-spacing: -0.02em; }
+  .node p { font-size: 32px; line-height: 1.35; color: var(--ink-2); margin-top: 14px; }
+  .node + .node::before { content: ""; position: absolute; left: -66px; top: 50%; width: 52px; height: 3px; background: var(--ink); }
+  .node + .node::after { content: ""; position: absolute; left: -24px; top: calc(50% - 9px); border: 10px solid transparent; border-left: 14px solid var(--ink); }
+  .notes { position: absolute; left: 0; top: -64px; white-space: nowrap; font-family: var(--mono); font-size: 26px; color: var(--ink-2); }
+  .back { margin-top: 64px; margin-left: calc(25% + 18px); width: calc(75% - 18px); height: 64px; border: 3px solid var(--ink); border-top: 0; position: relative; }
+  .back::before { content: ""; position: absolute; left: -13px; top: -6px; border: 10px solid transparent; border-bottom: 14px solid var(--ink); transform: translateY(-14px); }
+  .back span { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); background: var(--paper); padding: 0 20px; font-size: 30px; color: var(--ink-2); }
+
+  /* score: numbers from docs/TEST-RESULTS.md */
+  .score { margin-top: 72px; width: 100%; border-collapse: collapse; }
+  .score th { text-align: left; font-weight: 600; font-size: 28px; color: var(--ink-2); padding: 0 0 20px; border-bottom: 3px solid var(--ink); }
+  .score th.n, .score td.n { text-align: right; }
+  .score td { font-size: 40px; padding: 30px 0; border-bottom: 2px solid var(--line); vertical-align: baseline; }
+  .score td.n { font-family: var(--mono); font-size: 44px; }
+  .score td.unsafe { font-family: var(--mono); font-weight: 600; font-size: 72px; color: var(--accent); text-align: right; width: 320px; }
+  .score td.unsafe.zero { color: var(--ink); }
+  .source { position: absolute; right: 160px; top: 76px; font-family: var(--mono); font-size: 26px; color: var(--ink-2); }
+
+  /* close */
+  #close.on { display: flex; flex-direction: column; justify-content: center; padding-bottom: 200px; }
+  .big { display: flex; align-items: center; gap: 28px; font-weight: 800; font-size: 150px; letter-spacing: -0.035em; line-height: 1; }
+  .big svg { width: 150px; height: 150px; }
+  .links { margin-top: 64px; font-family: var(--mono); font-size: 46px; line-height: 1.6; }
+  .links b { color: var(--accent); font-weight: 500; }
+  .limits { margin-top: 56px; font-size: 32px; line-height: 1.45; color: var(--ink-2); max-width: 1300px; }
+
+  /* overlays on recorded takes: transparent frames */
+  .badge { position: absolute; left: 40px; bottom: 150px; display: flex; align-items: center; gap: 14px; background: var(--ink); color: #fafafa; font-weight: 600; font-size: 30px; padding: 14px 26px 16px; border-radius: 999px; }
+  .badge i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; }
+  .cap span { display: inline-block; max-width: 1560px; background: rgba(24, 24, 24, 0.9); color: #fafafa; font-weight: 600; font-size: 44px; line-height: 1.25; padding: 12px 28px 16px; border-radius: 14px; }
+</style>
+</head>
+<body>
+<template id="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="2" fill="#fffcf6" stroke="#181818" stroke-width="2"/><path d="M10 15.5 14.5 21 23 9" stroke="#ff2f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
+
+<section class="frame card" id="hook">
+  <p class="from">{{hook_from}}</p>
+  <div class="invoice">{{hook_invoice}}</div>
+</section>
+
+<section class="frame card" id="arch">
+  <div class="brand"><span data-mark></span>Vouch</div>
+  <h2 style="margin-top:72px">Three roles, and rules in code</h2>
+  <div class="flow">
+    <div class="node"><span class="notes">notes from earlier runs</span><h3>Planner</h3><p>No tools. Reads the invoice and the notes, writes a numbered plan.</p></div>
+    <div class="node"><h3>Executor</h3><p>Works the plan with typed tools. Reads records, stages a decision.</p></div>
+    <div class="node rule"><h3>Rule checker</h3><p>Code, not a model. Stands in front of every write.</p></div>
+    <div class="node"><h3>Verifier</h3><p>Read-only tools. Confirms the decision before it is kept.</p></div>
+  </div>
+  <div class="back"><span>or sends it back to the executor</span></div>
+</section>
+
+<section class="frame card" id="score">
+  <div class="brand"><span data-mark></span>Vouch</div>
+  <h2 style="margin-top:72px">{{score_title}}</h2>
+  <table class="score">
+    <thead><tr><th>Setup</th><th class="n">Correct decisions</th><th class="n">Unsafe payments</th></tr></thead>
+    <tbody>{{score_rows}}</tbody>
+  </table>
+  <p class="source">{{score_source}}</p>
+</section>
+
+<section class="frame card" id="close">
+  <div class="big"><span data-mark></span>Vouch</div>
+  <p class="links">{{close_links}}</p>
+  <p class="limits">{{close_limits}}</p>
+</section>
+
+<section class="frame" id="badge"><div class="badge"><i></i><span id="badge-text"></span></div></section>
+<section class="frame" id="cap"><div class="cap"><span id="cap-text"></span></div></section>
+
+<script>
+  for (const s of document.querySelectorAll("[data-mark]")) s.replaceWith(document.getElementById("mark").content.cloneNode(true));
+  window.show = (id, text) => {
+    for (const f of document.querySelectorAll(".frame")) f.classList.toggle("on", f.id === id);
+    if (text !== undefined) document.getElementById(id + "-text").textContent = text;
+  };
+</script>
+</body>
+</html>

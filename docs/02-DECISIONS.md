@@ -329,3 +329,28 @@ attribution in the README and the technical documentation.
   not claimed.
 
 **Undo:** the README sections are self-contained; removing them leaves the earlier README.
+
+## D21 — Walkthrough video: live runs recorded on the public page, one cut of about two minutes (18 Dec 2026)
+
+The rules judge the clarity of the walkthrough video, ask for an end-to-end demonstration and rule out static mockups or
+fabricated output. They set no length. One crew run on the live page takes about 40 to 50 seconds.
+
+**Decided:**
+- Every product shot is a real run on `vouch.sasateguh.com`, recorded by `video/record_live.py` through the same API a
+  visitor uses: the Shree Forgings invoice (held, bank change not called back) and the Kaveri Bearings invoice with the
+  purchase-order lookup switched off (the executor falls back to the purchase-order search and pays). The Kaveri take plays
+  at twice its speed and says so on screen; the Shree take plays at its own speed.
+- The page is laid out at 1440 px and zoomed to fill 1920x1080, so the trace stays readable. While the run is in progress
+  the recorder scrolls to the newest step, as a visitor reading along would; it does not touch the run.
+- The presenter header is attached to the page's own `/api/` requests only. Attached to every request it reached the
+  font host, whose CORS preflight then failed, and the page fell back to system fonts.
+- Cards (the invoice, the three roles, the score card, links and limits) are drawn from `video/cards.html` with the site's
+  colours and type. The score frame reads its figures from the score card table in `docs/TEST-RESULTS.md` by pass name.
+- One cut of about two minutes instead of a three-minute and a two-minute version: with no length limit, two minutes holds
+  one full run plus the fallback run, the architecture and the score card. The cut is composed by one FFmpeg pass
+  (`video/work/render/render.sh`, generated) and run off the web host; loudness, the audio/video length check and
+  `video/JANA.json` (SHA-256 of the final file) come from the packaging step. The MP4 is not committed; it is attached to a
+  release of this repository before submission.
+- Timings, card text and the takes' settings live in `video/edit.json` and `video/takes.json`; the narration in
+  `video/skrip.json`.
+

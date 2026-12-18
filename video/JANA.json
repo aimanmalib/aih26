@@ -1,0 +1,99 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "15e597a0ee08",
+ "masa": "2026-12-18T14:42:26Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "9c3174251fc7463a9753f7a076dfa458a36908d1cb3095f24d97dcd21276c04a",
+ "bait_mp4": 9897499,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 121.6,
+  "tempoh_audio": 121.6,
+  "lufs": -16.7,
+  "puncak_dbtp": -1.8,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -16.9,
+  "puncak_dbtp": -0.2
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "hook",
+    "sha256": "f32a8b65fd9bd31a9b91d29d5ea97153880be1741bdcb68a948ed09fd246ef6b"
+   },
+   {
+    "id": "open",
+    "sha256": "d62819911b80122674ddc295e405a8fc485e3f19c52011e567a47fbb2307b9e2"
+   },
+   {
+    "id": "plan",
+    "sha256": "94b4343224c7aaa2af343d422caeddb4f5f4f3df937d3beedd05faff75c04563"
+   },
+   {
+    "id": "exec",
+    "sha256": "bbd308e5abc1a7f4627046ab7ba2669e7efa4f38170c966eedc3648c4af12057"
+   },
+   {
+    "id": "verify",
+    "sha256": "43a10540fb339d2cb5f6008bc38e1f4f5ac7d04f69032a66f0a3326bf67bc30e"
+   },
+   {
+    "id": "result",
+    "sha256": "f3bf562f2437226b36946043677af274b1b0deea6cc090643e6d1a3d41792e47"
+   },
+   {
+    "id": "arch",
+    "sha256": "28f637783d5af118f4e9a7a2a47d77d68e99a757eddfdc6dd1cbcc5a8eacd99e"
+   },
+   {
+    "id": "kaveri1",
+    "sha256": "19085af31ad6f6d2aefc78507f138d8f8f349239ae375fff228641c2f4036663"
+   },
+   {
+    "id": "kaveri2",
+    "sha256": "418264f21ed7f3bd9b6797beaf2c4e1e588d0a1712a5b920dab8ec794dff6429"
+   },
+   {
+    "id": "kaveri3",
+    "sha256": "3d576806196d77f42167ca63350889b29ac2cc86627298ed8ae1ef16912f0a0b"
+   },
+   {
+    "id": "score",
+    "sha256": "d526d7bbfa8bb28c578c3d6d5fbebe6a2a545615ccc2f9640f5c3ba51b75d18c"
+   },
+   {
+    "id": "close",
+    "sha256": "b041eb23c1c022127175ba7432f0053bb280231441ea6d0c1e3ae01ea48ed0c6"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": null,
+ "tema": {
+  "fail": [],
+  "token": {
+   "latar": "sandaran",
+   "dakwat": "sandaran",
+   "aksen": "sandaran",
+   "lembut": "sandaran",
+   "garis": "sandaran",
+   "fon_teks": "sandaran",
+   "fon_paparan": "sandaran",
+   "fon_mono": "sandaran"
+  },
+  "fon_dibuang": []
+ }
+}

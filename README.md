@@ -201,6 +201,10 @@ Fonts, loaded from Google Fonts: [Figtree](https://github.com/erikdkennedy/figtr
 
 Tooling: [uv](https://github.com/astral-sh/uv) (Apache-2.0 / MIT) manages Python and the lock file.
 
+The walkthrough video is cut by [`video/compose.py`](video/compose.py) from live runs recorded on the demo page
+([`video/record_live.py`](video/record_live.py)) with [FFmpeg](https://ffmpeg.org/) (LGPL-2.1+ / GPL); the score frame
+reads its figures from `docs/TEST-RESULTS.md`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
