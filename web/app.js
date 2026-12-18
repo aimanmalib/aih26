@@ -235,7 +235,13 @@ function renderResult(sum) {
   const word = { pay: "result.pay", hold: "result.hold", ask: "result.ask", none: "result.none" }[d.kind];
   const r = $("result");
   r.dataset.kind = d.kind;
-  $("verdict").textContent = d.reason ? `${t(word)}: ${d.reason}` : t(word);
+  // The model answers "<reason_code>: <detail>": the title names the reason in words, the detail goes below it.
+  const coded = /^`?([a-z_]+)`?[ \t]*[:—–-][ \t]*(.*)$/.exec(d.reason);
+  const known = coded && `reason.${coded[1]}` in dict;
+  const title = known ? t(`reason.${coded[1]}`) : d.reason;
+  $("verdict").textContent = title ? `${t(word)}: ${title}` : t(word);
+  $("r-detail").textContent = known ? coded[2].trim() : "";
+  $("r-detail").hidden = !$("r-detail").textContent;
   $("evidence").replaceChildren(
     ...d.evidence.map((line) => {
       const li = document.createElement("li");

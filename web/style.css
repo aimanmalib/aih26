@@ -155,6 +155,7 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 .result h3 { margin: 0; font-size: var(--small); font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; }
 .verdict { margin: 6px 0 0; font-size: var(--h2); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 .result[data-kind="hold"] .verdict { color: var(--signal-ink); }
+.detail { margin: 8px 0 0; max-width: 60ch; color: var(--ink-2); }
 .evidence { margin: calc(var(--u) * 1.5) 0 0; padding-left: 1.1em; color: var(--ink-2); }
 .figures { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 3); margin: calc(var(--u) * 2) 0 0; }
 .figures div { display: flex; flex-direction: column-reverse; }

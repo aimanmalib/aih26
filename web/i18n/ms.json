@@ -73,5 +73,18 @@
   "result.escalated_reason": "tiada bayaran atau tahanan",
   "result.check_confirmed": "Pengesah mengesahkan keputusan ini sebelum ia disimpan.",
   "result.check_escalated": "Pengesah tidak mengesahkan keputusan, jadi ia dibatalkan dan invois diserahkan kepada orang.",
-  "error.limit_budget": "Bajet model awam hari ini sudah habis. Cuba lagi dalam {min} min."
+  "error.limit_budget": "Bajet model awam hari ini sudah habis. Cuba lagi dalam {min} min.",
+  "reason.bank_change_unverified": "butiran bank ditukar tanpa panggilan pengesahan",
+  "reason.bank_mismatch": "akaun bank berbeza daripada rekod",
+  "reason.gstin_invalid": "GSTIN tidak sah",
+  "reason.gstin_mismatch": "GSTIN milik pihak lain",
+  "reason.duplicate": "invois ini sudah dibayar",
+  "reason.quantity_not_received": "dibil lebih daripada yang diterima",
+  "reason.price_mismatch": "harga melebihi pesanan belian",
+  "reason.tax_mismatch": "GST pada invois salah",
+  "reason.po_not_found": "pesanan belian tiada untuk pembekal ini",
+  "reason.vendor_not_found": "pembekal tiada dalam rekod",
+  "reason.over_limit": "melebihi had kelulusan",
+  "reason.first_payment": "bayaran pertama kepada pembekal baharu",
+  "reason.other": "perlu pertimbangan manusia"
 }

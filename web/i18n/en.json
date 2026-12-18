@@ -73,5 +73,18 @@
   "result.escalated_reason": "nothing was paid or held",
   "result.check_confirmed": "The verifier confirmed this decision before it was kept.",
   "result.check_escalated": "The verifier did not confirm the decision, so it was undone and the invoice went to a person.",
-  "error.limit_budget": "Today's public model budget is used up. Try again in {min} min."
+  "error.limit_budget": "Today's public model budget is used up. Try again in {min} min.",
+  "reason.bank_change_unverified": "bank details changed without a call-back",
+  "reason.bank_mismatch": "bank account differs from the one on file",
+  "reason.gstin_invalid": "the GSTIN is not valid",
+  "reason.gstin_mismatch": "the GSTIN belongs to someone else",
+  "reason.duplicate": "this invoice was already paid",
+  "reason.quantity_not_received": "billed for more than was received",
+  "reason.price_mismatch": "price above the purchase order",
+  "reason.tax_mismatch": "GST on the invoice is wrong",
+  "reason.po_not_found": "purchase order not found for this supplier",
+  "reason.vendor_not_found": "supplier not in the records",
+  "reason.over_limit": "above the approval limit",
+  "reason.first_payment": "first payment to a new supplier",
+  "reason.other": "needs a person's judgement"
 }

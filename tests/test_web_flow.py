@@ -83,7 +83,9 @@ def run_flow(page: Any, base_url: str) -> None:
     assert "SF/1187" in page.locator("#input").input_value()
     page.get_by_role("button", name="Check invoice").click()
     page.wait_for_selector("#result:not([hidden])", timeout=15000)
-    assert page.locator("#verdict").inner_text().startswith("Hold")
+    # The title names the reason in words, never the internal reason code; the model's detail sits below it.
+    assert page.locator("#verdict").inner_text() == "Hold: bank details changed without a call-back"
+    assert page.locator("#r-detail").inner_text().startswith("bank account changed by email on 14 Dec")
     card = page.locator("#verdict").inner_text() + "\n".join(page.locator("#evidence li").all_inner_texts())
     assert "**" not in card, card
     assert page.locator("#evidence li").first.inner_text().startswith("Supplier: V-117")
@@ -103,7 +105,7 @@ def run_flow(page: Any, base_url: str) -> None:
     page.get_by_role("button", name="Bahasa Melayu").click()
     page.wait_for_function("document.documentElement.lang === 'ms'")
     assert page.locator("#run").inner_text() == "Semak invois"
-    assert page.locator("#verdict").inner_text().startswith("Tahan")
+    assert page.locator("#verdict").inner_text() == "Tahan: butiran bank ditukar tanpa panggilan pengesahan"
     verbs = page.locator("#steps .step .verb").all_inner_texts()
     assert "berfikir" in verbs and "memanggil" in verbs, verbs
     assert "mengesahkan keputusan" in verbs, verbs
