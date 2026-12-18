@@ -23,7 +23,15 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 
 ## Jalankan sendiri
 
-`uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`. Ulang kad skor tanpa kunci API: `make verify`.
+Dengan Docker sahaja, dari klon repositori ini ([`compose.yaml`](compose.yaml); CI menjalankan kedua-dua arahan pada setiap push):
+
+```sh
+docker compose run --rm verify   # ulang kad skor tertahan dari log yang disimpan: tanpa kunci API, tanpa rangkaian
+docker compose up vouch          # laman di http://127.0.0.1:8080; larian sebenar perlu ANTHROPIC_API_KEY dalam .env
+```
+
+Dengan [uv](https://docs.astral.sh/uv/): `make verify` (ulangan yang sama), dan `uv run python -m api.app` (perlu
+`ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`.
 Penyedia 2 dan 3 (Gemini, kemudian Llama 3.3 70B di Cloudflare Workers AI) dipanggil melalui mana-mana gerbang serasi OpenAI:
 tetapkan `AIH26_GATEWAY_BASE_URL` kepada alamat gerbang dan kuncinya dengan nama dalam [`.env.example`](.env.example).
 

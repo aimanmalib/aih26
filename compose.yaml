@@ -1,0 +1,31 @@
+# One command for a judge, with Docker only (no uv or Python needed on the machine):
+#
+#   docker compose run --rm verify   replay the held-out score card from the saved run logs; no key, no network
+#   docker compose up vouch          the page at http://127.0.0.1:8080 (a real run needs ANTHROPIC_API_KEY in .env)
+#
+# Both services are built from this repository. CI builds and runs both on every push (.github/workflows/ci.yml,
+# job "compose").
+name: vouch
+
+services:
+  vouch:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    image: vouch:local
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - path: .env
+        required: false
+
+  verify:
+    build:
+      context: .
+      dockerfile: deploy/verify.Dockerfile
+    image: vouch-verify:local
+    # The replay calls no model and needs nothing from outside the container.
+    network_mode: none
+    read_only: true
+    # Runs only when named (docker compose run --rm verify); `docker compose up` starts the page alone.
+    profiles: ["verify"]

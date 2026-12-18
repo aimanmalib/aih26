@@ -1,0 +1,11 @@
+# Build context filter for deploy/verify.Dockerfile: secrets and local state never reach the builder.
+**/.env
+**/.env.*
+!.env.example
+state/
+dalaman/
+.venv/
+.git/
+**/__pycache__/
+*.db
+*.sqlite*

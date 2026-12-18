@@ -465,3 +465,23 @@ pre-2020 code 25 (Daman and Diu) registration; the validator rejects code 25, as
 that row is not in the file.
 
 **Undo:** delete the CSV, the test and the README section; nothing in the agent reads them.
+
+## D29 — One Docker command for a judge: `compose.yaml` with a keyless `verify` service (19 Dec 2026)
+
+**Decided:** `compose.yaml` at the repository root defines two services. `verify` is built from `deploy/verify.Dockerfile`
+(only the folders the replay reads: engine, domains, api, config, scripts, replay, docs, web, and the two READMEs) and runs
+`python -m scripts.verify`, the same check as `make verify`, with `network_mode: none`, a read-only file system and no
+key. It sits in a `verify` profile, so `docker compose run --rm verify` runs it and `docker compose up` does not. `vouch` is
+built from the deployed recipe `deploy/Dockerfile`, publishes 8080 on 127.0.0.1 only, and reads `.env` only when it
+exists. A second CI job, `compose`, runs both exactly as the README gives them and fails unless `/health` answers.
+`tests/test_docker_compose.py` rebuilds the verify image's `/app` from its COPY lines and runs the replay there, so a folder
+left out turns the suite red before CI builds the image; it also checks that both build contexts exclude `.env` and
+`state/` and that the README commands match the services.
+
+**Why:** a judge with Docker but without uv or Python should reach the same evidence in one command, and the run must not
+need a key or touch the network, so it proves the score card rather than calling a model again. The image is separate from
+the service image because the service image deliberately leaves out `docs/` and the run logs. Building happens in CI,
+not on the host that serves the live page.
+
+**Undo:** delete `compose.yaml`, `deploy/verify.Dockerfile` (and its `.dockerignore`), the `compose` CI job, the test and
+the README lines; the service image and `make verify` are unchanged.

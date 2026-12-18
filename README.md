@@ -101,7 +101,15 @@ the test and the moment in the video that show it ([DESIGN.md](docs/DESIGN.md) Â
 
 ## Run it
 
-Run it locally: `uv run python -m api.app` (needs `ANTHROPIC_API_KEY`), then open `http://127.0.0.1:8080`.
+With Docker only, from a clone of this repository ([`compose.yaml`](compose.yaml); CI runs both commands on every push):
+
+```sh
+docker compose run --rm verify   # replay the held-out score card from the saved logs: no API key, no network
+docker compose up vouch          # the page at http://127.0.0.1:8080; a real run needs ANTHROPIC_API_KEY in .env
+```
+
+With [uv](https://docs.astral.sh/uv/): `make verify` (the same replay), and `uv run python -m api.app` (needs
+`ANTHROPIC_API_KEY`), then open `http://127.0.0.1:8080`.
 
 Run the checks: `bash scripts/gerbang-ujian.sh` (lint, format, type check, tests; the tests use a scripted model and need no
 network or key; the browser tests run the page in Chromium and in WebKit at iPhone 13 size). One live call per provider:
