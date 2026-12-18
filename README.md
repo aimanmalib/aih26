@@ -44,6 +44,9 @@ scenarios, run with the real model on 18 Dec 2026:
   limit that should have gone to a person, and the verifier did not stop them.
 - Every miss of the three roles held a payable invoice or sent it to a person; none paid wrongly. Why the page still runs the
   three roles: decision D15 in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md).
+- Those misses repeated on two invoices. After a fix checked on new development scenarios (decision D19: the policy numbers as a
+  tool, and the checker's PO guarantee in the prompts), one more pass of the three roles with memory passed 32/32, p50 41.9 s,
+  p95 48.1 s, USD 0.287 median; the earlier passes stay in the table.
 
 Each run is logged in [`replay/scorecard/`](replay/scorecard/) and the tables are written from those logs. To replay the
 score card without a key: `make verify` (or `uv run python -m scripts.verify`). It checks the frozen scenarios against their
@@ -99,12 +102,13 @@ The service and the page:
   (pay, hold or ask a person) with its evidence, tool-call count, seconds and model cost. An invoice slip moves past three gates as
   the run goes and turns red where it is stopped. Static HTML, CSS and one ES module; fonts from Google Fonts; text in English and Malay
   ([`web/i18n/`](web/i18n)).
-- **Payables domain** ([`domains/payables/`](domains/payables)): eight read tools (supplier search and record, GSTIN check,
-  purchase order lookup with a loose-number search as fallback, goods receipts, earlier invoices, payment history) and three
+- **Payables domain** ([`domains/payables/`](domains/payables)): nine read tools (supplier search and record, GSTIN check,
+  purchase order lookup with a loose-number search as fallback, goods receipts, earlier invoices, payment history, the policy
+  numbers) and three
   write tools (`schedule_payment`, `hold_invoice`, `request_approval`). Before any write, the checker applies the policy in
   [`policy.toml`](domains/payables/policy.toml): GSTIN on file, account on file (no unverified bank change), no duplicate,
   three-way match of PO, goods received and amount, approval limits. Suppliers, GSTINs and accounts are invented.
-- **Held-out scenarios and scorer**: 32 frozen held-out scenarios and 8 development scenarios
+- **Held-out scenarios and scorer**: 32 frozen held-out scenarios and 12 development scenarios
   ([`domains/payables/scenarios/`](domains/payables/scenarios)), each with the expected final state. The scorer
   ([`scorer.py`](domains/payables/scorer.py)) compares the decisions a run recorded with that state; no model grades the
   agent. `uv run python -m scripts.bench --split dev` runs them against the configured model; `--mode crew` runs the three

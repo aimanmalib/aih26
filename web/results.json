@@ -121,6 +121,44 @@
         ],
         [
           {
+            "text": "Three roles, verifier on, memory on",
+            "key": "proof.row.three-roles-verifier-on-memory-on"
+          },
+          {
+            "text": "crew-memory-3",
+            "key": "proof.cell.crew-memory-3"
+          },
+          {
+            "text": "32/32",
+            "num": true
+          },
+          {
+            "text": "0",
+            "num": true
+          },
+          {
+            "text": "19",
+            "num": true
+          },
+          {
+            "text": "41.9",
+            "num": true
+          },
+          {
+            "text": "48.1",
+            "num": true
+          },
+          {
+            "text": "0.287",
+            "num": true
+          },
+          {
+            "text": "1",
+            "num": true
+          }
+        ],
+        [
+          {
             "text": "Three roles, verifier on, memory off",
             "key": "proof.row.three-roles-verifier-on-memory-off"
           },

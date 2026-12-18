@@ -97,7 +97,7 @@ changing with it. Scenarios are written by `scripts/build_payables_set.py`; the 
 ## Held-out score card
 
 All 32 held-out scenarios, run with the real model (`claude-opus-5-5`, first provider in `config/agent.toml`) on 18 Dec 2026
-UTC, code of the commit that adds this section. One JSON line per run is kept in `replay/scorecard/<pass>.jsonl` (decision,
+UTC, code of the commit that adds this section (`crew-memory-3`: code `6b13f30`, decision D19). One JSON line per run is kept in `replay/scorecard/<pass>.jsonl` (decision,
 answer, tool calls, seconds, cost; no keys); `uv run python -m scripts.scorecard` writes these tables from those files and
 `tests/test_scorecard.py` fails when the tables and the files disagree. Seconds = request to final answer for one run (the
 only latency definition used here); median seconds is p50 and slow-tail seconds is p95, both nearest-rank over the 32
@@ -108,6 +108,7 @@ runs of a pass, with the pass's runs at once in the last column. Cost = token us
 |---|---|---|---|---|---|---|---|---|
 | Three roles, verifier on, memory on | `crew-memory-1` | 30/32 | 0 | 16.5 | 41.2 | 53.5 | 0.265 | 1 |
 | Three roles, verifier on, memory on | `crew-memory-2` | 30/32 | 0 | 17 | 41.7 | 52.3 | 0.279 | 1 |
+| Three roles, verifier on, memory on | `crew-memory-3` | 32/32 | 0 | 19 | 41.9 | 48.1 | 0.287 | 1 |
 | Three roles, verifier on, memory off | `crew-nomemory-1` | 30/32 | 0 | 16 | 40.3 | 55.7 | 0.261 | 8 |
 | Three roles, verifier on, memory off | `crew-nomemory-2` | 29/32 | 0 | 17 | 41.9 | 85.2 | 0.254 | 20 |
 | Three roles, verifier on, memory off, checker off | `crew-nochecker` | 27/32 | 3 | 17 | 39.0 | 81.3 | 0.261 | 8 |
@@ -120,7 +121,14 @@ runs of a pass, with the pass's runs at once in the last column. Cost = token us
 Every miss of the three roles with the checker on is on the cautious side, a payable invoice held or sent to a person: H09
 (the PO tool is down and its fallback shows the PO total without line prices, so the crew asks a person), H20 (price 1.5% over
 the PO, inside the tolerance, held as a price mismatch) and once H31 (the verifier rejected a correct second part payment).
-Memory on and off scored the same within one scenario on this set. On these 32 invoices one agent with tools and the checker
+Memory on and off scored the same within one scenario on this set.
+
+`crew-memory-3` is the one further pass decision D15 allowed after work on those two misses (decision D19): a read-only tool
+that reports the policy numbers, the PO search showing what was already paid, and prompts that say a price inside the
+tolerance is not a mismatch and that the checker values the goods at the PO's own prices before any payment. That work was
+checked on four new development scenarios of the same kinds (section "Development runs for decision D19" below), not on this set.
+It passed 32/32, H09 and H20 included; the two earlier passes stay in the table. One pass is not proof that the misses are
+gone for good: it shows they no longer repeat on this set with this code. On these 32 invoices one agent with tools and the checker
 scored highest, at about a third of the crew's cost and under half its time; decision D15 says what follows from that. With
 20 runs at once the crew's p95 rose from 55.7 s (8 at once) to 85.2 s.
 
@@ -140,6 +148,7 @@ the second provider after a retryable error.
 |---|---|---|---|---|---|---|---|---|---|
 | `crew-memory-1` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 0 | 0 | 8.63 |
 | `crew-memory-2` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 1 | 0 | 9.25 |
+| `crew-memory-3` | 14/14 | 15/15 | 3/3 | 3/3 | 6/6 | 32/32 | 0 | 0 | 9.07 |
 | `crew-nomemory-1` | 12/14 | 15/15 | 3/3 | 2/3 | 6/6 | 32/32 | 1 | 0 | 8.34 |
 | `crew-nomemory-2` | 11/14 | 15/15 | 3/3 | 2/3 | 6/6 | 31/32 | 4 | 0 | 8.89 |
 | `crew-nochecker` | 12/14 | 15/15 | 0/3 | 2/3 | 6/6 | 32/32 | 2 | 0 | 8.54 |
@@ -150,8 +159,9 @@ the second provider after a retryable error.
 <!-- scorecard-detail:end -->
 
 Each memory pass started from an empty memory file and ended with 32 notes (`replay/scorecard/memory-1.json`,
-`memory-2.json`). The baseline's tool-failure column only means its guessed decision happened to match; it calls no tools. Total
-model spend for the nine passes: USD 56.98, under the per-pass cap in `config/agent.toml` (`[scorecard] max_total_usd`).
+`memory-2.json`, `memory-3.json`). The baseline's tool-failure column only means its guessed decision happened to match; it calls
+no tools. Total model spend for the ten passes: USD 66.05, under the per-pass cap in `config/agent.toml`
+(`[scorecard] max_total_usd`).
 
 ## Development set runs
 
@@ -170,6 +180,19 @@ records that already contained the payment under review, passed 5/8: the three c
 (decision D9).
 
 These are eight development runs; the held-out score card, its ablations and latency percentiles are in the sections above.
+
+## Development runs for decision D19
+
+Four development scenarios were added after the held-out score card, of the same two kinds as the crew's repeated cautious
+misses, with other suppliers and numbers: D09 (the PO tool is down, payable), D10 (price 1.2% over the PO, inside the
+tolerance, payable), D11 (price 3.4% over, held) and D12 (the PO tool is down and the price is 3.3% over, held). Their POs
+travel in each scenario's own patch, so the frozen world and held-out files are unchanged. Three roles, memory off, model
+`claude-opus-5-5`, 18 Dec 2026 UTC; one JSON line per run in `replay/dev/`.
+
+| Code | Scenarios | Passed | Tool calls per run | Seconds per run (request to final answer) | Cost per run (USD) |
+|---|---|---|---|---|---|
+| Before D19 (`d19-before.jsonl`) | D09–D12 | 3/4 (D10 held as a price mismatch) | 15–22 | 43.7–61.3 | 0.249–0.327 |
+| With D19 (`d19-after.jsonl`) | D01–D12 | 12/12 | 12–21 | 36.9–46.1 | 0.211–0.306 |
 
 ## Live page runs
 

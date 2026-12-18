@@ -72,10 +72,11 @@ Every tool has a Pydantic input model (its JSON Schema is what the model sees). 
 | `get_vendor(vendor_id)` | read | always, once the supplier is known: registered GSTIN, bank account on file, bank-change history |
 | `search_invoices(query, vendor_id?, amount?)` | read | the invoice number is ambiguous ("1004" vs "SAC/24-25/1004") or a duplicate is suspected |
 | `get_purchase_order(po_number)` | read | the invoice cites a PO; fuzzy fallback through `search_purchase_orders` when the PO number is malformed |
-| `search_purchase_orders(vendor_id, query?)` | read | the PO reference is missing or does not resolve |
+| `search_purchase_orders(vendor_id, query?)` | read | the PO reference is missing or does not resolve; shows each PO's total and amount already paid, not its lines |
 | `list_goods_receipts(po_number)` | read | goods invoices — quantity received must cover quantity billed |
 | `validate_gstin(gstin)` | read (pure) | always — 15-character structure, state code, check character |
 | `get_payment_history(vendor_id)` | read | duplicate check and unusual-amount check |
+| `get_payment_policy()` | read | price checks and limits: the tolerance, approval limits and duplicate window from `policy.toml` (D19) |
 | `recall(vendor_id)` | read | start of every run when memory is on |
 | `schedule_payment(invoice_id, amount, account_id)` | **write** | only after match + GSTIN + bank checks pass |
 | `hold_invoice(invoice_id, reason_code, detail)` | **write** | mismatch, duplicate, invalid GSTIN, unverified bank change |

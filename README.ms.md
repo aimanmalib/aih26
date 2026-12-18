@@ -26,7 +26,8 @@ Pada 32 senario set tertahan yang dibekukan, dengan model sebenar (18 Dis 2026):
 dua laluan, tanpa bayaran tidak selamat; p50 41.2 s, p95 53.5 s dari permintaan hingga jawapan akhir. Satu ejen dengan alat dan
 penyemak: 32/32. Bila penyemak dimatikan: satu ejen 29/32, tiga peranan 27/32, dan kedua-duanya membayar tiga invois melebihi
 had kelulusan yang patut dihantar kepada manusia. Garis asas tanpa alat: 17/32, dan ia membayar 11 invois yang patut ditahan.
-Semua angka:
+Selepas pembaikan keputusan D19 (angka polisi sebagai alat; diuji pada senario pembangunan baharu), satu laluan lagi tiga
+peranan dengan memori lulus 32/32. Semua angka:
 [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) (Bahasa Inggeris).
 
 ## Had

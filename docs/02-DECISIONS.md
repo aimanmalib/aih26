@@ -288,3 +288,26 @@ runs with different wording of the same decision keep only the newer wording.
 
 **Undo:** drop `_merge` from `engine/memory.py` (append again) and the `topic=` line in `domains/payables/crew.py`; old files
 still load because both new fields have defaults.
+
+## D19 — The crew reads the policy numbers from a tool and is told what the checker guarantees (18 Dec 2026)
+
+The three roles repeated two cautious misses on the held-out set (D15). Their run logs show why. H20: the agents saw a price
+1.5% over the PO and said they "couldn't confirm the policy price tolerance", because no tool returned it. H09: with the PO tool
+down, the fallback showed only the PO total, and executor and verifier both treated the missing line prices as a reason to ask
+a person, though the checker already values the goods received at the PO's own prices and GST rates before any payment.
+
+**Decided:**
+- New read-only tool `get_payment_policy` returns the `[payments]` numbers and the duplicate window from `policy.toml`, with one
+  sentence on how the checker applies the tolerance. The numbers stay in config; the tool only reports them.
+- `search_purchase_orders` (the PO fallback) also shows the amount already paid on each PO. It still shows no lines.
+- Executor, planner and verifier prompts: a price inside the tolerance is not a mismatch; when the PO lines cannot be read,
+  decide from the PO total, the amount already paid, the goods received and the tax type, and hold with `price_mismatch` when
+  the billed total is above what the PO allows.
+- Four development scenarios of the same kinds with other suppliers (D09–D12), two of them payable and two that must still be
+  held, so the fix cannot pass by paying more. Their POs travel in each scenario's patch (`own_po` in the builder), so
+  `world.json` and the held-out files keep their SHA-256.
+
+Measured (`docs/TEST-RESULTS.md`): on D09–D12 the old code passed 3/4 and the new code 4/4; all 12 development scenarios
+passed. Then the single further held-out pass D15 allowed, `crew-memory-3`, passed 32/32; the earlier passes stay in the table.
+
+**Undo:** revert the commit that adds the tool and prompts; the new scenarios and their logs can stay as development data.
