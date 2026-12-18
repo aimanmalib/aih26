@@ -226,3 +226,33 @@ def test_flow_webkit_iphone_13(base_url: str) -> None:
             page.screenshot(path=os.path.join(out, "aih26-t3a-iphone13.png"), full_page=True)
         assert errors == []
         browser.close()
+
+
+def test_one_recalled_note_is_singular(tmp_path: Path) -> None:
+    """The trace said "recalls earlier runs 1 notes": a count of one takes the singular form."""
+    from engine.memory import Note
+
+    store = MemoryStore(load_config().memory.model_copy(update={"path": str(tmp_path / "m.json")}))
+    store.remember([Note(key="vendor:V-117", text="Shree Forge SF/1187 Pune was held earlier", tags=["SF/1187"])])
+    port = free_port()
+    app = create_app(load_server_config(), load_config(), scripted_clients, RateLimiter(1000, 1000), memory=store)  # type: ignore[arg-type]
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.05)
+    try:
+        with pw.sync_playwright() as p:
+            browser = launch(p, "chromium")
+            page = browser.new_page(viewport={"width": 320, "height": 900})
+            page.goto(f"http://127.0.0.1:{port}")
+            page.wait_for_selector("body[data-ready='1']")
+            page.get_by_role("button", name="Shree Forgings").click()
+            page.get_by_role("button", name="Check invoice").click()
+            page.wait_for_selector("#result:not([hidden])", timeout=15000)
+            names = page.locator("#steps .step .name").all_inner_texts()
+            assert "1 note" in names and "1 notes" not in names, names
+            browser.close()
+    finally:
+        server.should_exit = True
+        thread.join(5)

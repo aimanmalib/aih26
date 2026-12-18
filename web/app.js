@@ -10,6 +10,11 @@ let source = null;
 
 const t = (key, vars = {}) =>
   (dict[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+// Counted words: `<key>.one`, `<key>.other`, … chosen by the language's own plural rules (Malay has only `other`).
+const tn = (key, n) => {
+  const form = `${key}.${new Intl.PluralRules(lang).select(n)}`;
+  return t(form in dict ? form : `${key}.other`, { n });
+};
 
 async function loadLang(code) {
   const res = await fetch(`/i18n/${code}.json?v=${VERSION}`);
@@ -106,7 +111,7 @@ function verbFor(step) {
 
 function nameFor(step) {
   if (step.kind === "model") return step.name.split(":")[0];
-  if (step.kind === "memory" && step.name === "recall") return t("trace.notes", { n: step.output?.length || 0 });
+  if (step.kind === "memory" && step.name === "recall") return tn("trace.notes", step.output?.length || 0);
   if (step.kind === "memory") return "";
   if (["verdict", "plan", "undo", "escalate", "end"].includes(step.kind)) return "";
   return step.name;
