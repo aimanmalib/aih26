@@ -15,6 +15,7 @@ from typing import Any, Literal
 from domains import Domain
 from engine.config import AgentConfig
 from engine.crew import CrewResult
+from engine.executor import FaultPlan
 from engine.loop import Agent, RunResult
 from engine.memory import MemoryStore
 from engine.model_client import ModelClient
@@ -46,6 +47,7 @@ class RunRecord:
     verdict: str = ""  # crew only: confirmed | escalated | skipped
     revisions: int = 0  # crew only: decisions the verifier sent back
     plan_revisions: int = 0
+    tool_off: str | None = None  # a tool the visitor switched off for this run
     steps: list[dict[str, Any]] = field(default_factory=list)
     finished: threading.Event = field(default_factory=threading.Event)
 
@@ -61,6 +63,7 @@ class RunRecord:
             "verdict": self.verdict,
             "revisions": self.revisions,
             "plan_revisions": self.plan_revisions,
+            "tool_off": self.tool_off,
             "steps": len(self.steps),
             "finished": self.finished.is_set(),
         }
@@ -107,11 +110,11 @@ class RunStore:
         with self._lock:
             return sum(1 for r in self._runs.values() if not r.finished.is_set())
 
-    def start(self, task: str) -> RunRecord:
+    def start(self, task: str, tool_off: str | None = None) -> RunRecord:
         with self._lock:
             if sum(1 for r in self._runs.values() if not r.finished.is_set()) >= self.max_open:
                 raise Busy()
-            rec = RunRecord(run_id=uuid.uuid4().hex[:12], task=task, mode=self.mode)
+            rec = RunRecord(run_id=uuid.uuid4().hex[:12], task=task, mode=self.mode, tool_off=tool_off)
             self._runs[rec.run_id] = rec
             self._trim()
         self._pool.submit(self._execute, rec)
@@ -125,11 +128,12 @@ class RunStore:
     def _run(self, rec: RunRecord) -> RunResult:
         world = self.domain.new_world()
         listener = lambda s: rec.steps.append(step_json(s))  # noqa: E731
+        faults = FaultPlan(down={rec.tool_off} if rec.tool_off else set())
         if self.mode == "crew":
             crew = self.domain.crew(
                 world, self.agent_config, self.clients_factory(), self.memory, keep_detail=self.keep_detail
             )
-            return crew.run(rec.task, state=world, listener=listener, run_id=rec.run_id)
+            return crew.run(rec.task, state=world, faults=faults, listener=listener, run_id=rec.run_id)
         agent = Agent(
             config=self.agent_config,
             clients=self.clients_factory(),
@@ -137,7 +141,7 @@ class RunStore:
             system_prompt=self.domain.system_prompt,
             checker=self.domain.checker(),
         )
-        return agent.run(rec.task, state=world, listener=listener, run_id=rec.run_id)
+        return agent.run(rec.task, state=world, faults=faults, listener=listener, run_id=rec.run_id)
 
     def _execute(self, rec: RunRecord) -> None:
         rec.status = "running"

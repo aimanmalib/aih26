@@ -39,6 +39,7 @@ def asset_version(web: Path = WEB) -> str:
 
 class RunRequest(BaseModel):
     input: str
+    tool_off: str | None = None  # one of [page] switchable_tools, unavailable for this run
 
 
 def client_ip(request: Request, rl: RateLimitSection) -> str:
@@ -70,6 +71,9 @@ def create_app(
     agent_cfg = agent
     factory: ClientsFactory = clients_factory or (lambda: build_clients(agent_cfg))
     domain = load_domain(server.server.domain)
+    unknown = set(server.page.switchable_tools) - set(domain.registry(domain.new_world()).names())
+    if unknown:
+        raise ValueError(f"[page] switchable_tools names tools the domain does not have: {sorted(unknown)}")
     rl = server.rate_limit
     limiter = limiter or RateLimiter(rl.runs_per_ip_per_hour, rl.runs_per_day)
     meter = spend or SpendMeter(rl.daily_cost_usd)
@@ -117,6 +121,8 @@ def create_app(
             "max_input_chars": server.runs.max_input_chars,
             "mode": ag.mode,
             "providers": [p.name for p in agent_cfg.providers],
+            "switchable_tools": server.page.switchable_tools,
+            "video_url": server.page.video_url,
         }
 
     @app.post("/api/run", status_code=202)
@@ -126,6 +132,8 @@ def create_app(
             raise HTTPException(400, detail={"code": "empty"})
         if len(text) > server.runs.max_input_chars:
             raise HTTPException(400, detail={"code": "too_long", "max": server.runs.max_input_chars})
+        if body.tool_off and body.tool_off not in server.page.switchable_tools:
+            raise HTTPException(400, detail={"code": "tool_off"})
         token = request.headers.get(rl.presenter_header, "")
         if not (presenter_token and token == presenter_token):
             within, wait = meter.check()
@@ -143,7 +151,7 @@ def create_app(
                     headers={"Retry-After": str(retry)},
                 )
         try:
-            rec = store.start(text)
+            rec = store.start(text, tool_off=body.tool_off)
         except Busy:
             return JSONResponse({"detail": {"code": "busy"}}, status_code=503, headers={"Retry-After": "10"})
         return JSONResponse(

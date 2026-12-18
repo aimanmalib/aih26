@@ -272,3 +272,27 @@ def test_client_ip_believes_the_cdn_header_only_from_cdn_addresses(
     }
     rl = load_server_config().rate_limit
     assert client_ip(StarletteRequest(scope), rl) == expected
+
+
+def test_a_switched_off_tool_is_down_for_that_run_only() -> None:
+    off = MemoryStore(load_config().memory.model_copy(update={"enabled": False}))
+    app = create_app(load_server_config(), load_config(), scripted_clients, RateLimiter(100, 100), memory=off)  # type: ignore[arg-type]
+    with TestClient(app) as client:
+        meta = client.get("/api/meta").json()
+        assert meta["switchable_tools"], meta
+        name = meta["switchable_tools"][0]
+        bad = client.post("/api/run", json={"input": "Invoice SF/1187", "tool_off": "schedule_payment"})
+        assert bad.status_code == 400 and bad.json()["detail"]["code"] == "tool_off"
+        ok = client.post("/api/run", json={"input": "Invoice SF/1187", "tool_off": name})
+        assert ok.status_code == 202
+        rec = app.state.store.get(ok.json()["run_id"])
+        assert rec is not None and rec.tool_off == name
+        rec.finished.wait(10)
+        assert client.get(f"/api/runs/{rec.run_id}").json()["tool_off"] == name
+
+
+def test_switchable_tools_must_exist_in_the_domain() -> None:
+    cfg = load_server_config()
+    cfg.page.switchable_tools = ["no_such_tool"]
+    with pytest.raises(ValueError, match="no_such_tool"):
+        create_app(cfg, load_config(), scripted_clients)  # type: ignore[arg-type]

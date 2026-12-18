@@ -35,6 +35,12 @@ class AgentsSection(BaseModel):
     memory_keeps_detail: bool
 
 
+class PageSection(BaseModel):
+    switchable_tools: list[str] = Field(default_factory=list)
+    video_url: str = ""
+    results_sections: list[str] = Field(default_factory=list)
+
+
 class RateLimitSection(BaseModel):
     runs_per_ip_per_hour: int = Field(gt=0)
     runs_per_day: int = Field(gt=0)
@@ -50,6 +56,7 @@ class ServerConfig(BaseModel):
     server: ServerSection
     runs: RunsSection
     agents: AgentsSection
+    page: PageSection = Field(default_factory=PageSection)
     rate_limit: RateLimitSection
 
 
