@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import shlex
 import shutil
@@ -327,6 +328,15 @@ def render_script(
     )
 
 
+def link_second(timeline: list[dict[str, Any]], line_id: str) -> int:
+    """Whole second a video deep link should use to land on a narration line, never inside the previous beat."""
+    for beat in timeline:
+        for ln in beat["lines"]:
+            if ln["id"] == line_id:
+                return max(math.floor(ln["start"]), math.ceil(beat["start"]))
+    raise KeyError(line_id)
+
+
 def main() -> int:
     edit = _load(HERE / "edit.json")
     script = _load(HERE / "skrip.json")
@@ -353,6 +363,8 @@ def main() -> int:
         for b in beats
     ]
     (RENDER / "timeline.json").write_text(json.dumps(timeline, indent=1), encoding="utf-8")
+    # Tracked copy: the README's video deep links are checked against it (tests/test_video_compose.py).
+    (HERE / "timeline.json").write_text(json.dumps(timeline, indent=1) + "\n", encoding="utf-8")
     for b in timeline:
         print(f"{b['start']:7.2f}  {b['seconds']:6.2f}  {b['beat']}")
     print(f"total {beats[-1].start + beats[-1].duration:.2f} s")

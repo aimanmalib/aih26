@@ -47,10 +47,10 @@ word ([DESIGN.md](docs/DESIGN.md) §1).
 
 | Part of the domain | What Vouch does | Code | Test | Judge's path | Video |
 |---|---|---|---|---|---|
-| Guardrails | a rule checker in code runs before every payment, hold or approval request | [`engine/checker.py`](engine/checker.py), [`domains/payables/policy.py`](domains/payables/policy.py) | [`tests/test_checker.py`](tests/test_checker.py) | step 1 | [0:07](https://youtu.be/ppvSmagaRnY?t=7) |
-| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person | [`engine/crew.py`](engine/crew.py) | [`tests/test_crew.py`](tests/test_crew.py) | steps 1–3 | [1:11](https://youtu.be/ppvSmagaRnY?t=71) |
-| Observability | every plan, model turn, tool call, rule decision, fallback and verdict streams to the page and is kept in a trace | [`engine/trace.py`](engine/trace.py), [`api/app.py`](api/app.py) | [`tests/test_api.py`](tests/test_api.py) | step 3 | [0:07](https://youtu.be/ppvSmagaRnY?t=7), [1:01](https://youtu.be/ppvSmagaRnY?t=61) |
-| Evaluation harness | 32 frozen invoices, a scorer that checks the final records in code, ablations, `make verify` | [`domains/payables/scorer.py`](domains/payables/scorer.py), [`scripts/verify.py`](scripts/verify.py) | [`tests/test_verify.py`](tests/test_verify.py) | `make verify` | [1:38](https://youtu.be/ppvSmagaRnY?t=98) |
+| Guardrails | a rule checker in code runs before every payment, hold or approval request | [`engine/checker.py`](engine/checker.py), [`domains/payables/policy.py`](domains/payables/policy.py) | [`tests/test_checker.py`](tests/test_checker.py) | step 1 | [0:07](https://youtu.be/ppvSmagaRnY?t=7), [0:42](https://youtu.be/ppvSmagaRnY?t=42) |
+| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person | [`engine/crew.py`](engine/crew.py) | [`tests/test_crew.py`](tests/test_crew.py) | steps 1–3 | [0:42](https://youtu.be/ppvSmagaRnY?t=42), [1:30](https://youtu.be/ppvSmagaRnY?t=90) |
+| Observability | every plan, model turn, tool call, rule decision, fallback and verdict streams to the page and is kept in a trace | [`engine/trace.py`](engine/trace.py), [`api/app.py`](api/app.py) | [`tests/test_api.py`](tests/test_api.py) | step 3 | [0:07](https://youtu.be/ppvSmagaRnY?t=7), [1:21](https://youtu.be/ppvSmagaRnY?t=81) |
+| Evaluation harness | 32 frozen invoices, a scorer that checks the final records in code, ablations, `make verify` | [`domains/payables/scorer.py`](domains/payables/scorer.py), [`scripts/verify.py`](scripts/verify.py) | [`tests/test_verify.py`](tests/test_verify.py) | `make verify` | [1:39](https://youtu.be/ppvSmagaRnY?t=99) |
 
 ## Judging criteria
 

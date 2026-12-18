@@ -1,0 +1,104 @@
+[
+ {
+  "beat": "hook",
+  "start": 0.0,
+  "seconds": 6.59,
+  "lines": [
+   {
+    "id": "hook",
+    "start": 0.4,
+    "seconds": 4.99
+   }
+  ]
+ },
+ {
+  "beat": "shree",
+  "start": 6.59,
+  "seconds": 54.5,
+  "lines": [
+   {
+    "id": "open",
+    "start": 6.89,
+    "seconds": 5.64
+   },
+   {
+    "id": "plan",
+    "start": 12.79,
+    "seconds": 4.83
+   },
+   {
+    "id": "exec",
+    "start": 24.39,
+    "seconds": 7.71
+   },
+   {
+    "id": "verify",
+    "start": 42.59,
+    "seconds": 7.39
+   },
+   {
+    "id": "result",
+    "start": 55.39,
+    "seconds": 3.79
+   }
+  ]
+ },
+ {
+  "beat": "arch",
+  "start": 61.09,
+  "seconds": 10.18,
+  "lines": [
+   {
+    "id": "arch",
+    "start": 61.59,
+    "seconds": 8.28
+   }
+  ]
+ },
+ {
+  "beat": "kaveri-po-off",
+  "start": 71.27,
+  "seconds": 27.0,
+  "lines": [
+   {
+    "id": "kaveri1",
+    "start": 71.57,
+    "seconds": 4.44
+   },
+   {
+    "id": "kaveri2",
+    "start": 81.87,
+    "seconds": 4.99
+   },
+   {
+    "id": "kaveri3",
+    "start": 90.57,
+    "seconds": 2.93
+   }
+  ]
+ },
+ {
+  "beat": "score",
+  "start": 98.27,
+  "seconds": 15.27,
+  "lines": [
+   {
+    "id": "score",
+    "start": 98.77,
+    "seconds": 13.17
+   }
+  ]
+ },
+ {
+  "beat": "close",
+  "start": 113.54,
+  "seconds": 8.05,
+  "lines": [
+   {
+    "id": "close",
+    "start": 114.04,
+    "seconds": 5.15
+   }
+  ]
+ }
+]
