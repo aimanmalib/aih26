@@ -241,4 +241,5 @@ reads its figures from `docs/TEST-RESULTS.md`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). To contribute: [CONTRIBUTING.md](CONTRIBUTING.md) · [code of conduct](CODE_OF_CONDUCT.md) ·
+[security policy](SECURITY.md) (report problems privately).

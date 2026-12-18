@@ -5,7 +5,7 @@ clerk would gather (purchase order, goods receipt, supplier record, bank-detail 
 ask a person, and every payment it schedules has first passed a rule checker written in code. A second agent re-checks the
 decision before the run closes.
 
-Live demo (planned): `https://vouch.sasateguh.com` · Decisions and their reasons: [02-DECISIONS.md](02-DECISIONS.md).
+Live demo: [vouch.sasateguh.com](https://vouch.sasateguh.com/) · Decisions and their reasons: [02-DECISIONS.md](02-DECISIONS.md).
 
 ## 1. Problem statement and official domain
 
