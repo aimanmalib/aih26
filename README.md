@@ -45,7 +45,10 @@ scenarios, run with the real model on 18 Dec 2026:
 - Every miss of the three roles held a payable invoice or sent it to a person; none paid wrongly. Why the page still runs the
   three roles: decision D15 in [`docs/02-DECISIONS.md`](docs/02-DECISIONS.md).
 
-Each run is logged in [`replay/scorecard/`](replay/scorecard/) and the tables are written from those logs.
+Each run is logged in [`replay/scorecard/`](replay/scorecard/) and the tables are written from those logs. To replay the
+score card without a key: `make verify` (or `uv run python -m scripts.verify`). It checks the frozen scenarios against their
+SHA-256 list, scores every logged run again with the deterministic scorer, rebuilds the tables and the page's figures, and
+fails if a figure in this section is not in `docs/TEST-RESULTS.md`. It does not call the model again.
 
 ## Limits
 

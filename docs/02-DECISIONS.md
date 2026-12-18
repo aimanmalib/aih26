@@ -251,3 +251,22 @@ on, no pass paid an invoice it should not have. The approval limit therefore sta
 instruction to the model or a job for the verifier.
 
 **Undo:** remove the flag and the two log files; the shipped paths always build the domain's checker, so nothing deployed changes.
+
+## D17 — `make verify` replays the score card from the logs; it does not call the model again (18 Dec 2026)
+
+**Decided:** a judge's single command is `make verify` (`scripts/verify.py`, settings in `config/verify.toml`). With no key and
+no network it (1) checks the held-out files against the SHA-256 list in `docs/TEST-RESULTS.md`, (2) scores every logged run
+in `replay/scorecard/` again with the deterministic scorer, and for the no-tools baseline reads the decision again from the
+logged answer, (3) rebuilds the score-card tables and `web/results.json` and compares them byte for byte, and (4) fails when a
+figure in the README test-results sections (English and Malay) is not in `docs/TEST-RESULTS.md`. CI (`.github/workflows/ci.yml`)
+and `scripts/gerbang-ujian.sh` run it; `tests/test_verify.py` turns each check red on a changed input.
+
+Why replay and not re-run: re-running the model cost USD 56.98 for the nine passes (`docs/TEST-RESULTS.md`) and gives
+different text each time; the claim a judge can check without a key is that the recorded final states score as reported and every published figure
+comes from them.
+
+Limit: the figure check asks that each figure appears in `docs/TEST-RESULTS.md`, not that it sits in the row the sentence
+names; a figure swapped for another real one (31/32 for 30/32) passes. Figures written as words ("two passes") are not checked.
+
+**Undo:** delete `scripts/verify.py`, `config/verify.toml`, the Makefile and the CI step; the tests that already tie the tables
+to the logs (`tests/test_scorecard.py`, `tests/test_page_results.py`) stay.

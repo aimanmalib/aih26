@@ -18,7 +18,7 @@ invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh dit
 
 ## Jalankan sendiri
 
-`uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`.
+`uv run python -m api.app` (perlu `ANTHROPIC_API_KEY`), kemudian buka `http://127.0.0.1:8080`. Semakan: `bash scripts/gerbang-ujian.sh`. Ulang kad skor tanpa kunci API: `make verify`.
 
 ## Keputusan ujian
 

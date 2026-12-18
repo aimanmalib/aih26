@@ -7,4 +7,5 @@ uv sync --frozen
 uv run --frozen ruff check .
 uv run --frozen ruff format --check .
 uv run --frozen mypy
+uv run --frozen python -m scripts.verify
 uv run --frozen pytest -q

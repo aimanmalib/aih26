@@ -1,0 +1,11 @@
+# What `make verify` checks. Code reads these values; change them here.
+
+[verify]
+# Every figure in these document sections must appear in docs/TEST-RESULTS.md (the only source of figures).
+# Each entry is [file, heading text without the leading #].
+figure_sections = [
+    ["README.md", "Test results"],
+    ["README.ms.md", "Keputusan ujian"],
+]
+# The split whose frozen files and run logs are replayed.
+split = "heldout"
