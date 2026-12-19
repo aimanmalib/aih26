@@ -37,3 +37,9 @@ settings = ["approval_limit_inr", "first_payment_limit_inr", "price_tolerance_pc
 passes = ["crew-memory-1", "agent-full", "crew-nochecker", "agent-nochecker"]
 search_pct = 100   # how far the nearest-threshold search moves one setting
 nearest_rows = 8
+
+[timeline]
+# The official build window closes at this instant (20 Dec 2026 02:30 MYT). README 'Timeline' and the QA answer state the
+# first commit and the close in UTC; tests/test_timeline.py fails when either names a date after it.
+close_utc = "2026-12-19T18:30:00Z"
+first_commit = "fda3307"

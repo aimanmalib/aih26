@@ -548,3 +548,15 @@ the repository description. One commit should be the tag, the portal text and th
 check passed "31 of 32 in a third" because 31/32 is the score of another pass.
 
 **Undo:** `git tag -d v1.0.1` locally and `git push origin :refs/tags/v1.0.1`; drop the two crew tests.
+
+## D34 — The build-window sentences give instants in UTC, ending at the close (19 Dec 2026)
+
+**Decision:** the README 'Timeline' sentence and the QA answer on who wrote what state the window in UTC: the first commit
+(`fda3307`, 17 December 2026 18:33 UTC) and the close (19 December 2026 18:30 UTC). The close and the first commit live in
+`config/verify.toml [timeline]`; `tests/test_timeline.py` fails when either sentence names a date after the close, omits the
+close or UTC, or (when git history is present) when the stated first-commit time differs from the commit.
+
+**Why:** the earlier wording, «between 18 and 20 December 2026», used the organiser's local dates. Read in UTC it names a day
+after the close and an end date the repository has not reached. D2 keeps its wording as the record of that day.
+
+**Undo:** restore the two sentences and delete `tests/test_timeline.py` and `[timeline]`.

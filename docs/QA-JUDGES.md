@@ -151,7 +151,7 @@ Look: [README.md](../README.md) Limits.
 ### Which parts did you write, and which come from libraries?
 
 The agent loop, the roles, the checker, memory, failover and the scorer are my own code with no agent framework, all written
-between 18 and 20 December 2026. The libraries are named with their licences in the README: the Anthropic SDK, httpx,
+between the first commit (17 December 2026) and the close (19 December 2026, 18:30 UTC). The libraries are named with their licences in the README: the Anthropic SDK, httpx,
 pydantic, FastAPI and Uvicorn at run time.
 
 Look: [README.md](../README.md) Open-source packages, [decision record](02-DECISIONS.md) D1 and D2.
