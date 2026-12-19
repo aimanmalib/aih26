@@ -20,7 +20,7 @@ Peraturan yang dikuatkuasakan penyemak, dalam satu baris (nombor dibaca dari [`p
 
 > Bayar hanya jika pembekal ada dalam induk pembekal ∧ GSTIN invois sah dan sama dengan GSTIN dalam rekod ∧ akaun bank sama dengan akaun dalam rekod (perubahan yang diminta dikira hanya selepas panggilan balik mengesahkannya) ∧ amaun tidak melebihi barang diterima pada PO pembekal itu (harga PO dengan GST, tambah 2 %, tolak bayaran terdahulu pada PO itu) ∧ invois yang sama tidak dibayar dalam 365 hari lepas ∧ amaun paling banyak ₹5,00,000 (bayaran pertama kepada pembekal paling banyak ₹1,00,000); semakan yang gagal menahan invois dengan sebabnya, dan amaun melebihi had meminta seseorang.
 
-## Cuba
+## Panduan pantas juri
 
 Buka <https://vouch.sasateguh.com/>, tekan **Shree Forgings**, kemudian **Check invoice**. Keputusan yang dijangka: **Hold**, kerana
 invois meminta bayaran ke akaun bank baharu yang belum disahkan. Laman boleh ditukar ke Bahasa Melayu dari pautan di kepala laman.
@@ -109,7 +109,8 @@ flowchart LR
 ## Had
 
 Belum ada pasukan akaun sebenar yang menggunakan Vouch. Pembekal, GSTIN dan akaun bank adalah rekaan, dan ia tidak memindahkan wang
-sebenar. Di laman, sesiapa yang memulakan larian menjawab kad Luluskan / Tolak larian itu; tiada log masuk atau peranan.
+sebenar. Semua pelawat laman berkongsi satu memori, dan setiap larian bermula dengan rekod demo yang baharu: bayaran
+yang dibuat satu larian tiada lagi dalam lejar bila larian seterusnya bermula. Di laman, sesiapa yang memulakan larian menjawab kad Luluskan / Tolak larian itu; tiada log masuk atau peranan.
 Kelulusan hanya mengangkat had kelulusan dan disemak semula dalam kod, jadi ia tidak boleh membayar invois yang ditahan
 peraturan lain. Butiran penuh, laluan juri, keputusan ujian dan senarai pakej sumber terbuka: [README.md](README.md); rajah aliran kerja ejen,
 autonomi, penggunaan alat dan gelung penaakulan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (kedua-duanya Bahasa Inggeris).

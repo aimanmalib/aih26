@@ -26,11 +26,22 @@ replay them. Two other published domains also fit; 06 is the one Vouch answers:
 The domain layer lives in `domains/<name>/` (tools, data, policy, scenarios) and the engine does not import it by name, so
 another problem can be served by a new domain folder without touching the engine.
 
-### Why this problem (choice method)
+### Why this problem
 
-Each candidate was scored 0–3 on five things weighted like the official rubric: autonomy that can be shown (×30), original angle
-(×25), success checkable by a program (×25), a real user we can name (×10), a judge can try it from a phone (×10). One point off
-for an obvious crowd favourite, one point off if a model without tools could already answer, one point on for domain 06.
+Paying a supplier's invoice is where an autonomous agent can lose real money in one step, and fraudsters already aim at that
+step. In 2025 the FBI's Internet Crime Complaint Center received 24,768 business email compromise complaints with reported losses
+of $3,046,598,558, a scam it describes as "targeting businesses or individuals working with suppliers and/or businesses regularly
+performing wire transfer payments"
+([IC3 2025 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), pages 25–26 and Appendix B).
+Billing schemes appeared in 21 per cent of 2,402 occupational fraud cases, with a median loss of $90,000
+([ACFE, Occupational Fraud 2026](https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2026/infographics/key-findings.pdf)).
+So the useful agent here is one that gathers the evidence, pays the routine invoices and stops the risky ones, with every
+payment checked in code; that is what domain 06 asks for. More sources: the README's
+[Why this matters](../README.md#why-this-matters).
+
+How the idea was picked: four candidates were each scored 0–3 on autonomy that can be shown, original angle, success checkable by
+a program, a real user we can name, and whether a judge can try it from a phone, with a one-point adjustment for an obvious crowd
+favourite, for a task a model without tools could already answer, or for fitting domain 06.
 
 | Candidate | Autonomy | Original | Checkable | User | Phone | Adj. | Weighted |
 |---|---|---|---|---|---|---|---|

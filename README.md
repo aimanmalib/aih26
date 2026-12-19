@@ -46,9 +46,9 @@ flowchart LR
     E -.->|every step as server-sent events| W[Live page]
 ```
 
-## Judge's path
+## Judging quick start
 
-Four steps on the live page, phone or desktop. Each expected value was measured on the live page
+The judge's path: four steps on the live page, phone or desktop. Each expected value was measured on the live page
 ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md), Live page runs).
 
 1. Open <https://vouch.sasateguh.com/>, press **Shree Forgings**, then **Check invoice**. Expected: **Hold**, "bank details
@@ -105,7 +105,7 @@ the test and the moment in the video that show it ([DESIGN.md](docs/DESIGN.md) Â
 | Innovation & Problem Relevance | a supplier fraud that needs records, not the invoice text, to catch: the no-tools baseline passed 17/32 and paid 11 invoices wrongly; the problem statement table above |
 | Technical Execution & Reliability | retries, named fallbacks, three-provider failover, limits per run, a frozen held-out set and `make verify`; [Test results](#test-results) |
 | Practical Impact & Usability | the page works on a phone; each decision shows its evidence; [Scale](#scale) |
-| Demonstration & Documentation | this page, the [judge's path](#judges-path), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [Run it](#run-it) |
+| Demonstration & Documentation | this page, the [judge's path](#judging-quick-start), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [Run it](#run-it) |
 
 ## Run it
 
@@ -174,8 +174,9 @@ yet: more than one container, and a cheaper model for the executor role alone.
   and bank accounts are invented.
 - It does not move money. `schedule_payment` writes to the demo's own records; there is no bank or ERP connection.
 - 32 held-out invoices is a small set; the score card shows two passes per memory setting, not a confidence interval.
-- Page runs share one memory but each starts from fresh records, so a note can mention a payment the records do not show; the
-  agents go by the records.
+- Every visitor's runs on the page share one memory, and each run starts from fresh demo records: a payment one run makes is
+  gone from the ledger when the next run starts. So a note can mention a payment the records do not show; the agents go by the
+  records.
 - Each check calls a real model, so the public page limits runs per visitor and the total spend per day; a run takes tens of
   seconds, not milliseconds.
 - On the page, whoever started a run answers its Approve / Reject card; there are no sign-ins or roles. An approval lifts only

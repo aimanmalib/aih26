@@ -403,7 +403,7 @@ from `web/i18n/{en,ms}.json`; notes saved before this change carry the code only
 
 ## D25 — The problem statement is domain 06, quoted word for word (18 Dec 2026)
 
-Menindih: D5 (the «for now» alignment only; the problem and the build are unchanged).
+Supersedes: D5 (the «for now» alignment only; the problem and the build are unchanged).
 
 **Decided:** README, README.ms.md, DESIGN.md §1 and the page footer state one problem statement: domain 06, Safe & Reliable
 Agentic Systems, quoted word for word from the official hackathon site, with each of its four parts (guardrails,
@@ -563,7 +563,7 @@ after the close and an end date the repository has not reached. D2 keeps its wor
 
 ## D35 — The entry is tagged `v1.0.2`, on the commit that records the deployed site (19 Dec 2026)
 
-Menindih: D33
+Supersedes: D33
 
 **Decision:** the annotated tag `v1.0.2` marks the entry. It sits on the commit that records the deployed image in
 `deploy/CURRENT_TAG` and names itself in `docs/SUBMISSION.md`. The only change between the deployed image and the tag is
@@ -577,7 +577,7 @@ the README a judge opens. The tag, the portal text, the README and the live site
 
 ## D36 — Three gitleaks findings in history are allowed by exact fingerprint; the entry is tagged `v1.0.3` (19 Dec 2026)
 
-Menindih: D35
+Supersedes: D35
 
 **Decision:** `.gitleaksignore` at the root lists the three fingerprints gitleaks' `generic-api-key` rule reports over the
 whole history, each as `commit:path:rule:line` with no wildcard. All three are translation keys in `web/results.json`
@@ -594,7 +594,7 @@ restore the `v1.0.2` sentence in `docs/SUBMISSION.md`.
 
 ## D37 — The secret-scan allow-list is removed again; the entry is tagged `v1.0.4` (19 Dec 2026)
 
-Menindih: D36
+Supersedes: D36
 
 **Decision:** `.gitleaksignore` and `tests/test_gitleaks_ignore.py` are deleted. An allow-list for the secret scan is not a
 change this repository makes for itself: the three `generic-api-key` findings in history (translation keys in
@@ -717,3 +717,21 @@ four tests fail on the page before this change.
 **Why:** the judge's first look on a phone should end in the product, not in a paragraph.
 
 **Undo:** revert this commit and redeploy; `git tag -d v1.0.16` locally and `git push origin :refs/tags/v1.0.16`.
+
+## D44 — Judging quick start heading, `Supersedes:` lines, a problem-first design note, fresh README screenshots; tag `v1.0.18` (19 Dec 2026)
+
+**Decided:** the README section a judge follows is now headed "Judging quick start" (line 49; the four steps are unchanged
+and still called the judge's path; the Malay README's matching section is "Panduan pantas juri"). The four Malay
+`Menindih:` lines in this file read `Supersedes:`, the convention line 4 sets; what they supersede is unchanged. In
+`docs/DESIGN.md` §1 the reason for the problem now leads with why it matters, quoting the same IC3 and ACFE sources as the
+README, and the sentence that weighted the candidates "like the official rubric" is gone; the comparison of four candidates
+stays. The README Limits, the Malay README and the judges' Q&A now say plainly that every visitor shares one memory while
+each run starts from fresh demo records, so a payment from one run is gone from the ledger in the next. The README's
+desktop and iPhone 13 screenshots were taken again from the live page (image `bd55070d91b1`), so they show the current
+first screen with the "Check an invoice" button. `docs/images/live-run-hold.png` is kept: it is a recorded run whose
+seconds and cost are a row of `docs/TEST-RESULTS.md` (Live page runs), and a new picture would need a new run and new row.
+
+**Why:** a judge looks for a quick start by that name; the design note should argue from the problem, not from scoring; and
+a visitor who sees an earlier payment in a note but not in the records should know why.
+
+**Undo:** revert this commit; `git tag -d v1.0.18` locally and `git push origin :refs/tags/v1.0.18`.

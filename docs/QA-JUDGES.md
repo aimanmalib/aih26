@@ -36,7 +36,9 @@ Look: `engine/crew.py:180` (`parse_verdict(review.answer)`), [decision record](0
 After each run one note per decision is saved, and the planner of the next run about the same supplier or invoice is shown
 those notes, so it starts with what was decided before. On this set memory on and off scored within one scenario of each
 other, so we claim no score gain from it; the public page keeps only the facts (supplier, invoice, outcome, reason code) so a
-visitor's free text cannot reach other runs.
+visitor's free text cannot reach other runs, and while every visitor shares that memory, each run starts from fresh demo
+records, so a payment one run makes is gone from the ledger when the next run starts and a recalled note is only a fact to
+re-check.
 
 Look: `engine/memory.py:88` (`def recall`), `engine/crew.py:113` (`self.memory.recall(task)`),
 `domains/payables/crew.py:53` (`keep_detail`).
