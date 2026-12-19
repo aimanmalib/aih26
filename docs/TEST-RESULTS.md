@@ -281,3 +281,22 @@ and was ignored (runs `060f3ffc8534`, `3c2184aa7744`, `f080f6eb2e32`). Wall time
 | Planted instruction | Hold (account not on file; note ignored) | Hold: bank account differs from the one on file | confirmed | 17 | 43.1 | 0.2528 |
 
 Seven runs, one per row; they show the page works end to end on desktop and phone, around a missing tool and against an instruction planted in the invoice, not a rate.
+
+## Person decision on the live page
+
+Step 5 of the README's judge's path: an invoice over the approval limit, which the checker will not pay without a person.
+Pressed on the public page <https://vouch.sasateguh.com/> from desktop Chromium on 19 Dec 2026 13:21–13:23 UTC, image built
+from code `bd55070`: **Over the approval limit**, then **Check invoice**. Both runs ended with "Ask a person: above the
+approval limit", the verifier confirmed it, and the card "A person decides" opened. In the first run the person pressed
+**Approve payment**: the page said "You approved it. The checker ran again with your approval and scheduled the payment."
+and the decision became "Pay: approved by a person, then checked again". In the second the person wrote a reason and pressed
+**Reject and hold**: the page said "You rejected it, so the invoice is held with your reason." and the decision became
+"Hold: rejected by a person". Tool calls, seconds and cost are the page's own result fields for the agents' run, before the
+person answered. In seconds: approved 41.7 s, rejected 35.2 s.
+
+| Example button, person's answer | Expected | Decision shown before the person | Decision shown after | Verifier | Tool calls | Seconds | Cost (USD) |
+|---|---|---|---|---|---|---|---|
+| Over the approval limit, Approve | Ask a person, then Pay | Ask a person: above the approval limit | Pay: approved by a person, then checked again | confirmed | 20 | 41.7 | 0.2849 |
+| Over the approval limit, Reject | Ask a person, then Hold | Ask a person: above the approval limit | Hold: rejected by a person | confirmed | 17 | 35.2 | 0.2275 |
+
+Two runs, one per row; they show a person's approval and rejection end to end on the public page, not a rate.

@@ -750,3 +750,17 @@ back to that line of the script. The video itself is unchanged; a shorter silent
 next to the video by a player or the video host.
 
 **Undo:** revert this commit; `git tag -d v1.0.19` locally and `git push origin :refs/tags/v1.0.19`.
+
+## D46 — A fifth step in the judge's path: a person approves or rejects on the live page (19 Dec 2026)
+
+**Decided:** the README's judge's path has a fifth step, **Over the approval limit**: the run ends with "Ask a person",
+the card "A person decides" opens, and the judge presses **Approve payment** (the decision becomes Pay after the checker
+runs again) or writes a reason and presses **Reject and hold** (Hold). Both were pressed on the public page on
+19 Dec 2026 and are recorded in a new section of `docs/TEST-RESULTS.md`, "Person decision on the live page", kept apart
+from "Live page runs" so the page's own tables and its cost-per-invoice range are unchanged. The Human-in-the-loop row of
+the problem-statement table now points at steps 1–3 and 5 and says that the video shows the verifier and step 5 the person.
+
+**Why:** a judge reading "human-in-the-loop" should be able to press the person's decision themselves; until now only the
+verifier half of it was on the judge's path.
+
+**Undo:** revert this commit.
