@@ -535,3 +535,16 @@ the same facts, and a later change to the code or the score card should turn a t
 text stale.
 
 **Undo:** delete `docs/SUBMISSION.md` and the test; the portal fields keep whatever was pasted.
+
+## D33 — The entry is tagged `v1.0.1`, on the commit that holds the final portal text (19 Dec 2026)
+
+**Decision:** the annotated tag `v1.0.1` marks the entry. It sits on the commit that holds the final `docs/SUBMISSION.md`
+and its tests. `v1.0` stays where it is (on the first draft of the portal text); tags that were pushed are not moved.
+`tests/test_submission_text.py` also checks that the crew sentence ("A of 32 in two passes and B of 32 in a third")
+uses the scores of the `crew-memory-*` rows of the score card, not any score that happens to appear in the file.
+
+**Why:** `v1.0` was cut before the tagline was rewritten, so a judge opening `v1.0` read portal text that differed from
+the repository description. One commit should be the tag, the portal text and the README at once. The earlier score
+check passed "31 of 32 in a third" because 31/32 is the score of another pass.
+
+**Undo:** `git tag -d v1.0.1` locally and `git push origin :refs/tags/v1.0.1`; drop the two crew tests.

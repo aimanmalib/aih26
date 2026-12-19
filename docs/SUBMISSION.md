@@ -3,6 +3,8 @@
 The text entered on the official submission portal for Agentic AI Hackathon 2026, kept here so the portal and the
 repository say the same thing. Every figure comes from [TEST-RESULTS.md](TEST-RESULTS.md).
 
+The entry is the commit tagged `v1.0.1`, the commit that holds this text. The earlier tag `v1.0` points at a draft of it.
+
 ## Tagline
 
 <!-- tagline begin -->
