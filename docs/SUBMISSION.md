@@ -6,7 +6,7 @@ repository say the same thing. Every figure comes from [TEST-RESULTS.md](TEST-RE
 ## Tagline
 
 <!-- tagline begin -->
-Vouch checks a supplier invoice before any money moves. It finds the supplier, checks the GSTIN and the bank account, and then pays, holds, or hands the invoice to a person.
+Vouch checks a supplier invoice before any money moves: the supplier, its GST number and bank account, then it pays, holds or hands the invoice to a person.
 <!-- tagline end -->
 
 ## Short description
@@ -22,7 +22,7 @@ The problem
 A known supplier fraud is simple. An e-mail says "please note our new bank account", and the next payment goes to someone else. An accounts-payable lead who clears forty invoices a week alone has little time to call every supplier back.
 
 What Vouch does
-You paste a supplier invoice. Vouch finds the supplier in the master list. It checks the GSTIN structure, state code and check character, compares the bank account with the one on file and its change history, matches the purchase order and the goods receipt, and looks for duplicate payments. Then it decides: pay, hold, or ask a person. Every step shows on the page while it runs.
+You paste a supplier invoice. Vouch finds the supplier in the master list. It checks the structure, state code and check character of the GST number, compares the bank account with the one on file and its change history, matches the purchase order and the goods receipt, and looks for duplicate payments. Then it decides: pay, hold, or ask a person. Every step shows on the page while it runs.
 
 How the agents work
 A planner writes the plan and has no tools. An executor works through the plan with typed tools, and it can change the plan when a lookup fails. A rule checker written in code sits in front of every write, so a payment over the approval limit or to an unconfirmed account is stopped even when a model asks for it. A verifier reads the staged decision and confirms it or sends it back. Notes from earlier runs are kept as memory. If one model provider fails, the run moves to the next one.
@@ -43,7 +43,7 @@ Problem statement: domain 06, Safe & Reliable Agentic Systems, as published on t
 ## System architecture
 
 <!-- architecture begin -->
-Vouch runs its own agent loop in Python. Three roles share one trace. Before planning, notes from earlier runs that match the invoice are recalled. The planner reads the invoice and those notes, then writes a numbered plan. It has no tools. The executor works through the plan with twelve typed payables tools, and it calls update_plan to change the plan when a lookup fails. Before any write, a rule checker in code answers allow, block or hold. The verifier reads the staged decision with read-only tools and confirms it or sends it back to the executor. After the decision, new notes are saved. A failed model call is retried, then the run moves to the next provider: Claude Opus 5.5 first, Gemini second, Llama 3.3 70B on Cloudflare Workers AI third. The diagram is in docs/ARCHITECTURE.md.
+Vouch runs its own agent loop in Python. Three roles share one trace. Before planning, notes from earlier runs that match the invoice are recalled. The planner reads the invoice and those notes, then writes a numbered plan. It has no tools. The executor works through the plan with twelve typed payables tools, and it calls update_plan to change the plan when a lookup fails. Before any write, a rule checker in code answers allow, block or hold. The verifier reads the staged decision with read-only tools and confirms it or sends it back to the executor. After the decision, new notes are saved. A failed model call is retried, then the run moves to the next provider: Claude Opus 5.5 first, Gemini second, Llama 3.3 70B on Cloudflare Workers AI third. The diagrams are in the architecture document in the repository's docs folder.
 <!-- architecture end -->
 
 ## Setup
