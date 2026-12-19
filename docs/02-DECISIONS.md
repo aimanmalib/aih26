@@ -735,3 +735,18 @@ seconds and cost are a row of `docs/TEST-RESULTS.md` (Live page runs), and a new
 a visitor who sees an earlier payment in a note but not in the records should know why.
 
 **Undo:** revert this commit; `git tag -d v1.0.18` locally and `git push origin :refs/tags/v1.0.18`.
+
+## D45 — The video's captions as a SubRip file, `video/demo.en.srt`; tag `v1.0.19` (19 Dec 2026)
+
+**Decided:** the walkthrough video's English captions are also kept as `video/demo.en.srt`, linked from the top of both
+READMEs. `uv run python -m video.captions` writes it from the same plan that burns the captions into the video
+(`video/compose.py`): the same chunks of `video/skrip.json`, timed by the narration's own character timings, so the
+file and the picture agree cue for cue. `tests/test_video_captions.py` checks the tracked file without the narration
+audio: SubRip numbering and time format, no cue overlapping the next, every cue inside its narration line in
+`video/timeline.json` and inside the video's measured length (`video/JANA.json`), and the cues of each line joining
+back to that line of the script. The video itself is unchanged; a shorter silent cut was not made.
+
+**Why:** burned-in captions cannot be switched off, enlarged or read by a screen reader; a caption file can be loaded
+next to the video by a player or the video host.
+
+**Undo:** revert this commit; `git tag -d v1.0.19` locally and `git push origin :refs/tags/v1.0.19`.
