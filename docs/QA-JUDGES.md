@@ -110,7 +110,7 @@ limit all go to a person instead of the records. On the page that person approve
 approval goes back through the checker, which lifts only the approval limit, while in self-running mode the requests land in
 an approvals queue.
 
-Look: `domains/payables/person.py:50` (`def decide`), `domains/payables/policy.py:133` (`def limits`), `engine/crew.py:187` (`max_revisions`),
+Look: `domains/payables/person.py:97` (`def decide`), `domains/payables/policy.py:133` (`def limits`), `engine/crew.py:187` (`max_revisions`),
 `engine/crew.py:157` (`executor stopped before verification`).
 
 ### What stops a runaway agent?
