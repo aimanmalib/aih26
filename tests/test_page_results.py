@@ -72,7 +72,7 @@ def test_every_word_on_the_page_tables_is_in_english_and_malay() -> None:
 
 def test_two_texts_on_one_key_are_refused() -> None:
     clash = "## T\n\n| A | B | C |\n|---|---|---|\n| x | pay | Pay |\n"
-    with pytest.raises(ValueError, match="proof.cell.pay"):
+    with pytest.raises(ValueError, match="proof.word.pay"):
         i18n_keys(build(clash, ["T"]))
 
 

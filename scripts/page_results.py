@@ -39,7 +39,7 @@ def slug(text: str) -> str:
 
 
 def _cell(text: str, kind: str) -> dict[str, Any]:
-    """A table cell. Figures stay as measured; words carry an i18n message id (proof.<kind>.<slug>) for the page."""
+    """A table cell. Figures stay as measured; words carry an i18n message id (proof.<col|row|word|note>.<slug>) for the page."""
     if NUMERIC.match(text):
         return {"text": text, "num": True}
     return {"text": text, "msg": f"proof.{kind}.{slug(text)}"}
@@ -78,7 +78,7 @@ def section(markdown: str, title: str) -> dict[str, Any]:
         "id": sid,
         "title": title,
         "columns": [{"text": c, "msg": f"proof.col.{slug(c)}"} for c in _cells(rows[0])],
-        "rows": [[_cell(c, "row" if i == 0 else "cell") for i, c in enumerate(_cells(r))] for r in rows[2:]],
+        "rows": [[_cell(c, "row" if i == 0 else "word") for i, c in enumerate(_cells(r))] for r in rows[2:]],
         "note": {"text": note, "msg": f"proof.note.{sid}"} if note else None,
     }
 

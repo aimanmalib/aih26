@@ -515,4 +515,8 @@ hidden. Holds the agent made on its own (tax mismatch, short receipt) are not ch
 No credential was involved, but a repo that will be opened must scan clean without an allowlist, and every future
 table cell would carry the same risk. Renaming the field removes the pattern for all generated ids at once.
 
-**Undo:** rename `msg` back to `key` in the script, `web/page.js` and `tests/test_page_results.py`, and drop the test.
+Word cells also moved from the `proof.cell.*` namespace to `proof.word.*` (in the script and both locale files), so the
+flagged id no longer appears anywhere in the tree.
+
+**Undo:** rename `msg` back to `key` in the script, `web/page.js` and `tests/test_page_results.py`, drop the test, and
+rename `proof.word.*` back to `proof.cell.*`.

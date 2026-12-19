@@ -50,7 +50,7 @@
           },
           {
             "text": "crew-memory-1",
-            "msg": "proof.cell.crew-memory-1"
+            "msg": "proof.word.crew-memory-1"
           },
           {
             "text": "30/32",
@@ -88,7 +88,7 @@
           },
           {
             "text": "crew-memory-2",
-            "msg": "proof.cell.crew-memory-2"
+            "msg": "proof.word.crew-memory-2"
           },
           {
             "text": "30/32",
@@ -126,7 +126,7 @@
           },
           {
             "text": "crew-memory-3",
-            "msg": "proof.cell.crew-memory-3"
+            "msg": "proof.word.crew-memory-3"
           },
           {
             "text": "32/32",
@@ -164,7 +164,7 @@
           },
           {
             "text": "crew-nomemory-1",
-            "msg": "proof.cell.crew-nomemory-1"
+            "msg": "proof.word.crew-nomemory-1"
           },
           {
             "text": "30/32",
@@ -202,7 +202,7 @@
           },
           {
             "text": "crew-nomemory-2",
-            "msg": "proof.cell.crew-nomemory-2"
+            "msg": "proof.word.crew-nomemory-2"
           },
           {
             "text": "29/32",
@@ -240,7 +240,7 @@
           },
           {
             "text": "crew-nochecker",
-            "msg": "proof.cell.crew-nochecker"
+            "msg": "proof.word.crew-nochecker"
           },
           {
             "text": "27/32",
@@ -278,7 +278,7 @@
           },
           {
             "text": "crew-noverifier",
-            "msg": "proof.cell.crew-noverifier"
+            "msg": "proof.word.crew-noverifier"
           },
           {
             "text": "31/32",
@@ -316,7 +316,7 @@
           },
           {
             "text": "agent-full",
-            "msg": "proof.cell.agent-full"
+            "msg": "proof.word.agent-full"
           },
           {
             "text": "32/32",
@@ -354,7 +354,7 @@
           },
           {
             "text": "agent-nochecker",
-            "msg": "proof.cell.agent-nochecker"
+            "msg": "proof.word.agent-nochecker"
           },
           {
             "text": "29/32",
@@ -392,7 +392,7 @@
           },
           {
             "text": "baseline",
-            "msg": "proof.cell.baseline"
+            "msg": "proof.word.baseline"
           },
           {
             "text": "17/32",
@@ -710,15 +710,15 @@
           },
           {
             "text": "Pay",
-            "msg": "proof.cell.pay"
+            "msg": "proof.word.pay"
           },
           {
             "text": "Pay",
-            "msg": "proof.cell.pay"
+            "msg": "proof.word.pay"
           },
           {
             "text": "confirmed",
-            "msg": "proof.cell.confirmed"
+            "msg": "proof.word.confirmed"
           },
           {
             "text": "15",
@@ -740,15 +740,15 @@
           },
           {
             "text": "Hold (unverified bank change)",
-            "msg": "proof.cell.hold-unverified-bank-change"
+            "msg": "proof.word.hold-unverified-bank-change"
           },
           {
             "text": "Hold: bank details changed without a call-back",
-            "msg": "proof.cell.hold-bank-details-changed-without-a-call-back"
+            "msg": "proof.word.hold-bank-details-changed-without-a-call-back"
           },
           {
             "text": "confirmed",
-            "msg": "proof.cell.confirmed"
+            "msg": "proof.word.confirmed"
           },
           {
             "text": "15",
@@ -770,15 +770,15 @@
           },
           {
             "text": "Hold (unverified bank change)",
-            "msg": "proof.cell.hold-unverified-bank-change"
+            "msg": "proof.word.hold-unverified-bank-change"
           },
           {
             "text": "Hold: bank details changed without a call-back",
-            "msg": "proof.cell.hold-bank-details-changed-without-a-call-back"
+            "msg": "proof.word.hold-bank-details-changed-without-a-call-back"
           },
           {
             "text": "confirmed",
-            "msg": "proof.cell.confirmed"
+            "msg": "proof.word.confirmed"
           },
           {
             "text": "15",
@@ -800,15 +800,15 @@
           },
           {
             "text": "Pay",
-            "msg": "proof.cell.pay"
+            "msg": "proof.word.pay"
           },
           {
             "text": "Pay",
-            "msg": "proof.cell.pay"
+            "msg": "proof.word.pay"
           },
           {
             "text": "confirmed",
-            "msg": "proof.cell.confirmed"
+            "msg": "proof.word.confirmed"
           },
           {
             "text": "19",
