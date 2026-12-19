@@ -1,4 +1,4 @@
-"""The headline finding (rules in code vs. rules switched off) is stated the same way in the portal text and the README."""
+"""The headline finding (rules in code vs. rules off) reads the same in the portal text and the README."""
 
 from __future__ import annotations
 
@@ -41,7 +41,8 @@ def test_portal_fields_fit_their_word_limits() -> None:
 
 def test_short_description_states_the_no_checker_finding() -> None:
     n = WORDS_EN[len(over_limit_ids(RESULTS.read_text(encoding="utf-8")))]
-    assert f"With those rules switched off, the same agents paid {n} invoices over the limit." in fields()["short"]
+    sentence = f"With those rules switched off, the same agents paid {n} invoices over the limit."
+    assert sentence in fields()["short"]
 
 
 def test_about_says_how_the_two_repeat_misses_were_worked_on() -> None:
@@ -69,4 +70,5 @@ def test_readme_ms_head_states_the_same_finding() -> None:
 
 
 def test_id_reader_catches_a_changed_list() -> None:
-    assert over_limit_ids("paid the same two invoices over the approval limit (H26, H29) instead") == ["H26", "H29"]
+    text = "paid the same two invoices over the approval limit (H26, H29) instead"
+    assert over_limit_ids(text) == ["H26", "H29"]
