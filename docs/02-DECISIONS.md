@@ -827,3 +827,14 @@ left half was empty, while the judge's path, the video and TEST-RESULTS quote "H
 call-back".
 
 **Undo:** revert this commit.
+
+## D52 — The attribution tables say which models the product calls and which one voiced the video (19 Dec 2026)
+
+**Decided:** the line above the Models and APIs table in `README.md` and `docs/ARCHITECTURE.md` now reads "Models and APIs
+used", says the product calls the first three (from `config/agent.toml`) and that the last one voiced the walkthrough video.
+`docs/ARCHITECTURE.pdf` is exported again from the Markdown.
+
+**Why:** after D48 the ElevenLabs row sat under "Models and APIs the product calls", which is not true: the product never
+calls it; only the video's narration uses it.
+
+**Undo:** revert this commit.

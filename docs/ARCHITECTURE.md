@@ -258,7 +258,7 @@ Why the page keeps the three roles anyway (decision D15):
 
 ## Attribution
 
-Models and APIs the product calls (order in `config/agent.toml`):
+Models and APIs used. The product calls the first three (order in `config/agent.toml`); the last one voiced the walkthrough video:
 
 | Model / API | Used for |
 |---|---|

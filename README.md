@@ -258,7 +258,7 @@ Timeline: I built a practice project on a different problem from 9 to 11 Decembe
 
 ## Open-source packages, models and APIs
 
-Models and APIs the product calls (set in [`config/agent.toml`](config/agent.toml), tried in this order):
+Models and APIs used. The product calls the first three (set in [`config/agent.toml`](config/agent.toml), tried in this order); the last one voiced the walkthrough video:
 
 | Model / API | Used for |
 |---|---|
