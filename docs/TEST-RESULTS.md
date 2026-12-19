@@ -300,3 +300,9 @@ person answered. In seconds: approved 41.7 s, rejected 35.2 s.
 | Over the approval limit, Reject | Ask a person, then Hold | Ask a person: above the approval limit | Hold: rejected by a person | confirmed | 17 | 35.2 | 0.2275 |
 
 Two runs, one per row; they show a person's approval and rejection end to end on the public page, not a rate.
+
+## Build window
+
+Read from git history on 19 Dec 2026 (`git show -s --format=%cI fda3307`): the first commit, `fda3307`, is dated
+17 December 2026 18:33 UTC, which is 18 December 2026 00:03 IST, after the official start at 00:00 IST on 18 December. The
+close is `close_utc` in `config/verify.toml`: 19 December 2026, 18:30 UTC (midnight IST).

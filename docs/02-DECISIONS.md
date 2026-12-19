@@ -789,14 +789,14 @@ models the product calls, so the video's narration had no credit.
 
 **Undo:** revert this commit.
 
-## D49 — The judges' Q&A states the build window in dates that `make verify` can source (19 Dec 2026)
+## D49 — The build-window times in the judges' Q&A have a source in TEST-RESULTS (19 Dec 2026)
 
-**Decided:** the "Which parts did you write" answer in `docs/QA-JUDGES.md` names the first commit's day and the close
-instant (19 December 2026, 18:30 UTC) and points to the README Timeline for the IST times, instead of quoting clock
-times. D47's IST-first wording stays in the README Timeline.
+**Decided:** `docs/TEST-RESULTS.md` gains a short "Build window" section. It records the first commit's time as git
+gives it (17 December 2026 18:33 UTC, which is 18 December 2026 00:03 IST), the official start at 00:00 IST and the close from
+`config/verify.toml`. D47's IST-first answer in `docs/QA-JUDGES.md` stays as written.
 
-**Why:** D47 put clock times into that answer, and `scripts/verify.py` checks every figure in the Questions and answers
-against `docs/TEST-RESULTS.md`, so `make verify`, a judge's first step, failed on them. The close instant is still
-stated, as `tests/test_timeline.py` requires.
+**Why:** `scripts/verify.py` checks every figure in the Questions and answers against `docs/TEST-RESULTS.md`, so the
+clock times D47 added made `make verify`, a judge's first step, fail. The checker is not loosened; the figures get a
+measured source.
 
-**Undo:** revert this commit.
+**Undo:** revert this commit and D47's QA sentence together.
