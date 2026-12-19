@@ -591,3 +591,19 @@ rewritten. Allowing the exact findings keeps the rule working for every other li
 
 **Undo:** delete `.gitleaksignore` and the test; `git tag -d v1.0.3` locally and `git push origin :refs/tags/v1.0.3`;
 restore the `v1.0.2` sentence in `docs/SUBMISSION.md`.
+
+## D37 — The secret-scan allow-list is removed again; the entry is tagged `v1.0.4` (19 Dec 2026)
+
+Menindih: D36
+
+**Decision:** `.gitleaksignore` and `tests/test_gitleaks_ignore.py` are deleted. An allow-list for the secret scan is not a
+change this repository makes for itself: the three `generic-api-key` findings in history (translation keys in
+`web/results.json`, not credentials) are to be cleared where the scan that reports them is configured, outside this
+repository. The annotated tag `v1.0.4` marks the entry on this commit; `v1.0.3` stays as an earlier draft. The deployed
+site stays `v1.0.2`, because nothing the site serves changed.
+
+**Why:** the build checks treat any change to `.gitleaksignore` or `.gitleaks.toml` as a decision the maintainer
+makes, not the build. Pushed history is still not rewritten.
+
+**Undo:** restore both files from `595c76f`; `git tag -d v1.0.4` locally and `git push origin :refs/tags/v1.0.4`; name
+`v1.0.3` again in `docs/SUBMISSION.md`.
