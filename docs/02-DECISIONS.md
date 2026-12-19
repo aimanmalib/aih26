@@ -605,5 +605,22 @@ site stays `v1.0.2`, because nothing the site serves changed.
 **Why:** the build checks treat any change to `.gitleaksignore` or `.gitleaks.toml` as a decision the maintainer
 makes, not the build. Pushed history is still not rewritten.
 
-**Undo:** restore both files from `595c76f`; `git tag -d v1.0.4` locally and `git push origin :refs/tags/v1.0.4`; name
+**Undo:** restore both files from `9df4205`; `git tag -d v1.0.4` locally and `git push origin :refs/tags/v1.0.4`; name
 `v1.0.3` again in `docs/SUBMISSION.md`.
+
+## D38 — Commit references after the history rewrite; the entry is tagged `v1.0.5` (19 Dec 2026)
+
+**Decision:** the pushed history was rewritten once, so that the three translation-key strings the secret scan reported in
+`web/results.json` (D36, D37) no longer appear in any commit. Every commit from the first one that held those strings onwards
+has a new ID; trees, messages, dates and authors are unchanged, and the earlier tags `v1.0` … `v1.0.4` were moved to the
+rewritten twins of the commits they marked. The three commit IDs this repository quoted in text — in
+`docs/TEST-RESULTS.md` (the code of the 32/32 pass and the image used for the tool-off request) and in D37 — now name
+those twins (`16e63aa`, `32a812b`, `9df4205`), at the same length. `deploy/CURRENT_TAG` keeps the image `aih26:669077a89839`: it is
+the name of the image that is running, not a commit ID. No allow-list was added. The annotated tag `v1.0.5` marks the
+entry on this commit; the deployed site stays `v1.0.2`, because nothing the site serves changed.
+
+**Why:** a commit ID in the documentation must resolve in the repository a reader clones; after the rewrite the old IDs
+no longer do. This also replaces the last sentence of D37's reasoning, which said history was not rewritten.
+
+**Undo:** revert this commit; `git tag -d v1.0.5` locally and `git push origin :refs/tags/v1.0.5`. The rewrite itself is
+undone only from the bundle kept outside the repository before it ran.
