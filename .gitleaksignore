@@ -1,0 +1,5 @@
+# Exact gitleaks fingerprints allowed (D36). Each is a translation key in web/results.json that the
+# generic-api-key rule mistakes for a credential; pushed history is not rewritten. No wildcards.
+3a0910304d4fab3633afb9017651b103015164d5:web/results.json:generic-api-key:531
+eb1d2b807e863536ecc1d21ee970aae16d3d974c:web/results.json:generic-api-key:30
+eb1d2b807e863536ecc1d21ee970aae16d3d974c:web/results.json:generic-api-key:34

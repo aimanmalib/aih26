@@ -574,3 +574,20 @@ the README a judge opens. The tag, the portal text, the README and the live site
 
 **Undo:** `git tag -d v1.0.2` locally and `git push origin :refs/tags/v1.0.2`; restore the `v1.0.1` sentence in
 `docs/SUBMISSION.md`.
+
+## D36 — Three gitleaks findings in history are allowed by exact fingerprint; the entry is tagged `v1.0.3` (19 Dec 2026)
+
+Menindih: D35
+
+**Decision:** `.gitleaksignore` at the root lists the three fingerprints gitleaks' `generic-api-key` rule reports over the
+whole history, each as `commit:path:rule:line` with no wildcard. All three are translation keys in `web/results.json`
+(`proof.cell.365-days`, `proof.col.seconds-p50`, `proof.col.seconds-p95`), not credentials. `tests/test_gitleaks_ignore.py`
+keeps the list to exact fingerprints of that rule on `web/*.json`, checks that each allowed line is a `"key"` entry, and
+runs the full-history scan when gitleaks is installed. The annotated tag `v1.0.3` marks the entry on the commit that adds
+the list; the deployed site stays `v1.0.2`, because nothing the site serves changed.
+
+**Why:** a secret scan over the full history must pass before the repository is opened, and pushed history is not
+rewritten. Allowing the exact findings keeps the rule working for every other line and every later commit.
+
+**Undo:** delete `.gitleaksignore` and the test; `git tag -d v1.0.3` locally and `git push origin :refs/tags/v1.0.3`;
+restore the `v1.0.2` sentence in `docs/SUBMISSION.md`.
