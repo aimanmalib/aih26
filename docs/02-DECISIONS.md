@@ -701,3 +701,19 @@ invoice text to `person.decide`. Prompts, agent tools, `policy.toml` and the sco
 rather than from free text keeps a person's approval from paying an account the checker has never seen.
 
 **Undo:** revert this commit and redeploy; `git tag -d v1.0.13` locally and `git push origin :refs/tags/v1.0.13`.
+
+## D43 — On a phone, one button in the first screen jumps to the invoice box; tag `v1.0.16` (19 Dec 2026)
+
+**Decision:** on an iPhone 13 (390 × 664) the headline and the lede fill the first screen and the invoice box began
+958 px down, so a judge on a phone saw no way to try the product without scrolling past the drawing of the line. A primary
+button, "Check an invoice" / "Semak satu invois" (`hero.go` in `web/i18n/{en,ms}.json`), now sits under the lede and links
+to the form, which carries a small `scroll-margin-top`; one tap brings the examples, the box and "Check invoice" into view
+together. Scrolling is smooth only when the visitor has not asked for reduced motion. The button shows only where the
+form stacks under the hero (≤ 860 px), so a desk screen still has one primary button in view. No blur or
+`backdrop-filter` is added. `tests/test_first_screen.py` checks the iPhone 13 first screen in light and dark mode, the
+tap, the Bahasa Melayu label at 320 px with no sideways scroll, and that the button stays hidden at 1280 px; three of its
+four tests fail on the page before this change.
+
+**Why:** the judge's first look on a phone should end in the product, not in a paragraph.
+
+**Undo:** revert this commit and redeploy; `git tag -d v1.0.16` locally and `git push origin :refs/tags/v1.0.16`.

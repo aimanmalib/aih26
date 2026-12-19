@@ -5,6 +5,7 @@
   "lang.switch": "Bahasa Melayu",
   "hero.title": "Checks before it pays.",
   "hero.lede": "For the accounts-payable lead who clears forty supplier invoices a week alone. Paste one: Vouch finds the supplier, checks the GSTIN and the bank account, and decides to pay, hold or ask a person, showing every step.",
+  "hero.go": "Check an invoice",
   "gate.match": "Supplier",
   "gate.rules": "Rules",
   "gate.person": "Decision",
