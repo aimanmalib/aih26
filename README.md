@@ -30,7 +30,7 @@ The rule the checker enforces, in one line (the numbers are read from [`policy.t
 
 > Pay only if the supplier is in the vendor master ∧ the invoice GSTIN is valid and is the GSTIN on file ∧ the bank account is the account on file (a requested change counts only once a call-back confirms it) ∧ the amount is within the goods received on that supplier's PO (PO prices with GST, plus 2 %, less earlier payments on that PO) ∧ the same invoice was not paid in the last 365 days ∧ the amount is at most ₹5,00,000 (a supplier's first payment at most ₹1,00,000); a failed check holds the invoice with its reason, and an amount over a limit asks a person.
 
-<p align="center"><img src="docs/images/live-run-hold.png" width="640" alt="A real run on the live page: Vouch holds an invoice that asks to be paid to an unverified new bank account, and the verifier confirms the hold"></p>
+<p align="center"><img src="docs/images/live-run-hold.png" width="640" alt="The decision card from a real run on the live page: Hold: bank details changed without a call-back, and the verifier confirmed it"></p>
 
 How one invoice runs (full diagrams, and why there are three roles: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)):
 
@@ -50,7 +50,8 @@ flowchart LR
 
 The judge's path: five steps on the live page, phone or desktop. Each expected value was measured on the live page
 ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md), Live page runs). The video shows other runs of steps 1 and 3, so its
-numbers differ from these; they are recorded under Video takes in the same file.
+numbers differ from these; they are recorded under Video takes in the same file, and the decision card in the first
+picture is one more run (18 tool calls, 40.4 s on desktop), recorded under Picture run.
 
 1. Open <https://vouch.sasateguh.com/>, press **Shree Forgings**, then **Check invoice**. Expected: **Hold**, "bank details
    changed without a call-back"; the verifier confirms it. Measured: 15 tool calls, 39.4 s on desktop, 38.6 s on an iPhone 13.

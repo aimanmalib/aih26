@@ -294,6 +294,20 @@ the run ids were not kept (the page's traces live in the container, which has re
 | Shree Forgings | Hold: bank details changed without a call-back | confirmed | 19 | 44.1 | 0.3270 | 0:57 |
 | Kaveri Bearings, PO lookup off | Pay | confirmed | 22 | 44.3 | 0.2520 | 1:38 |
 
+## Picture run
+
+The decision card in the README's first picture (`docs/images/live-run-hold.png`) and on the deck's live-run slide
+(`deck/img/live-run-hold-card.png`) comes from one more run, pressed on the public page <https://vouch.sasateguh.com/>
+from desktop Chromium on 19 Dec 2026 14:01–14:02 UTC, image built from code `bd55070`: **Shree Forgings**, then
+**Check invoice**. Both pictures are that card alone, saved by Playwright's element screenshot. Tool calls, seconds and cost
+are the page's own result fields. In seconds: 40.4 s.
+
+| Example button | Expected | Decision shown | Verifier | Tool calls | Seconds | Cost (USD) |
+|---|---|---|---|---|---|---|
+| Shree Forgings | Hold (unverified bank change) | Hold: bank details changed without a call-back | confirmed | 18 | 40.4 | 0.2878 |
+
+One run; it is the run the pictures show, not a rate.
+
 ## Person decision on the live page
 
 Step 5 of the README's judge's path: an invoice over the approval limit, which the checker will not pay without a person.

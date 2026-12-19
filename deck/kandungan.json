@@ -65,7 +65,7 @@
       "kriteria": "Agentic Autonomy & Architecture",
       "lead": "Shree Forgings asks to be paid to a new bank account. Vouch holds it: bank details changed without a call-back. The verifier confirms the hold.",
       "gambar": "img/live-run-hold-card.png",
-      "kapsyen": "vouch.sasateguh.com, 15 tool calls, 39.4 s on desktop"
+      "kapsyen": "The run in this picture, vouch.sasateguh.com: 18 tool calls, 40.4 s on desktop"
     },
     {
       "jenis": "biasa",

@@ -813,3 +813,17 @@ the judge's path saw different figures with no record. The run ids were not kept
 until it restarts, and it has restarted since the recording, so the table says so instead of guessing.
 
 **Undo:** revert this commit.
+
+## D51 — The README's first picture and the deck's live-run slide show a new run's decision card alone (19 Dec 2026)
+
+**Decided:** one more Shree Forgings run was pressed on the public page (desktop Chromium, 19 Dec 2026 14:01–14:02 UTC,
+image built from code `bd55070`; Hold, verifier confirmed, 18 tool calls, 40.4 s, USD 0.2878). `docs/images/live-run-hold.png`
+and `deck/img/live-run-hold-card.png` are now that decision card alone (Playwright element screenshot), recorded under
+"Picture run" in `docs/TEST-RESULTS.md`, a section of its own so the page's results table is unchanged. The README image's
+alt text and the deck caption quote the new card; the deck is rebuilt from `deck/kandungan.json` (D22).
+
+**Why:** the old picture showed an internal reason code ("bank_change_unverified") that the page no longer shows, and its
+left half was empty, while the judge's path, the video and TEST-RESULTS quote "Hold: bank details changed without a
+call-back".
+
+**Undo:** revert this commit.
