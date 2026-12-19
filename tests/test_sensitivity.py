@@ -38,7 +38,7 @@ def test_document_states_method(doc: str, cfg: dict[str, Any]) -> None:
     block = sensitivity.MARKERS.search(doc)
     assert block
     text = block.group(0)
-    assert f"{cfg['draws']} uniform draws" in text and f"±{cfg['spread_pct']}%" in text
+    assert f"{cfg['draws']} draws" in text and f"±{cfg['spread_pct']}%" in text
     assert f"seed {cfg['seed']}" in text
 
 

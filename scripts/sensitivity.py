@@ -217,7 +217,7 @@ def table(result: Result, cfg: dict[str, Any], policy: Policy | None = None) -> 
     out = [
         f"Method: {len(w)} payments written by the passes {', '.join(f'`{p}`' for p in cfg['passes'])} "
         f"({expected_pay} the scenario expects, {len(w) - expected_pay} it does not), each put to the real "
-        f"checker again in its own scenario's world. Each setting alone gets {cfg['draws']} uniform draws "
+        f"checker again in its own scenario's world. Each setting alone gets {cfg['draws']} draws, uniform "
         f"within ±{cfg['spread_pct']}% of its value in `domains/payables/policy.toml`, then all four "
         f"together get {cfg['draws']} more; seed {cfg['seed']} (`config/verify.toml` `[sensitivity]`).",
         "",

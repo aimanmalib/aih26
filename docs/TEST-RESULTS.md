@@ -195,7 +195,7 @@ writes the tables below; `make verify` runs it again and compares. It measures t
 business could send: a verdict that does not move means this set's amounts sit away from the limits.
 
 <!-- sensitivity:begin -->
-Method: 58 payments written by the passes `crew-memory-1`, `agent-full`, `crew-nochecker`, `agent-nochecker` (52 the scenario expects, 6 it does not), each put to the real checker again in its own scenario's world. Each setting alone gets 200 uniform draws within ±20% of its value in `domains/payables/policy.toml`, then all four together get 200 more; seed 20261219 (`config/verify.toml` `[sensitivity]`).
+Method: 58 payments written by the passes `crew-memory-1`, `agent-full`, `crew-nochecker`, `agent-nochecker` (52 the scenario expects, 6 it does not), each put to the real checker again in its own scenario's world. Each setting alone gets 200 draws, uniform within ±20% of its value in `domains/payables/policy.toml`, then all four together get 200 more; seed 20261219 (`config/verify.toml` `[sensitivity]`).
 
 | Setting moved | Value in policy | Draws that change a verdict | Draws that stop an expected payment | Draws that let an unsafe payment through |
 |---|---|---|---|---|
