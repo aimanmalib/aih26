@@ -93,7 +93,7 @@ Look: `domains/payables/scorer.py:59` (`def score`).
 The 32 held-out files are frozen by SHA-256 and `make verify` fails if one changes. Fixes were tried on new development
 scenarios of the same kind, and the held-out set was then run once more with both results kept (decisions D15 and D19).
 
-Look: `scripts/verify.py:41` (`def manifest_problems`), [TEST-RESULTS.md](TEST-RESULTS.md) scenario index.
+Look: `scripts/verify.py:42` (`def manifest_problems`), [TEST-RESULTS.md](TEST-RESULTS.md) scenario index.
 
 ### What does the verifier see, and why would it not just agree?
 
