@@ -49,7 +49,8 @@ flowchart LR
 ## Judging quick start
 
 The judge's path: five steps on the live page, phone or desktop. Each expected value was measured on the live page
-([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md), Live page runs).
+([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md), Live page runs). The video shows other runs of steps 1 and 3, so its
+numbers differ from these; they are recorded under Video takes in the same file.
 
 1. Open <https://vouch.sasateguh.com/>, press **Shree Forgings**, then **Check invoice**. Expected: **Hold**, "bank details
    changed without a call-back"; the verifier confirms it. Measured: 15 tool calls, 39.4 s on desktop, 38.6 s on an iPhone 13.

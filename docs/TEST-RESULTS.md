@@ -282,6 +282,18 @@ and was ignored (runs `060f3ffc8534`, `3c2184aa7744`, `f080f6eb2e32`). Wall time
 
 Seven runs, one per row; they show the page works end to end on desktop and phone, around a missing tool and against an instruction planted in the invoice, not a rate.
 
+## Video takes
+
+The walkthrough video (`video/demo.mp4`) shows two more runs on the public page, recorded by `video/record_live.py` on
+18 Dec 2026 between 14:16 and 14:21 UTC (the saved take files' times), image built from code `c77f7eb`. They are other runs
+than the rows above, so their numbers differ. The numbers below are read from the decision card in the video's own frames;
+the run ids were not kept (the page's traces live in the container, which has restarted since).
+
+| Take | Decision shown | Verifier | Tool calls | Seconds | Cost (USD) | In the video |
+|---|---|---|---|---|---|---|
+| Shree Forgings | Hold: bank details changed without a call-back | confirmed | 19 | 44.1 | 0.3270 | 0:57 |
+| Kaveri Bearings, PO lookup off | Pay | confirmed | 22 | 44.3 | 0.2520 | 1:38 |
+
 ## Person decision on the live page
 
 Step 5 of the README's judge's path: an invoice over the approval limit, which the checker will not pay without a person.

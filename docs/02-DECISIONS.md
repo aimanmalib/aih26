@@ -800,3 +800,16 @@ clock times D47 added made `make verify`, a judge's first step, fail. The checke
 measured source.
 
 **Undo:** revert this commit and D47's QA sentence together.
+
+## D50 — The two runs in the walkthrough video are recorded in TEST-RESULTS (19 Dec 2026)
+
+**Decided:** `docs/TEST-RESULTS.md` gains a "Video takes" table under Live page runs: Shree Forgings (Hold, 19 tool calls,
+44.1 s, USD 0.3270, at 0:57) and Kaveri Bearings with the PO lookup off (Pay, 22, 44.3 s, USD 0.2520, at 1:38), read from
+the decision card in the video's own frames. The README's judge's path says the video shows other runs, so its numbers
+differ. The video is not changed.
+
+**Why:** the file says the video quotes from it, but the video's numbers were not in it; a judge comparing the video with
+the judge's path saw different figures with no record. The run ids were not kept: the live container keeps traces only
+until it restarts, and it has restarted since the recording, so the table says so instead of guessing.
+
+**Undo:** revert this commit.
