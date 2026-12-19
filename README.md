@@ -21,6 +21,10 @@ Then it pays, holds or asks a person. Every payment first passes a rule checker 
 re-checks the decision. Design: [docs/DESIGN.md](docs/DESIGN.md). Every design decision and its reason:
 [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
+What we measured: with those rules in code, Vouch paid none of 32 held-out invoices wrongly. With the rules switched off,
+the same agents paid three invoices over the limit (H26, H27, H29), and the verifier did not stop them. Details in
+[Test results](#test-results).
+
 The rule the checker enforces, in one line (the numbers are read from [`policy.toml`](domains/payables/policy.toml), and
 `make verify` fails if this line and the file disagree):
 

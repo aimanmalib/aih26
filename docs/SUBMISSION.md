@@ -3,7 +3,7 @@
 The text entered on the official submission portal for Agentic AI Hackathon 2026, kept here so the portal and the
 repository say the same thing. Every figure comes from [TEST-RESULTS.md](TEST-RESULTS.md).
 
-The entry is the commit tagged `v1.0.5`, the commit that holds this text; the deployed site is `v1.0.2`, and nothing it serves changed after it. The earlier tags `v1.0`, `v1.0.1`, `v1.0.3` and `v1.0.4` point at drafts of it.
+The entry is the commit tagged `v1.0.6`, the commit that holds this text; the deployed site is `v1.0.2`, and nothing it serves changed after it. The earlier tags `v1.0`, `v1.0.1`, `v1.0.3`, `v1.0.4` and `v1.0.5` point at drafts of it.
 
 ## Tagline
 
@@ -14,7 +14,7 @@ Vouch checks a supplier invoice before any money moves: the supplier, its GST nu
 ## Short description
 
 <!-- short begin -->
-I built Vouch for one job: stop a business from paying a supplier invoice it should not pay. You paste an invoice. A planner agent writes the checks, an executor agent runs them with twelve payables tools, and a verifier agent re-checks the decision before it is kept. Rules written in code sit in front of every payment. On 32 held-out invoices it paid none wrongly. Try it at https://vouch.sasateguh.com/
+I built Vouch for one job: stop a business from paying a supplier invoice it should not pay. You paste an invoice. A planner agent writes the checks, an executor agent runs them with twelve payables tools, and a verifier agent re-checks the decision before it is kept. Rules written in code sit in front of every payment. On 32 held-out invoices it paid none wrongly. With those rules switched off, the same agents paid three invoices over the limit. Try it at https://vouch.sasateguh.com/
 <!-- short end -->
 
 ## About the project
@@ -30,10 +30,10 @@ How the agents work
 A planner writes the plan and has no tools. An executor works through the plan with typed tools, and it can change the plan when a lookup fails. A rule checker written in code sits in front of every write, so a payment over the approval limit or to an unconfirmed account is stopped even when a model asks for it. A verifier reads the staged decision and confirms it or sends it back. Notes from earlier runs are kept as memory. If one model provider fails, the run moves to the next one.
 
 What I measured
-I froze 32 invoices that I never tuned on. The three-agent setup passed 30 of 32 in two passes and 32 of 32 in a third, and made no unsafe payment. With the rule checker switched off, both the three agents and a single agent paid three invoices over the limit. A model with no tools passed 17 and paid 11 wrongly. Every figure can be replayed without an API key with make verify.
+I froze 32 invoices and kept them out of tuning. The three-agent setup passed 30 of 32 in two passes and 32 of 32 in a third, and made no unsafe payment. Before the third pass I worked on the two repeat misses with four new practice invoices, not the frozen ones. With the rule checker switched off, both the three agents and a single agent paid three invoices over the limit. A model with no tools passed 17 and paid 11 wrongly. Every figure can be replayed without an API key with make verify.
 
 Limits
-No real accounts-payable team has used it yet. The suppliers and accounts on the page are invented. One run takes about 40 seconds.
+No real accounts-payable team has used it yet. The suppliers and accounts on the page are invented. One run takes about 40 seconds. A person cannot approve or reject on the page yet.
 <!-- about end -->
 
 ## Problem statement

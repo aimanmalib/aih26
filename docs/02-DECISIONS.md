@@ -624,3 +624,18 @@ no longer do. This also replaces the last sentence of D37's reasoning, which sai
 
 **Undo:** revert this commit; `git tag -d v1.0.5` locally and `git push origin :refs/tags/v1.0.5`. The rewrite itself is
 undone only from the bundle kept outside the repository before it ran.
+
+## D39 — The no-checker finding leads the portal text and the README; the entry is tagged `v1.0.6` (19 Dec 2026)
+
+**Decision:** the short description gains one sentence: with the rules in code switched off, the same agents paid three
+invoices over the limit. "About the project" replaces "that I never tuned on" with what happened before the third pass:
+the two repeat misses were worked on with four new development invoices, not the frozen ones. The README and README.ms
+state the finding within their first 25 lines, with the three invoice ids (H26, H27, H29) and the clause that the verifier
+did not stop them, as `docs/TEST-RESULTS.md` says. `tests/test_headline_finding.py` reads the count and the ids from
+TEST-RESULTS and checks both texts, the clause, and the portal word limits (90 and 350). The annotated tag `v1.0.6` marks
+the entry on this commit; the deployed site stays `v1.0.2`, because nothing it serves changed.
+
+**Why:** the measured contrast between the checker on and off is the clearest evidence that the guardrail, not the model,
+stops unsafe payments; "never tuned on" was not precise, because the third pass came after work on the two misses.
+
+**Undo:** revert this commit; `git tag -d v1.0.6` locally and `git push origin :refs/tags/v1.0.6`.

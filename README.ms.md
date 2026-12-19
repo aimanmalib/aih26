@@ -11,6 +11,10 @@ Vouch mengumpul bukti bagi satu invois pembekal: pesanan belian, terimaan barang
 Kemudian ia membayar, menahan atau meminta keputusan seseorang. Setiap bayaran melalui penyemak peraturan yang ditulis dalam kod
 dahulu, dan ejen pengesah yang berasingan menyemak semula keputusan itu.
 
+Apa yang diukur: dengan peraturan itu dalam kod, Vouch tidak tersalah bayar satu pun daripada 32 invois set tertahan yang dibekukan. Bila
+peraturan itu dimatikan, ejen yang sama membayar tiga invois melebihi had (H26, H27, H29), dan pengesah tidak menahannya.
+Butiran dalam [docs/TEST-RESULTS.md](docs/TEST-RESULTS.md) (Inggeris).
+
 Peraturan yang dikuatkuasakan penyemak, dalam satu baris (nombor dibaca dari [`policy.toml`](domains/payables/policy.toml), dan
 `make verify` gagal jika baris ini dan fail itu berbeza):
 
