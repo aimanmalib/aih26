@@ -520,3 +520,18 @@ flagged id no longer appears anywhere in the tree.
 
 **Undo:** rename `msg` back to `key` in the script, `web/page.js` and `tests/test_page_results.py`, drop the test, and
 rename `proof.word.*` back to `proof.cell.*`.
+
+## D32 — The portal text lives in the repository, tested against the code (19 Dec 2026)
+
+**Decision:** the text entered on the submission portal (tagline, short and long description, problem statement,
+architecture, setup, video description, how to test) is kept in `docs/SUBMISSION.md`, one marked field per portal box.
+`tests/test_submission_text.py` checks that the tool count matches the payables registry, the number of measured passes
+matches the score card, every "N of M" score is in `docs/TEST-RESULTS.md`, and the quoted checkbox label is the page's
+own text.
+
+**Why:** the first draft of this text was written before the third crew pass and the policy-numbers tool, and said
+"eleven tools", "nine passes" and "30 of 32 twice". A judge who reads the portal and then the repository should find
+the same facts, and a later change to the code or the score card should turn a test red rather than leave the portal
+text stale.
+
+**Undo:** delete `docs/SUBMISSION.md` and the test; the portal fields keep whatever was pasted.
