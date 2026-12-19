@@ -193,6 +193,12 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 .more { display: inline-block; margin-top: calc(var(--u) * 3); color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
 .secondary { display: inline-block; margin-top: calc(var(--u) * 2); font: 700 17px/1 var(--display); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; padding: 14px 22px; text-decoration: none; }
 .secondary:hover { background: var(--signal-soft); }
+/* The poster is a real frame of the recorded run; one ink frame, no second shadow, the play mark in signal. */
+.video-poster { position: relative; display: block; max-width: 960px; margin-top: calc(var(--u) * 3); border: 2px solid var(--ink); border-radius: 2px; overflow: hidden; background: var(--surface); }
+.video-poster img { display: block; width: 100%; height: auto; }
+.video-play { position: absolute; left: calc(var(--u) * 2); top: calc(var(--u) * 2); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 2px; background: var(--signal); color: #fff; transition: transform 0.2s var(--ease); }
+.video-poster:hover .video-play { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .video-play { transition: none; } }
 
 /* FAQ: native disclosure; a drawn plus that turns into a minus when open. */
 .faq { margin-top: calc(var(--u) * 3); border-top: 1.5px solid var(--ink); max-width: 860px; }

@@ -43,7 +43,7 @@ function renderPage() {
   page.renderProof($("proof-tables"), t, has);
   page.renderFaq($("faq"), t, has);
   page.renderUnitCost($("unit-cost"), t, lang);
-  page.renderVideo($("video"), $("video-link"), meta.video_url);
+  page.renderVideo($("video"), [$("video-link"), $("video-poster")], meta.video_url);
 }
 
 function updateCount() {

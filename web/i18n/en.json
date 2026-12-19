@@ -124,6 +124,7 @@
   "proof.note.live-page-runs": "Four runs, one per row; they show the page works end to end on desktop and phone and around a missing tool, not a rate.",
   "video.title": "See a full run",
   "video.watch": "Watch the demo video",
+  "video.lede": "A real run of the Shree Forgings invoice on this site, a second run with the purchase-order lookup switched off, then the measured results.",
   "faq.title": "Questions and limits",
   "faq.1.q": "Does it pay anyone?",
   "faq.1.a": "No. Every run starts from the same invented records: suppliers, purchase orders, goods receipts and bank accounts made up for the demo. A decision changes only that run's copy, and nothing leaves the page.",

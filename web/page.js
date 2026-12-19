@@ -118,9 +118,9 @@ export async function showShotsHost(node, version) {
   if (url) node.textContent = new URL(url).host;
 }
 
-export function renderVideo(section, link, url) {
+export function renderVideo(section, links, url) {
   section.hidden = !url;
-  if (url) link.href = url;
+  if (url) for (const link of links) link.href = url;
 }
 
 // FAQ entries are the i18n keys faq.1.q / faq.1.a, faq.2.q / faq.2.a, ... in order.

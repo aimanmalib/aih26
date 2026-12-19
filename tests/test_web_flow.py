@@ -111,6 +111,7 @@ def check_page_sections(page: Any) -> None:
     if video_url:
         assert page.locator("#video").is_visible()
         assert page.locator("#video-link").get_attribute("href") == video_url
+        assert page.locator("#video-poster").get_attribute("href") == video_url
     else:
         assert page.locator("#video").is_hidden()
     assert no_sideways_scroll(page)
