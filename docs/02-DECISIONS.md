@@ -683,3 +683,21 @@ exists to ask a person can be lifted. There are no sign-ins on the demo: whoever
 README says so).
 
 **Undo:** revert this commit and redeploy; `git tag -d v1.0.12` locally and `git push origin :refs/tags/v1.0.12`.
+
+## D42 — An approval builds the payment from the agents' lookups when none was staged; tag `v1.0.13` (19 Dec 2026)
+
+**Decision:** the first live run of the "Over the approval limit" example after D41 was deployed (run `2d95cc3c0274`,
+19 Dec 2026) showed that the agents, as the prompt tells them, call `request_approval` over the limit without first
+trying `schedule_payment`, so there was no staged payment and Approve held the invoice with nothing paid. Approve now falls
+back to a payment built from the run's own trace: the PO number from the last `get_purchase_order` for that vendor, the
+GSTIN from the last `validate_gstin`, the amount from the last `search_invoices`, and the bank account printed on the
+invoice, taken only when it is an account the vendor master knows (the one on file or a requested change, the change
+first). That payment goes through `build_checker` with the same `approver` as before, so only `approval_limits` is lifted:
+an unverified bank change, a GSTIN that is not on file, a duplicate or a three-way mismatch still holds it. A missing
+lookup, or an invoice that prints no known account, still means held and nothing paid. `RunStore.decide` passes the run's
+invoice text to `person.decide`. Prompts, agent tools, `policy.toml` and the score-card logs are unchanged.
+
+**Why:** a page whose Approve button can never pay is a closed loop in name only. Taking the account from the vendor master
+rather than from free text keeps a person's approval from paying an account the checker has never seen.
+
+**Undo:** revert this commit and redeploy; `git tag -d v1.0.13` locally and `git push origin :refs/tags/v1.0.13`.

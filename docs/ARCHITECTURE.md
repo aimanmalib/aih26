@@ -55,8 +55,9 @@ flowchart TD
 - **Person.** A rejection after the last revision (`max_revisions` in [`config/agent.toml`](../config/agent.toml)), or an
   executor cut off by a limit, undoes the decision and queues it for a person. Nothing unchecked stays in the records.
   On the page, a run that ends with an invoice for a person shows **A person decides** with Approve and Reject
-  (`POST /api/runs/<id>/decision`, accepted once). Approve re-runs the checker on the payment the executor staged, with the
-  approval given through the checker's `approver` hook; only the approval-limit rule can be lifted, so an unverified bank
+  (`POST /api/runs/<id>/decision`, accepted once). Approve re-runs the checker on the payment the executor staged, or, when the
+  agents asked without staging one, on a payment built from their own lookups (PO, GSTIN, amount) and the bank account
+  printed on the invoice, with the approval given through the checker's `approver` hook; only the approval-limit rule can be lifted, so an unverified bank
   account or any other block still holds the invoice. Reject holds it with the person's reason. Both answers add a `person`
   step to the trace, a memory note and one line in `state/approvals.jsonl`.
 

@@ -200,7 +200,7 @@ class RunStore:
                 raise NotAwaiting()
             rec.awaiting_person = False
             rec.person = {"decision": decision, "status": "deciding"}
-        out = person.decide(rec.world, rec.steps, decision, reason)
+        out = person.decide(rec.world, rec.steps, decision, reason, task=rec.task)
         first = len(rec.steps)
         rec.steps.append(
             {

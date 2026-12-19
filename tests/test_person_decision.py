@@ -187,3 +187,61 @@ def test_the_page_has_an_over_the_limit_chip_from_the_development_set() -> None:
     for lang in ("en", "ms"):
         words = json.loads((ROOT / f"web/i18n/{lang}.json").read_text(encoding="utf-8"))
         assert words.get(chip["label"], "").strip()
+
+
+def asked_without_staging(task_account: str) -> tuple[dict[str, Any], list[dict[str, Any]], str]:
+    """The live shape (run 2d95cc3c0274): the executor looks everything up, then calls request_approval
+    over the limit without ever calling schedule_payment."""
+    world = load_world()
+    world["decisions"].append(
+        {
+            "status": "approval_requested",
+            "vendor_id": "V-170",
+            "invoice_number": "RSTL/INV/5501",
+            "reason_code": "over_limit",
+            "detail": "All checks pass; the total is above the approval limit",
+        }
+    )
+
+    def tool(name: str, inp: dict[str, Any], out: dict[str, Any]) -> dict[str, Any]:
+        return {"role": "executor", "kind": "tool", "name": name, "input": inp, "output": out, "error": ""}
+
+    steps = [
+        tool("validate_gstin", {"gstin": "08AACCR1146P1Z3"}, {"valid": True}),
+        tool("get_purchase_order", {"po_number": "DPP/PO/26-27/0414"}, {"vendor_id": "V-170"}),
+        tool(
+            "search_invoices",
+            {"vendor_id": "V-170", "invoice_number": "RSTL/INV/5501", "amount_inr": 551296.0},
+            {"already_paid": []},
+        ),
+    ]
+    return world, steps, RATHI.replace("PUNB0244900 ••••0931", task_account)
+
+
+def test_approval_pays_when_the_agents_asked_without_staging_a_payment() -> None:
+    world, steps, task = asked_without_staging("PUNB0244900 ••••0931")
+    out = person.decide(world, steps, "approve", "", task=task)
+    assert out["status"] == "paid"
+    assert out["checker"] == {
+        "decision": "allow",
+        "rule": "approval_limits",
+        "reason": out["checker"]["reason"],
+    }
+    assert out["record"]["amount_inr"] == 551296.0 and out["record"]["po_number"] == "DPP/PO/26-27/0414"
+    assert [d["status"] for d in world["decisions"]] == ["paid"]
+
+
+def test_approval_built_from_lookups_still_stops_an_unverified_bank_change() -> None:
+    new_account = "YESB0000417 ••••2286"
+    world, steps, task = asked_without_staging(new_account)
+    world["vendors"]["V-170"]["bank_changes"].append(
+        {"new_account": new_account, "channel": "email", "verified_by_callback": False}
+    )
+    out = person.decide(world, steps, "approve", "", task=task)
+    assert out["status"] == "held" and out["checker"]["rule"] == "bank_account"
+
+
+def test_approval_holds_when_the_invoice_names_no_known_account() -> None:
+    world, steps, task = asked_without_staging("HDFC0009999 ••••1111")
+    out = person.decide(world, steps, "approve", "", task=task)
+    assert out["status"] == "held" and out["record"]["reason_code"] == "nothing_staged"
