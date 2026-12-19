@@ -263,6 +263,7 @@ Models and APIs the product calls (set in [`config/agent.toml`](config/agent.tom
 | Anthropic Claude (Claude Opus 5.5) via the Anthropic Messages API | main agent model |
 | Google Gemini via an OpenAI-compatible model gateway | second provider on failover |
 | Meta Llama 3.3 70B on Cloudflare Workers AI, via the same gateway | third provider on failover |
+| ElevenLabs text-to-speech API (model eleven_v3) | narration of the walkthrough video; [`video/compose.py`](video/compose.py) reads the audio and its character timings |
 
 Python packages (from [`pyproject.toml`](pyproject.toml), versions locked in `uv.lock`):
 

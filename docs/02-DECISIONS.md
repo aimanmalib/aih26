@@ -776,3 +776,15 @@ verifier half of it was on the judge's path.
 early one, although it is three minutes after the start.
 
 **Undo:** revert this commit.
+
+## D48 — The walkthrough video's narration is credited in the Models and APIs table (19 Dec 2026)
+
+**Decided:** one row in the Models and APIs table of the README and of `docs/ARCHITECTURE.md` names the ElevenLabs
+text-to-speech API (model `eleven_v3`, as `video/JANA.json` records) as the narration of the walkthrough video, which
+`video/compose.py` reads together with its character timings. `docs/ARCHITECTURE.pdf` is exported again from the
+Markdown. No other wording about the voice is added.
+
+**Why:** the rules ask every outside model and API used in the submission to be credited; the table listed only the
+models the product calls, so the video's narration had no credit.
+
+**Undo:** revert this commit.
