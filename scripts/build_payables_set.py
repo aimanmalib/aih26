@@ -16,7 +16,7 @@ from typing import Any
 
 from domains.payables.gstin import check_character
 from domains.payables.scorer import SPLIT_DIRS, scenario_files
-from scripts.payables_scenarios import S
+from scripts.payables_scenarios import PAGE_EXAMPLES, S
 
 ROOT = Path(__file__).resolve().parent.parent
 PAY = ROOT / "domains" / "payables"
@@ -441,6 +441,7 @@ def build() -> None:
         )
         if sc.get("example"):
             examples.append({"id": sc["slug"], "vendor": sc["example"], "text": body["invoice"]})
+    examples.extend(PAGE_EXAMPLES)
     (data / "examples.json").write_text(
         json.dumps(examples, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )

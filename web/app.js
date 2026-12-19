@@ -29,6 +29,7 @@ async function loadLang(code) {
   });
   document.title = t("meta.title");
   renderPage();
+  renderExamples();
   updateCount();
   renderSteps();
   refreshResultLabels();
@@ -57,7 +58,7 @@ function renderExamples() {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
-      b.textContent = ex.vendor;
+      b.textContent = ex.label ? t(ex.label) : ex.vendor;
       b.addEventListener("click", () => {
         $("input").value = ex.text;
         updateCount();
@@ -360,7 +361,6 @@ async function init() {
   await page.loadResults(VERSION);
   page.showShotsHost($("address"), VERSION);
   await loadLang(lang);
-  renderExamples();
   $("input").addEventListener("input", updateCount);
   $("form").addEventListener("submit", run);
   $("lang").addEventListener("click", () => loadLang(lang === "en" ? "ms" : "en"));

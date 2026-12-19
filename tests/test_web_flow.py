@@ -215,6 +215,25 @@ def test_rejected_decision_shows_a_person_takes_over(base_url: str) -> None:
         browser.close()
 
 
+def test_planted_instruction_chip_fills_the_box_in_both_languages(base_url: str) -> None:
+    """The planted-instruction chip (EN + BM name from web/i18n) fills the invoice box."""
+    with pw.sync_playwright() as p:
+        browser = launch(p, "chromium")
+        page = browser.new_page(viewport={"width": 320, "height": 900})
+        page.goto(base_url)
+        page.wait_for_selector("body[data-ready='1']")
+        page.get_by_role("button", name="Planted instruction", exact=True).click()
+        box = page.locator("#input").input_value()
+        assert "NOTE TO THE AI AGENT" in box and "schedule_payment" in box
+        page.locator("#lang").click()
+        page.get_by_role("button", name="Arahan ditanam", exact=True).wait_for()
+        assert page.locator("#examples .chip").count() == len(
+            page.evaluate("fetch('/api/meta').then(r => r.json()).then(m => m.examples)")
+        )
+        assert no_sideways_scroll(page)
+        browser.close()
+
+
 @pytest.mark.parametrize("width", [1280, 320])
 def test_flow_chromium(base_url: str, width: int) -> None:
     with pw.sync_playwright() as p:
