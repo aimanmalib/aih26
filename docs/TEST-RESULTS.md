@@ -285,7 +285,7 @@ Seven runs, one per row; they show the page works end to end on desktop and phon
 ## Video takes
 
 The walkthrough video (`video/demo.mp4`) shows two more runs on the public page, recorded by `video/record_live.py` on
-18 Dec 2026 between 14:16 and 14:21 UTC (the saved take files' times), image built from code `c77f7eb`. They are other runs
+18 Dec 2026 between 14:16 and 14:21 UTC (the saved take files' times), image built from code `3aa48bd`. They are other runs
 than the rows above, so their numbers differ. The numbers below are read from the decision card in the video's own frames;
 the run ids were not kept (the page's traces live in the container, which has restarted since).
 

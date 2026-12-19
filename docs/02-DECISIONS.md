@@ -849,3 +849,13 @@ click raced the fetch. GitHub CI failed on exactly this assertion ("Check an inv
 `dbcadf7` and `7f941fe` while the same test passed on other commits and locally.
 
 **Undo:** revert this commit.
+
+## D54 — The video takes name the rewritten commit their image was built from (20 Dec 2026)
+
+**Decided:** `docs/TEST-RESULTS.md` § Video takes names the image's code as `3aa48bd`, the rewritten twin of the commit it
+quoted before (same subject, same tree). The takes, their numbers and the video are unchanged.
+
+**Why:** D38 moved every commit ID in the text to its twin after the history rewrite, but this section was written later
+from a note made before the rewrite, so it named an ID that is no longer in the history.
+
+**Undo:** revert this commit.
