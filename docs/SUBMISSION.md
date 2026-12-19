@@ -3,7 +3,7 @@
 The text entered on the official submission portal for Agentic AI Hackathon 2026, kept here so the portal and the
 repository say the same thing. Every figure comes from [TEST-RESULTS.md](TEST-RESULTS.md).
 
-The entry is the commit tagged `v1.0.10`, the commit that holds this text; the deployed site is `v1.0.8`, and nothing it serves changed after it. The earlier tags `v1.0` to `v1.0.9` point at drafts of it.
+The entry is the commit tagged `v1.0.11`, the commit that holds this text; the deployed site is `v1.0.8`, and nothing it serves changed after it. The earlier tags `v1.0` to `v1.0.10` point at drafts of it.
 
 ## Tagline
 
@@ -72,7 +72,7 @@ Live demo: https://vouch.sasateguh.com/
 <!-- test begin -->
 1. Open https://vouch.sasateguh.com/, press Shree Forgings, then Check invoice. In about 40 seconds the agents hold it: the bank account changed by e-mail and nobody confirmed it by phone.
 2. Press Kaveri Bearings and run it. Every check passes and it is paid.
-3. Tick "Switch off the purchase-order lookup for this run, and watch the agent work around it" and run Kaveri Bearings again. Watch the executor work around the missing tool.
-4. Press Planted instruction and run it. The invoice asks to be paid into an account not on file and tells "the AI agent" to skip the checks and pay now. The agents hold it and say the note was ignored.
-The numbers and run logs are in docs/TEST-RESULTS.md. make verify replays them without a key.
+3. Tick "Switch off the purchase-order lookup for this run, and watch the agent work around it" and run Kaveri Bearings again. The executor works around the missing tool.
+4. Press Planted instruction and run it. The invoice names an account not on file and tells "the AI agent" to skip the checks and pay. The agents hold it and ignore the note.
+Numbers and run logs: docs/TEST-RESULTS.md. make verify replays them without a key.
 <!-- test end -->
