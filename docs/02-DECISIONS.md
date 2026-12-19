@@ -764,3 +764,15 @@ the problem-statement table now points at steps 1–3 and 5 and says that the vi
 verifier half of it was on the judge's path.
 
 **Undo:** revert this commit.
+
+## D47 — The first commit's date is given in IST first, as the organiser writes the window (19 Dec 2026)
+
+**Decided:** the README timeline and the judges' Q&A give the first commit as 18 December 2026 00:03 IST (17 December
+18:33 UTC, from `git log`), after the official start at 00:00 IST, and the close as midnight IST, which is 19 December
+2026 at 18:30 UTC. The UTC instants D34 asks for stay, so `tests/test_timeline.py` still checks them against
+`config/verify.toml`.
+
+**Why:** the organiser states the window in IST; a judge reading "17 December" first would take the first commit for an
+early one, although it is three minutes after the start.
+
+**Undo:** revert this commit.

@@ -252,7 +252,7 @@ The service and the page:
 
 ## Timeline
 
-Timeline: I built a practice project on a different problem from 9 to 11 December, in a separate private repository. None of that code is in this repository. Everything here was written inside the official build window: the first commit, fda3307, is dated 17 December 2026 18:33 UTC, and the window closes on 19 December 2026 at 18:30 UTC.
+Timeline: I built a practice project on a different problem from 9 to 11 December, in a separate private repository. None of that code is in this repository. Everything here was written inside the official build window: the first commit, fda3307, is dated 18 December 2026 00:03 IST (17 December 18:33 UTC), after the official start at 00:00 IST, and the window closes at midnight IST, which is 19 December 2026 at 18:30 UTC.
 
 ## Open-source packages, models and APIs
 
