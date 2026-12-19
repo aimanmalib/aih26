@@ -788,3 +788,15 @@ Markdown. No other wording about the voice is added.
 models the product calls, so the video's narration had no credit.
 
 **Undo:** revert this commit.
+
+## D49 — The judges' Q&A states the build window in dates that `make verify` can source (19 Dec 2026)
+
+**Decided:** the "Which parts did you write" answer in `docs/QA-JUDGES.md` names the first commit's day and the close
+instant (19 December 2026, 18:30 UTC) and points to the README Timeline for the IST times, instead of quoting clock
+times. D47's IST-first wording stays in the README Timeline.
+
+**Why:** D47 put clock times into that answer, and `scripts/verify.py` checks every figure in the Questions and answers
+against `docs/TEST-RESULTS.md`, so `make verify`, a judge's first step, failed on them. The close instant is still
+stated, as `tests/test_timeline.py` requires.
+
+**Undo:** revert this commit.
