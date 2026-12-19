@@ -505,3 +505,14 @@ hidden. Holds the agent made on its own (tax mismatch, short receipt) are not ch
 **Undo:** delete the script, its test, the `[sensitivity]` block, check 7 in `scripts/verify.py`, the section in
 `docs/TEST-RESULTS.md`, its entry in `config/server.toml` `[page] results_sections` and its `proof.*` i18n keys.
 
+
+## D31 — The page's table cells carry their i18n id in `msg`, not `key` (19 Dec 2026)
+
+**Decision:** `scripts/page_results.py` writes each word cell, column head and caption of `web/results.json` as
+`{"text", "msg"}`; `web/page.js` translates `c.msg`. A test asserts the published JSON has no field named `key`.
+
+**Why:** a secret scanner read the generated id of a "365 days" cell, sitting after `"key":`, as a generic API key.
+No credential was involved, but a repo that will be opened must scan clean without an allowlist, and every future
+table cell would carry the same risk. Renaming the field removes the pattern for all generated ids at once.
+
+**Undo:** rename `msg` back to `key` in the script, `web/page.js` and `tests/test_page_results.py`, and drop the test.

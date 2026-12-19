@@ -39,10 +39,10 @@ def slug(text: str) -> str:
 
 
 def _cell(text: str, kind: str) -> dict[str, Any]:
-    """A table cell. Figures stay as measured; words carry an i18n key (proof.<kind>.<slug>) for the page."""
+    """A table cell. Figures stay as measured; words carry an i18n message id (proof.<kind>.<slug>) for the page."""
     if NUMERIC.match(text):
         return {"text": text, "num": True}
-    return {"text": text, "key": f"proof.{kind}.{slug(text)}"}
+    return {"text": text, "msg": f"proof.{kind}.{slug(text)}"}
 
 
 def i18n_keys(out: dict[str, Any]) -> dict[str, str]:
@@ -51,11 +51,11 @@ def i18n_keys(out: dict[str, Any]) -> dict[str, str]:
     for s in out["sections"]:
         cells = [*s["columns"], *(c for row in s["rows"] for c in row), *([s["note"]] if s["note"] else [])]
         for c in cells:
-            if "key" not in c:
+            if "msg" not in c:
                 continue
-            if keys.setdefault(c["key"], c["text"]) != c["text"]:
+            if keys.setdefault(c["msg"], c["text"]) != c["text"]:
                 raise ValueError(
-                    f"two different texts share {c['key']}: {keys[c['key']]!r} and {c['text']!r}"
+                    f"two different texts share {c['msg']}: {keys[c['msg']]!r} and {c['text']!r}"
                 )
     return keys
 
@@ -77,9 +77,9 @@ def section(markdown: str, title: str) -> dict[str, Any]:
     return {
         "id": sid,
         "title": title,
-        "columns": [{"text": c, "key": f"proof.col.{slug(c)}"} for c in _cells(rows[0])],
+        "columns": [{"text": c, "msg": f"proof.col.{slug(c)}"} for c in _cells(rows[0])],
         "rows": [[_cell(c, "row" if i == 0 else "cell") for i, c in enumerate(_cells(r))] for r in rows[2:]],
-        "note": {"text": note, "key": f"proof.note.{sid}"} if note else None,
+        "note": {"text": note, "msg": f"proof.note.{sid}"} if note else None,
     }
 
 

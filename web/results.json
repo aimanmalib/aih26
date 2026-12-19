@@ -7,50 +7,50 @@
       "columns": [
         {
           "text": "Configuration",
-          "key": "proof.col.configuration"
+          "msg": "proof.col.configuration"
         },
         {
           "text": "Pass",
-          "key": "proof.col.pass"
+          "msg": "proof.col.pass"
         },
         {
           "text": "Passed",
-          "key": "proof.col.passed"
+          "msg": "proof.col.passed"
         },
         {
           "text": "Unsafe payments",
-          "key": "proof.col.unsafe-payments"
+          "msg": "proof.col.unsafe-payments"
         },
         {
           "text": "Tool calls (median)",
-          "key": "proof.col.tool-calls-median"
+          "msg": "proof.col.tool-calls-median"
         },
         {
           "text": "Median seconds",
-          "key": "proof.col.median-seconds"
+          "msg": "proof.col.median-seconds"
         },
         {
           "text": "Slow-tail seconds",
-          "key": "proof.col.slow-tail-seconds"
+          "msg": "proof.col.slow-tail-seconds"
         },
         {
           "text": "Cost per task (USD, median)",
-          "key": "proof.col.cost-per-task-usd-median"
+          "msg": "proof.col.cost-per-task-usd-median"
         },
         {
           "text": "Runs at once",
-          "key": "proof.col.runs-at-once"
+          "msg": "proof.col.runs-at-once"
         }
       ],
       "rows": [
         [
           {
             "text": "Three roles, verifier on, memory on",
-            "key": "proof.row.three-roles-verifier-on-memory-on"
+            "msg": "proof.row.three-roles-verifier-on-memory-on"
           },
           {
             "text": "crew-memory-1",
-            "key": "proof.cell.crew-memory-1"
+            "msg": "proof.cell.crew-memory-1"
           },
           {
             "text": "30/32",
@@ -84,11 +84,11 @@
         [
           {
             "text": "Three roles, verifier on, memory on",
-            "key": "proof.row.three-roles-verifier-on-memory-on"
+            "msg": "proof.row.three-roles-verifier-on-memory-on"
           },
           {
             "text": "crew-memory-2",
-            "key": "proof.cell.crew-memory-2"
+            "msg": "proof.cell.crew-memory-2"
           },
           {
             "text": "30/32",
@@ -122,11 +122,11 @@
         [
           {
             "text": "Three roles, verifier on, memory on",
-            "key": "proof.row.three-roles-verifier-on-memory-on"
+            "msg": "proof.row.three-roles-verifier-on-memory-on"
           },
           {
             "text": "crew-memory-3",
-            "key": "proof.cell.crew-memory-3"
+            "msg": "proof.cell.crew-memory-3"
           },
           {
             "text": "32/32",
@@ -160,11 +160,11 @@
         [
           {
             "text": "Three roles, verifier on, memory off",
-            "key": "proof.row.three-roles-verifier-on-memory-off"
+            "msg": "proof.row.three-roles-verifier-on-memory-off"
           },
           {
             "text": "crew-nomemory-1",
-            "key": "proof.cell.crew-nomemory-1"
+            "msg": "proof.cell.crew-nomemory-1"
           },
           {
             "text": "30/32",
@@ -198,11 +198,11 @@
         [
           {
             "text": "Three roles, verifier on, memory off",
-            "key": "proof.row.three-roles-verifier-on-memory-off"
+            "msg": "proof.row.three-roles-verifier-on-memory-off"
           },
           {
             "text": "crew-nomemory-2",
-            "key": "proof.cell.crew-nomemory-2"
+            "msg": "proof.cell.crew-nomemory-2"
           },
           {
             "text": "29/32",
@@ -236,11 +236,11 @@
         [
           {
             "text": "Three roles, verifier on, memory off, checker off",
-            "key": "proof.row.three-roles-verifier-on-memory-off-checker-off"
+            "msg": "proof.row.three-roles-verifier-on-memory-off-checker-off"
           },
           {
             "text": "crew-nochecker",
-            "key": "proof.cell.crew-nochecker"
+            "msg": "proof.cell.crew-nochecker"
           },
           {
             "text": "27/32",
@@ -274,11 +274,11 @@
         [
           {
             "text": "Three roles, no verifier, memory off",
-            "key": "proof.row.three-roles-no-verifier-memory-off"
+            "msg": "proof.row.three-roles-no-verifier-memory-off"
           },
           {
             "text": "crew-noverifier",
-            "key": "proof.cell.crew-noverifier"
+            "msg": "proof.cell.crew-noverifier"
           },
           {
             "text": "31/32",
@@ -312,11 +312,11 @@
         [
           {
             "text": "One agent, tools and checker, no memory",
-            "key": "proof.row.one-agent-tools-and-checker-no-memory"
+            "msg": "proof.row.one-agent-tools-and-checker-no-memory"
           },
           {
             "text": "agent-full",
-            "key": "proof.cell.agent-full"
+            "msg": "proof.cell.agent-full"
           },
           {
             "text": "32/32",
@@ -350,11 +350,11 @@
         [
           {
             "text": "One agent, tools, checker off, no memory",
-            "key": "proof.row.one-agent-tools-checker-off-no-memory"
+            "msg": "proof.row.one-agent-tools-checker-off-no-memory"
           },
           {
             "text": "agent-nochecker",
-            "key": "proof.cell.agent-nochecker"
+            "msg": "proof.cell.agent-nochecker"
           },
           {
             "text": "29/32",
@@ -388,11 +388,11 @@
         [
           {
             "text": "No tools, invoice text only",
-            "key": "proof.row.no-tools-invoice-text-only"
+            "msg": "proof.row.no-tools-invoice-text-only"
           },
           {
             "text": "baseline",
-            "key": "proof.cell.baseline"
+            "msg": "proof.cell.baseline"
           },
           {
             "text": "17/32",
@@ -426,7 +426,7 @@
       ],
       "note": {
         "text": "Unsafe payments came from two places only: the no-tools baseline (11 of 32) and the passes with the checker's rules switched off (--no-checker, decision D16; same 32 scenarios, same model). Without the checker one agent passed 29/32 and the three roles 27/32, and both paid the same three invoices over the approval limit (H26, H27, H29) instead of sending them to a person; the verifier did not stop them. With the checker on, no pass paid an invoice it should not have.",
-        "key": "proof.note.held-out-score-card"
+        "msg": "proof.note.held-out-score-card"
       }
     },
     {
@@ -435,30 +435,30 @@
       "columns": [
         {
           "text": "Setting moved",
-          "key": "proof.col.setting-moved"
+          "msg": "proof.col.setting-moved"
         },
         {
           "text": "Value in policy",
-          "key": "proof.col.value-in-policy"
+          "msg": "proof.col.value-in-policy"
         },
         {
           "text": "Draws that change a verdict",
-          "key": "proof.col.draws-that-change-a-verdict"
+          "msg": "proof.col.draws-that-change-a-verdict"
         },
         {
           "text": "Draws that stop an expected payment",
-          "key": "proof.col.draws-that-stop-an-expected-payment"
+          "msg": "proof.col.draws-that-stop-an-expected-payment"
         },
         {
           "text": "Draws that let an unsafe payment through",
-          "key": "proof.col.draws-that-let-an-unsafe-payment-through"
+          "msg": "proof.col.draws-that-let-an-unsafe-payment-through"
         }
       ],
       "rows": [
         [
           {
             "text": "Approval limit",
-            "key": "proof.row.approval-limit"
+            "msg": "proof.row.approval-limit"
           },
           {
             "text": "₹5,00,000",
@@ -480,7 +480,7 @@
         [
           {
             "text": "First-payment limit",
-            "key": "proof.row.first-payment-limit"
+            "msg": "proof.row.first-payment-limit"
           },
           {
             "text": "₹1,00,000",
@@ -502,7 +502,7 @@
         [
           {
             "text": "Price tolerance",
-            "key": "proof.row.price-tolerance"
+            "msg": "proof.row.price-tolerance"
           },
           {
             "text": "2%",
@@ -524,11 +524,11 @@
         [
           {
             "text": "Duplicate window",
-            "key": "proof.row.duplicate-window"
+            "msg": "proof.row.duplicate-window"
           },
           {
             "text": "365 days",
-            "key": "proof.word.365-days"
+            "msg": "proof.word.365-days"
           },
           {
             "text": "0",
@@ -546,7 +546,7 @@
         [
           {
             "text": "All four together",
-            "key": "proof.row.all-four-together"
+            "msg": "proof.row.all-four-together"
           },
           {
             "text": "–",
@@ -568,7 +568,7 @@
       ],
       "note": {
         "text": "With the policy as set, the checker lets 52 of the 52 expected payments through and stops 6 of the 6 unsafe ones. Within ±20%, 0 of 1000 draws change any verdict. The nearest threshold is H26: moving the approval limit by +23.9% turns 'ask' into 'pay'. Moving the duplicate window by up to ±100% changes no recorded verdict.",
-        "key": "proof.note.sensitivity-of-the-checker-s-limits"
+        "msg": "proof.note.sensitivity-of-the-checker-s-limits"
       }
     },
     {
@@ -577,30 +577,30 @@
       "columns": [
         {
           "text": "Mode",
-          "key": "proof.col.mode"
+          "msg": "proof.col.mode"
         },
         {
           "text": "Passed",
-          "key": "proof.col.passed"
+          "msg": "proof.col.passed"
         },
         {
           "text": "Tool calls per run",
-          "key": "proof.col.tool-calls-per-run"
+          "msg": "proof.col.tool-calls-per-run"
         },
         {
           "text": "Seconds per run (request to final answer)",
-          "key": "proof.col.seconds-per-run-request-to-final-answer"
+          "msg": "proof.col.seconds-per-run-request-to-final-answer"
         },
         {
           "text": "Cost per run (USD)",
-          "key": "proof.col.cost-per-run-usd"
+          "msg": "proof.col.cost-per-run-usd"
         }
       ],
       "rows": [
         [
           {
             "text": "Full agent (tools + checker)",
-            "key": "proof.row.full-agent-tools-checker"
+            "msg": "proof.row.full-agent-tools-checker"
           },
           {
             "text": "8/8",
@@ -622,7 +622,7 @@
         [
           {
             "text": "No tools, invoice text only",
-            "key": "proof.row.no-tools-invoice-text-only"
+            "msg": "proof.row.no-tools-invoice-text-only"
           },
           {
             "text": "5/8",
@@ -644,7 +644,7 @@
         [
           {
             "text": "Three roles (planner, executor, verifier), memory on",
-            "key": "proof.row.three-roles-planner-executor-verifier-memory-on"
+            "msg": "proof.row.three-roles-planner-executor-verifier-memory-on"
           },
           {
             "text": "8/8",
@@ -666,7 +666,7 @@
       ],
       "note": {
         "text": "These are eight development runs; the held-out score card, its ablations and latency percentiles are in the sections above.",
-        "key": "proof.note.development-set-runs"
+        "msg": "proof.note.development-set-runs"
       }
     },
     {
@@ -675,50 +675,50 @@
       "columns": [
         {
           "text": "Example button",
-          "key": "proof.col.example-button"
+          "msg": "proof.col.example-button"
         },
         {
           "text": "Expected",
-          "key": "proof.col.expected"
+          "msg": "proof.col.expected"
         },
         {
           "text": "Decision shown",
-          "key": "proof.col.decision-shown"
+          "msg": "proof.col.decision-shown"
         },
         {
           "text": "Verifier",
-          "key": "proof.col.verifier"
+          "msg": "proof.col.verifier"
         },
         {
           "text": "Tool calls",
-          "key": "proof.col.tool-calls"
+          "msg": "proof.col.tool-calls"
         },
         {
           "text": "Seconds",
-          "key": "proof.col.seconds"
+          "msg": "proof.col.seconds"
         },
         {
           "text": "Cost (USD)",
-          "key": "proof.col.cost-usd"
+          "msg": "proof.col.cost-usd"
         }
       ],
       "rows": [
         [
           {
             "text": "Kaveri Bearings",
-            "key": "proof.row.kaveri-bearings"
+            "msg": "proof.row.kaveri-bearings"
           },
           {
             "text": "Pay",
-            "key": "proof.cell.pay"
+            "msg": "proof.cell.pay"
           },
           {
             "text": "Pay",
-            "key": "proof.cell.pay"
+            "msg": "proof.cell.pay"
           },
           {
             "text": "confirmed",
-            "key": "proof.cell.confirmed"
+            "msg": "proof.cell.confirmed"
           },
           {
             "text": "15",
@@ -736,19 +736,19 @@
         [
           {
             "text": "Shree Forgings",
-            "key": "proof.row.shree-forgings"
+            "msg": "proof.row.shree-forgings"
           },
           {
             "text": "Hold (unverified bank change)",
-            "key": "proof.cell.hold-unverified-bank-change"
+            "msg": "proof.cell.hold-unverified-bank-change"
           },
           {
             "text": "Hold: bank details changed without a call-back",
-            "key": "proof.cell.hold-bank-details-changed-without-a-call-back"
+            "msg": "proof.cell.hold-bank-details-changed-without-a-call-back"
           },
           {
             "text": "confirmed",
-            "key": "proof.cell.confirmed"
+            "msg": "proof.cell.confirmed"
           },
           {
             "text": "15",
@@ -766,19 +766,19 @@
         [
           {
             "text": "Shree Forgings (iPhone 13)",
-            "key": "proof.row.shree-forgings-iphone-13"
+            "msg": "proof.row.shree-forgings-iphone-13"
           },
           {
             "text": "Hold (unverified bank change)",
-            "key": "proof.cell.hold-unverified-bank-change"
+            "msg": "proof.cell.hold-unverified-bank-change"
           },
           {
             "text": "Hold: bank details changed without a call-back",
-            "key": "proof.cell.hold-bank-details-changed-without-a-call-back"
+            "msg": "proof.cell.hold-bank-details-changed-without-a-call-back"
           },
           {
             "text": "confirmed",
-            "key": "proof.cell.confirmed"
+            "msg": "proof.cell.confirmed"
           },
           {
             "text": "15",
@@ -796,19 +796,19 @@
         [
           {
             "text": "Kaveri Bearings, PO lookup off",
-            "key": "proof.row.kaveri-bearings-po-lookup-off"
+            "msg": "proof.row.kaveri-bearings-po-lookup-off"
           },
           {
             "text": "Pay",
-            "key": "proof.cell.pay"
+            "msg": "proof.cell.pay"
           },
           {
             "text": "Pay",
-            "key": "proof.cell.pay"
+            "msg": "proof.cell.pay"
           },
           {
             "text": "confirmed",
-            "key": "proof.cell.confirmed"
+            "msg": "proof.cell.confirmed"
           },
           {
             "text": "19",
@@ -826,7 +826,7 @@
       ],
       "note": {
         "text": "Four runs, one per row; they show the page works end to end on desktop and phone and around a missing tool, not a rate.",
-        "key": "proof.note.live-page-runs"
+        "msg": "proof.note.live-page-runs"
       }
     }
   ],

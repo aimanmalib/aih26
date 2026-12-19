@@ -43,8 +43,8 @@ export function renderProof(box, t, has) {
     ...results.sections.map((s) => {
       const fig = el("figure", "measured");
       // Words carry an i18n key from scripts/page_results.py; figures are shown exactly as measured.
-      const say = (c) => (c.key && has(c.key) ? t(c.key) : c.text);
-      const title = say({ key: `proof.section.${s.id}`, text: s.title });
+      const say = (c) => (c.msg && has(c.msg) ? t(c.msg) : c.text);
+      const title = say({ msg: `proof.section.${s.id}`, text: s.title });
       fig.append(el("h3", "", title));
       const scroll = el("div", "table-scroll");
       scroll.tabIndex = 0;

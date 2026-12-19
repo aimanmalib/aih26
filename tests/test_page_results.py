@@ -30,14 +30,14 @@ def test_a_section_becomes_its_table_and_caveat() -> None:
     out = build(SAMPLE, ["Runs"])["sections"][0]
     assert out["id"] == "runs"
     assert [c["text"] for c in out["columns"]] == ["Mode", "Passed", "Cost (USD)"]
-    assert out["columns"][2]["key"] == "proof.col.cost-usd"
+    assert out["columns"][2]["msg"] == "proof.col.cost-usd"
     assert out["rows"][0] == [
-        {"text": "Full agent", "key": "proof.row.full-agent"},
+        {"text": "Full agent", "msg": "proof.row.full-agent"},
         {"text": "8/8", "num": True},
         {"text": "0.07", "num": True},
     ]
     assert out["rows"][1][0]["text"] == "No tools"
-    assert out["note"] == {"text": "These are eight runs, not the score card.", "key": "proof.note.runs"}
+    assert out["note"] == {"text": "These are eight runs, not the score card.", "msg": "proof.note.runs"}
 
 
 def test_unit_cost_is_the_measured_range_of_one_column() -> None:
@@ -141,3 +141,17 @@ def test_a_section_with_two_tables_shows_only_the_first() -> None:
     assert [c["text"] for c in out["columns"]] == ["A", "B"]
     assert [[c["text"] for c in r] for r in out["rows"]] == [["x", "1"]]
     assert out["note"]["text"] == "The closing line."
+
+
+def test_the_published_json_has_no_field_named_key() -> None:
+    """A generated i18n id under a field called "key" reads to secret scanners as an API key
+    (a "365 days" cell did). The page's message ids travel in "msg" instead."""
+
+    def fields(node: object) -> set[str]:
+        if isinstance(node, dict):
+            return set(node) | {f for v in node.values() for f in fields(v)}
+        if isinstance(node, list):
+            return {f for v in node for f in fields(v)}
+        return set()
+
+    assert "key" not in fields(json.loads(render()))
