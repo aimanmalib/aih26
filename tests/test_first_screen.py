@@ -74,6 +74,12 @@ def test_bahasa_melayu_and_320_px_keep_the_way_in(base_url: str) -> None:  # noq
         page.goto(base_url)
         page.wait_for_selector("body[data-ready='1']")
         page.locator("#lang").click()
+        # The switch fetches ms.json, so wait for the label rather than read it at once (CI raced this).
+        page.wait_for_function(
+            "want => document.getElementById('go').innerText.trim() === want",
+            arg=ms["hero.go"],
+            timeout=10000,
+        )
         assert page.locator("#go").inner_text().strip() == ms["hero.go"]
         no_sideways_scroll(page)
         page.locator("#go").click()

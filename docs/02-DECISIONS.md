@@ -838,3 +838,14 @@ used", says the product calls the first three (from `config/agent.toml`) and tha
 calls it; only the video's narration uses it.
 
 **Undo:** revert this commit.
+
+## D53 — The Bahasa Melayu first-screen test waits for the label instead of reading it at once (19 Dec 2026)
+
+**Decided:** `tests/test_first_screen.py::test_bahasa_melayu_and_320_px_keep_the_way_in` waits (up to 10 s) until the `#go`
+button reads the Bahasa Melayu label before asserting it. The page itself is unchanged.
+
+**Why:** the language switch fetches `web/i18n/ms.json` before it relabels the page, so reading the button straight after the
+click raced the fetch. GitHub CI failed on exactly this assertion ("Check an invoice" != "Semak satu invois") on
+`dbcadf7` and `7f941fe` while the same test passed on other commits and locally.
+
+**Undo:** revert this commit.

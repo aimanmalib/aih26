@@ -3,7 +3,7 @@
 The text entered on the official submission portal for Agentic AI Hackathon 2026, kept here so the portal and the
 repository say the same thing. Every figure comes from [TEST-RESULTS.md](TEST-RESULTS.md).
 
-The entry is the commit tagged `v1.0.19`, the commit that holds this text; the deployed site is `v1.0.16`, with the Approve / Reject card and a button on the phone's first screen that jumps to the invoice box. The earlier tags `v1.0` to `v1.0.18` point at drafts of it.
+The entry is the commit tagged `v1.0.20`, the commit that holds this text; the deployed site is `v1.0.16`, with the Approve / Reject card and a button on the phone's first screen that jumps to the invoice box. The earlier tags `v1.0` to `v1.0.19` point at drafts of it.
 
 ## Tagline
 
