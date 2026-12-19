@@ -7,7 +7,7 @@
 <p align="center">An entry for <b>Agentic AI Hackathon 2026</b>, organised by Proton Solutions.</p>
 
 <p align="center"><b>An accounts-payable agent that checks before it pays.</b> · <i>Ejen akaun belum bayar yang menyemak sebelum membayar.</i><br>
-<a href="https://youtu.be/ppvSmagaRnY">▶︎ video, 2:02</a> · <a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="docs/ARCHITECTURE.pdf">architecture (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a>
+<a href="https://youtu.be/ppvSmagaRnY">▶︎ video, 122 s</a> · <a href="https://vouch.sasateguh.com/"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF)</a> · <a href="docs/ARCHITECTURE.pdf">architecture (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#test-results">Test results</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a>
 <br>Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 Judge's note: Vouch checks supplier invoices before paying, for an accounts-payable lead like Meera in Pune. Open
