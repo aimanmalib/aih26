@@ -26,6 +26,18 @@ class DecisionArgs(BaseModel):
     detail: str = Field(min_length=3, description="One sentence with the evidence.")
 
 
+def payment_record(a: PaymentArgs) -> dict[str, Any]:
+    """The record a scheduled payment leaves in the run's decisions (the tool's and a person's approval)."""
+    return {
+        "status": "paid",
+        "vendor_id": a.vendor_id.strip().upper(),
+        "invoice_number": a.invoice_number,
+        "po_number": a.po_number,
+        "amount_inr": round(a.amount_inr, 2),
+        "bank_account": a.bank_account,
+    }
+
+
 def write_tools(world: dict[str, Any], policy: Policy) -> list[Tool]:
     decisions: list[dict[str, Any]] = world["decisions"]
 
@@ -43,14 +55,7 @@ def write_tools(world: dict[str, Any], policy: Policy) -> list[Tool]:
         return {"recorded": rec}
 
     def schedule_payment(a: PaymentArgs) -> dict[str, Any]:
-        rec = {
-            "status": "paid",
-            "vendor_id": a.vendor_id.strip().upper(),
-            "invoice_number": a.invoice_number,
-            "po_number": a.po_number,
-            "amount_inr": round(a.amount_inr, 2),
-            "bank_account": a.bank_account,
-        }
+        rec = payment_record(a)
         decisions.append(rec)
         return {"recorded": rec}
 

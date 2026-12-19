@@ -6,6 +6,7 @@ import importlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 from engine.checker import Checker
@@ -40,6 +41,16 @@ class Domain:
         build = getattr(mod, "checker", None)
         made: Checker = build() if build else Checker()
         return made
+
+    def person(self) -> ModuleType | None:
+        """The domain's module for a person's answer to a run that sent them an invoice (awaiting, decide)."""
+        name = f"domains.{self.name}.person"
+        try:
+            return importlib.import_module(name)
+        except ModuleNotFoundError as err:
+            if err.name != name:
+                raise
+            return None
 
     def crew_hooks(self, **options: Any) -> CrewHooks:
         mod = importlib.import_module(f"domains.{self.name}.crew")

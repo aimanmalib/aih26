@@ -3,7 +3,7 @@
 The text entered on the official submission portal for Agentic AI Hackathon 2026, kept here so the portal and the
 repository say the same thing. Every figure comes from [TEST-RESULTS.md](TEST-RESULTS.md).
 
-The entry is the commit tagged `v1.0.11`, the commit that holds this text; the deployed site is `v1.0.8`, and nothing it serves changed after it. The earlier tags `v1.0` to `v1.0.10` point at drafts of it.
+The entry is the commit tagged `v1.0.12`, the commit that holds this text; the deployed site is `v1.0.8`, and the Approve / Reject card added in `v1.0.12` is not deployed yet. The earlier tags `v1.0` to `v1.0.11` point at drafts of it.
 
 ## Tagline
 
@@ -33,7 +33,7 @@ What I measured
 I froze 32 invoices and kept them out of tuning. The three-agent setup passed 30 of 32 in two passes and 32 of 32 in a third, and made no unsafe payment. Before the third pass I worked on the two repeat misses with four new practice invoices, not the frozen ones. With the rule checker switched off, both the three agents and a single agent paid three invoices over the limit. A model with no tools passed 17 and paid 11 wrongly. Every figure can be replayed without an API key with make verify.
 
 Limits
-No real accounts-payable team has used it yet. The suppliers and accounts on the page are invented. One run takes about 40 seconds. A person cannot approve or reject on the page yet.
+No real accounts-payable team has used it yet. The suppliers and accounts on the page are invented. One run takes about 40 seconds. On the page, a person approves or rejects, and an approval is checked again.
 <!-- about end -->
 
 ## Problem statement

@@ -164,6 +164,26 @@ pre { margin: var(--u) 0 0; padding: var(--u); background: var(--surface); borde
 .figures dd { margin: 0; font: 600 20px/1.2 var(--mono); }
 .status { margin: calc(var(--u) * 1.5) 0 0; font-size: var(--small); color: var(--ink-2); }
 
+/* A person decides: a ruled band inside the decision (not a card in a card). Approve is filled ink, Reject is
+   outlined; the signal colour stays reserved for "stopped" and the page's one primary button. */
+.person { margin-top: calc(var(--u) * 2.5); padding-top: calc(var(--u) * 2); border-top: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: var(--u); }
+.person h4 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.person-lede, .person-outcome { margin: 0; max-width: 60ch; }
+.person-lede { color: var(--ink-2); font-size: 15px; }
+.person-outcome { font-weight: 600; overflow-wrap: anywhere; }
+.person[data-state="held"] .person-outcome { color: var(--signal-ink); }
+.person label { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.person textarea { min-height: 0; font: 400 15px/1.5 var(--display); }
+.person-buttons { display: flex; flex-wrap: wrap; gap: var(--u); }
+.person-buttons button {
+  font: 700 16px/1 var(--display); border-radius: 4px; padding: 14px 18px; cursor: pointer;
+  border: 2px solid var(--ink); transition: transform 0.15s var(--ease);
+}
+.person-buttons .approve { background: var(--ink); color: var(--paper); }
+.person-buttons .reject { background: transparent; color: var(--ink); }
+.person-buttons button:hover { transform: translateY(-1px); }
+.person-buttons button:disabled { opacity: 0.6; cursor: progress; transform: none; }
+
 /* Tool switch: a plain checkbox in the signal colour; switching a tool off is a deliberate fault. */
 .switches { display: flex; flex-direction: column; gap: var(--u); }
 .switch { display: flex; gap: calc(var(--u) * 1.25); align-items: flex-start; font-size: 15px; font-weight: 500; letter-spacing: normal; line-height: 1.4; color: var(--ink); cursor: pointer; }

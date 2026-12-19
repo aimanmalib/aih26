@@ -38,7 +38,7 @@
    "caption": "Scoring is code, not a model: the decisions a run wrote are compared with the scenario's expected final state."},
   {"file": "scripts/verify.py", "lines": [94, 117], "find": "def main", "seconds": 18,
    "caption": "make verify replays the score card with no key: frozen scenarios by SHA-256, every logged run scored again, tables and page figures rebuilt and compared."},
-  {"file": "api/app.py", "lines": [133, 156], "find": "status_code=503", "seconds": 18,
+  {"file": "api/app.py", "lines": [141, 164], "find": "status_code=503", "seconds": 18,
    "caption": "The public API: limits on input size, runs per visitor and spend per day, because every run calls a real model. A full queue answers 503 instead of slowing everyone."}
  ]
 }

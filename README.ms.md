@@ -69,7 +69,7 @@ Ini domain 06, **Safe & Reliable Agentic Systems**, dipetik kata demi kata seper
 | Bahagian domain | Apa Vouch buat |
 |---|---|
 | Guardrails | penyemak peraturan dalam kod berjalan sebelum setiap bayaran, tahanan atau permintaan kelulusan |
-| Human-in-the-loop verification | ejen pengesah berasingan mengesahkan atau menolak setiap keputusan; invois melebihi had kelulusan, atau perubahan yang Vouch tidak dapat sahkan, dihantar kepada seseorang dan tidak dibayar |
+| Human-in-the-loop verification | ejen pengesah berasingan mengesahkan atau menolak setiap keputusan; invois melebihi had kelulusan, atau perubahan yang Vouch tidak dapat sahkan, dihantar kepada seseorang dan tidak dibayar; orang itu meluluskan atau menolak di laman |
 | Observability | setiap pelan, panggilan alat, keputusan peraturan dan putusan dihantar ke halaman dan disimpan dalam jejak |
 | Evaluation harness | 32 invois yang dibekukan, penilai yang menyemak keadaan akhir dalam kod, sepuluh laluan diukur, dan `make verify` untuk mengulangnya |
 
@@ -109,7 +109,9 @@ flowchart LR
 ## Had
 
 Belum ada pasukan akaun sebenar yang menggunakan Vouch. Pembekal, GSTIN dan akaun bank adalah rekaan, dan ia tidak memindahkan wang
-sebenar. Butiran penuh, laluan juri, keputusan ujian dan senarai pakej sumber terbuka: [README.md](README.md); rajah aliran kerja ejen,
+sebenar. Di laman, sesiapa yang memulakan larian menjawab kad Luluskan / Tolak larian itu; tiada log masuk atau peranan.
+Kelulusan hanya mengangkat had kelulusan dan disemak semula dalam kod, jadi ia tidak boleh membayar invois yang ditahan
+peraturan lain. Butiran penuh, laluan juri, keputusan ujian dan senarai pakej sumber terbuka: [README.md](README.md); rajah aliran kerja ejen,
 autonomi, penggunaan alat dan gelung penaakulan: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (kedua-duanya Bahasa Inggeris).
 
 Sumbangan: [CONTRIBUTING.md](CONTRIBUTING.md) · [kod tingkah laku](CODE_OF_CONDUCT.md) · [dasar keselamatan](SECURITY.md)

@@ -79,7 +79,7 @@ The three roles cost USD 0.265 (₹24.57 at the FBIL reference rate of 11 Dec 20
 held-out pass, and the seven runs on the live page cost between USD 0.2136 and 0.2620 each. One agent with the checker costs
 USD 0.095 (₹8.81), which is why it is the next step for routine invoices.
 
-Look: `config/agent.toml:54` (`price_in_per_mtok`), `config/server.toml:41` (`usd_inr`), [TEST-RESULTS.md](TEST-RESULTS.md) score card and "Cost in rupees".
+Look: `config/agent.toml:54` (`price_in_per_mtok`), `config/server.toml:43` (`usd_inr`), [TEST-RESULTS.md](TEST-RESULTS.md) score card and "Cost in rupees".
 
 ### How do you know a decision is right without a model grading it?
 
@@ -106,10 +106,11 @@ Look: `engine/crew.py:133` (`read_only()`), [TEST-RESULTS.md](TEST-RESULTS.md) c
 ### Where is the human in the loop?
 
 Invoices above the approval limit, a new supplier's large first payment, a second verifier rejection and a run cut off by a
-limit all go to a person instead of the records. In self-running mode those land in an approvals queue a person works
-through.
+limit all go to a person instead of the records. On the page that person approves or rejects in the run's own card, and an
+approval goes back through the checker, which lifts only the approval limit, while in self-running mode the requests land in
+an approvals queue.
 
-Look: `domains/payables/policy.py:133` (`def limits`), `engine/crew.py:187` (`max_revisions`),
+Look: `domains/payables/person.py:50` (`def decide`), `domains/payables/policy.py:133` (`def limits`), `engine/crew.py:187` (`max_revisions`),
 `engine/crew.py:157` (`executor stopped before verification`).
 
 ### What stops a runaway agent?
@@ -131,7 +132,7 @@ Look: `engine/autorun.py:44` (`def process`).
 The three roles call the model in turn, so the median was 41.2 s and the slow tail 53.5 s from request to final answer.
 One agent took 17.5 s at the median, and the page shows each step as it happens so nobody waits on a blank screen.
 
-Look: [TEST-RESULTS.md](TEST-RESULTS.md) score card, `api/app.py:154` (`store.start`).
+Look: [TEST-RESULTS.md](TEST-RESULTS.md) score card, `api/app.py:162` (`store.start`).
 
 ### How would it scale to a real team?
 

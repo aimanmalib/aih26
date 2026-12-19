@@ -33,6 +33,7 @@ class AgentsSection(BaseModel):
     memory: bool
     memory_path: str
     memory_keeps_detail: bool
+    approvals_path: str = ""  # one JSON line per person's approve/reject; empty = not written
 
 
 class PageSection(BaseModel):
@@ -56,6 +57,9 @@ class RateLimitSection(BaseModel):
     runs_per_ip_per_hour: int = Field(gt=0)
     runs_per_day: int = Field(gt=0)
     daily_cost_usd: float = Field(gt=0)
+    decisions_per_ip_per_hour: int = Field(gt=0)
+    decisions_per_day: int = Field(gt=0)
+    decision_reason_max_chars: int = Field(gt=0)
     presenter_header: str
     presenter_token_env: str
     peer_ip_header: str

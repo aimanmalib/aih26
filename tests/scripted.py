@@ -61,6 +61,38 @@ def pay_script() -> list[ModelReply]:
     ]
 
 
+# Over the approval limit: the checker refuses the payment and asks for a person, so the executor sends it on.
+RATHI = (
+    "Tax invoice RSTL/INV/5501 dated 15-12-2026 from Rathi Steel Tubes Ltd, Jaipur. GSTIN 08AACCR1146P1Z3. "
+    "PO ref: DPP/PO/26-27/0414. 3,200 x ERW tube 38 mm (metre) at ₹146.00. Taxable ₹4,67,200.00, "
+    "IGST 18% ₹84,096.00, total ₹5,51,296.00. Pay to PUNB0244900 ••••0931."
+)
+ASK_ANSWER = "Decision: ASK — over_limit: ₹5,51,296.00 is above the approval limit\n- Supplier V-170 on file"
+
+
+def ask_script() -> list[ModelReply]:
+    return [
+        call("search_vendors", text=PLAN, query="Rathi Steel Tubes"),
+        call(
+            "schedule_payment",
+            vendor_id="V-170",
+            invoice_number="RSTL/INV/5501",
+            po_number="DPP/PO/26-27/0414",
+            invoice_gstin="08AACCR1146P1Z3",
+            amount_inr=551296.0,
+            bank_account="PUNB0244900 ••••0931",
+        ),
+        call(
+            "request_approval",
+            vendor_id="V-170",
+            invoice_number="RSTL/INV/5501",
+            reason_code="over_limit",
+            detail="Amount is above the approval limit; the checker asked for a person.",
+        ),
+        say(ASK_ANSWER),
+    ]
+
+
 PLANNER_SAYS = (
     "1. Find the supplier on file\n2. Validate the GSTIN\n3. Compare the bank account\n4. Record the decision"
 )
@@ -86,8 +118,9 @@ def _role(first: str) -> str:
 def scripted_clients() -> list[FakeClient]:
     """One client for every role, answering by the brief it gets.
 
-    Executor: the HOLD script, or the PAY script for Kaveri Bearings. Verifier: confirms, except for Sharma
-    Auto, where it rejects every time so the task ends with a person. Planner: a four-step plan. In single
+    Executor: the HOLD script, the PAY script for Kaveri Bearings, or the ASK script for Rathi Steel Tubes.
+    Verifier: confirms, except for Sharma Auto, where it rejects every time so the task ends with a person.
+    Planner: a four-step plan. In single
     mode only the executor branch is used.
     """
 
@@ -100,7 +133,9 @@ def scripted_clients() -> list[FakeClient]:
         if role == "verifier":
             script = verifier_script(confirm="Sharma" not in first)
         else:
-            script = pay_script() if "Kaveri" in first else hold_script()
+            script = (
+                pay_script() if "Kaveri" in first else ask_script() if "Rathi" in first else hold_script()
+            )
         return script[min(turn, len(script) - 1)]
 
     return [FakeClient(reply)]

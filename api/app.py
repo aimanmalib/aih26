@@ -11,15 +11,15 @@ import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.limits import RateLimiter, SpendMeter
-from api.runs import Busy, ClientsFactory, RunStore
+from api.runs import Busy, ClientsFactory, NotAwaiting, RunStore
 from api.settings import RateLimitSection, ServerConfig, load_server_config
 from domains import load_domain
 from engine.config import AgentConfig, load_config
@@ -40,6 +40,11 @@ def asset_version(web: Path = WEB) -> str:
 class RunRequest(BaseModel):
     input: str
     tool_off: str | None = None  # one of [page] switchable_tools, unavailable for this run
+
+
+class DecisionRequest(BaseModel):
+    decision: Literal["approve", "reject"]
+    reason: str = Field(default="", max_length=2000)
 
 
 def client_ip(request: Request, rl: RateLimitSection) -> str:
@@ -92,7 +97,9 @@ def create_app(
         memory=memory,
         keep_detail=ag.memory_keeps_detail,
         on_cost=meter.add,
+        approvals_path=ag.approvals_path or None,
     )
+    decision_limiter = RateLimiter(rl.decisions_per_ip_per_hour, rl.decisions_per_day)
     presenter_token = os.environ.get(rl.presenter_token_env, "")
 
     @asynccontextmanager
@@ -123,6 +130,7 @@ def create_app(
             "providers": [p.name for p in agent_cfg.providers],
             "switchable_tools": server.page.switchable_tools,
             "video_url": server.page.video_url,
+            "decision_reason_max_chars": rl.decision_reason_max_chars,
         }
 
     @app.post("/api/run", status_code=202)
@@ -158,6 +166,35 @@ def create_app(
             {"run_id": rec.run_id, "events": f"/api/runs/{rec.run_id}/events"},
             status_code=202,
         )
+
+    @app.post("/api/runs/{run_id}/decision")
+    def decide(run_id: str, body: DecisionRequest, request: Request) -> JSONResponse:
+        """A person approves or rejects the invoice a finished run sent them; accepted once per run."""
+        reason = " ".join(body.reason.split())
+        if len(reason) > rl.decision_reason_max_chars:
+            raise HTTPException(400, detail={"code": "reason_too_long", "max": rl.decision_reason_max_chars})
+        if body.decision == "reject" and not reason:
+            raise HTTPException(400, detail={"code": "reason_required"})
+        if store.get(run_id) is None:
+            raise HTTPException(404, detail={"code": "not_found"})
+        token = request.headers.get(rl.presenter_header, "")
+        if not (presenter_token and token == presenter_token):
+            ok, why, retry = decision_limiter.take(client_ip(request, rl))
+            if not ok:
+                return JSONResponse(
+                    {"detail": {"code": f"limit_{why}", "retry_after": retry}},
+                    status_code=429,
+                    headers={"Retry-After": str(retry)},
+                )
+        try:
+            new_steps = store.decide(run_id, body.decision, reason)
+        except KeyError:
+            raise HTTPException(404, detail={"code": "not_found"}) from None
+        except NotAwaiting:
+            raise HTTPException(409, detail={"code": "not_awaiting"}) from None
+        rec = store.get(run_id)
+        summary = rec.summary() if rec else {}
+        return JSONResponse({**summary, "new_steps": new_steps})
 
     @app.get("/api/runs/{run_id}")
     def get_run(run_id: str) -> dict[str, Any]:

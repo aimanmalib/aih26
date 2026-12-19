@@ -440,7 +440,10 @@ def build() -> None:
             json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
         if sc.get("example"):
-            examples.append({"id": sc["slug"], "vendor": sc["example"], "text": body["invoice"]})
+            ex = {"id": sc["slug"], "vendor": sc["example"], "text": body["invoice"]}
+            if sc.get("label"):
+                ex["label"] = sc["label"]  # i18n key shown instead of the supplier name
+            examples.append(ex)
     examples.extend(PAGE_EXAMPLES)
     (data / "examples.json").write_text(
         json.dumps(examples, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"

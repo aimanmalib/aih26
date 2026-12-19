@@ -656,3 +656,30 @@ redeployed from this commit.
 press and see the agents ignore it, instead of reading that they would.
 
 **Undo:** revert this commit and redeploy; `git tag -d v1.0.8` locally and `git push origin :refs/tags/v1.0.8`.
+
+## D41 — A person approves or rejects on the page, and an approval goes back through the checker; tag `v1.0.12` (19 Dec 2026)
+
+**Decision:** a page run that ends with an invoice sent to a person (its records hold an `approval_requested` decision, whether
+the executor called `request_approval` or the crew escalated) shows an **A person decides** band in the decision card with
+**Approve payment** and **Reject and hold**, EN + BM in `web/i18n/`. The answer goes to `POST /api/runs/<id>/decision`
+(`{"decision": "approve" | "reject", "reason": …}`), accepted once per finished run: a second answer, a run still going, or a
+run that sent nothing to a person gets `409`; an unknown run `404`; Reject without a reason `400`. The run store keeps each
+run's records for this. Approve takes the last payment the checker did not let through for that invoice (from the run's
+trace) and runs `build_checker` on it again with an `approver` that lifts only the `approval_limits` rule
+(`domains/payables/person.py`); a rule that blocks (bank account, GSTIN, duplicate, three-way match, unknown supplier) still
+blocks, and the invoice is held with that rule's reason. No staged payment means held, nothing paid. Reject holds the invoice
+with the person's reason. Each answer adds a `person` step to the trace, a memory note (the public page keeps facts and drops
+free text, as for every note) and one line in `state/approvals.jsonl` (time, run id, decision, reason, status, checker
+result), the file self-running mode already uses for its approval queue (`approvals_path` in `config/server.toml`).
+Answers have their own per-visitor and per-day limit in `[rate_limit]`; they call no model. A fifth example button, "Over
+the approval limit", is the development-set invoice D05 (Rathi Steel Tubes, ₹5,51,296), written by the generator from the
+scenario file, so no new world data. Prompts, agent tools, `policy.toml` and the score-card logs are unchanged, so the score
+card and `make verify` stand. The limit sentence in the submission's About text is replaced. Tag `v1.0.12`; the site is
+redeployed in the next step.
+
+**Why:** on the page, "ask a person" used to end the run with nothing a person could do there. An approval that skipped the
+checker would turn the person into a new way around the rules, so it is checked again in code, and only the one rule that
+exists to ask a person can be lifted. There are no sign-ins on the demo: whoever started a run answers it (Limits in the
+README says so).
+
+**Undo:** revert this commit and redeploy; `git tag -d v1.0.12` locally and `git push origin :refs/tags/v1.0.12`.

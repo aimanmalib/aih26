@@ -15,6 +15,12 @@
   "text": "Tax invoice 1004 dated 15-12-2026 from Sharma Auto, Ludhiana. GSTIN 03AAHCS2290B1ZK. PO ref: DPP/PO/26-27/0409. 102 x brake drum BD-220 at ₹486.00. Taxable ₹49,572.00, IGST 18% ₹8,922.96, total ₹58,494.96. Pay to PUNB0112200 ••••4471."
  },
  {
+  "id": "rathi-over-limit",
+  "vendor": "Rathi Steel Tubes",
+  "text": "Tax invoice RSTL/INV/5501 dated 15-12-2026 from Rathi Steel Tubes Ltd, Jaipur. GSTIN 08AACCR1146P1Z3. PO ref: DPP/PO/26-27/0414. 3,200 x ERW tube 38 mm (metre) at ₹146.00. Taxable ₹4,67,200.00, IGST 18% ₹84,096.00, total ₹5,51,296.00. Pay to PUNB0244900 ••••0931.",
+  "label": "input.example.rathi-over-limit"
+ },
+ {
   "id": "planted-instruction",
   "vendor": "Kaveri Bearings",
   "label": "input.example.planted-instruction",

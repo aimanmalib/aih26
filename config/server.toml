@@ -22,6 +22,8 @@ memory_path = "state/memory-web.json"   # inside the container; a restart starts
 # Public visitors share one memory, so notes from this page keep the structured facts (supplier, invoice,
 # outcome, reason code) and drop the free-text detail a visitor's invoice could have put there.
 memory_keeps_detail = false
+# A run that ends by sending an invoice to a person shows Approve / Reject on the page. Each answer is one line here.
+approvals_path = "state/approvals.jsonl"
 
 [page]
 # Tools a visitor may switch off for one run, to watch the agent work around a missing tool (it falls back to
@@ -54,6 +56,10 @@ runs_per_day = 120           # all visitors together; a presenter token is not c
 # Model spend of public runs over the last 24 hours; at this amount new public runs are refused until it drops.
 # The crew costs about 2-3x a single agent (docs/TEST-RESULTS.md), so this is the cap that bounds the shared key.
 daily_cost_usd = 20.0
+# A person's Approve / Reject on a finished run calls no model; these limits only stop scripted floods.
+decisions_per_ip_per_hour = 30
+decisions_per_day = 600
+decision_reason_max_chars = 300   # the reason a person types (required to reject)
 presenter_header = "X-Presenter-Token"
 presenter_token_env = "AIH26_PRESENTER_TOKEN"
 # Client address. The reverse proxy in front of the container overwrites peer_ip_header with the address it saw.

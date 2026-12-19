@@ -10,6 +10,7 @@ from collections import OrderedDict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Literal
 
 from domains import Domain
@@ -50,6 +51,11 @@ class RunRecord:
     tool_off: str | None = None  # a tool the visitor switched off for this run
     steps: list[dict[str, Any]] = field(default_factory=list)
     finished: threading.Event = field(default_factory=threading.Event)
+    world: dict[str, Any] | None = (
+        None  # the run's records, kept so a person can answer an invoice it sent them
+    )
+    awaiting_person: bool = False  # the run ended by sending an invoice to a person who has not answered yet
+    person: dict[str, Any] | None = None  # that person's answer and what the checker then did
 
     def summary(self) -> dict[str, Any]:
         return {
@@ -66,11 +72,17 @@ class RunRecord:
             "tool_off": self.tool_off,
             "steps": len(self.steps),
             "finished": self.finished.is_set(),
+            "awaiting_person": self.awaiting_person,
+            "person": self.person,
         }
 
 
 class Busy(Exception):
     """Too many runs waiting; the caller should try again shortly."""
+
+
+class NotAwaiting(Exception):
+    """The run is still going, did not send anything to a person, or a person already answered it."""
 
 
 class RunStore:
@@ -87,6 +99,7 @@ class RunStore:
         memory: MemoryStore | None = None,
         keep_detail: bool = True,
         on_cost: Callable[[float], None] | None = None,
+        approvals_path: str | None = None,
     ) -> None:
         self.agent_config = agent_config
         self.domain = domain
@@ -98,6 +111,7 @@ class RunStore:
         self.memory = memory or MemoryStore(off)
         self.keep_detail = keep_detail
         self.on_cost = on_cost
+        self.approvals = Path(approvals_path) if approvals_path else None
         self._pool = ThreadPoolExecutor(max_workers=max_concurrent, thread_name_prefix="run")
         self._runs: OrderedDict[str, RunRecord] = OrderedDict()
         self._lock = threading.Lock()
@@ -127,6 +141,7 @@ class RunStore:
 
     def _run(self, rec: RunRecord) -> RunResult:
         world = self.domain.new_world()
+        rec.world = world
         listener = lambda s: rec.steps.append(step_json(s))  # noqa: E731
         faults = FaultPlan(down={rec.tool_off} if rec.tool_off else set())
         if self.mode == "crew":
@@ -156,6 +171,8 @@ class RunStore:
                 rec.verdict = result.verdict
                 rec.revisions = result.revisions
                 rec.plan_revisions = result.plan_revisions
+            person = self.domain.person()
+            rec.awaiting_person = bool(person and rec.world and person.awaiting(rec.world))
         except Exception as err:  # a bug must still end the run visibly, never hang the stream
             rec.steps.append(
                 {
@@ -171,6 +188,64 @@ class RunStore:
             if self.on_cost:
                 self.on_cost(sum(float(st.get("cost_usd") or 0) for st in rec.steps))
             rec.finished.set()
+
+    def decide(self, run_id: str, decision: str, reason: str) -> list[dict[str, Any]]:
+        """A person's answer to the invoice a finished run sent them. Accepted once; returns the new steps."""
+        person = self.domain.person()
+        with self._lock:
+            rec = self._runs.get(run_id)
+            if rec is None:
+                raise KeyError(run_id)
+            if person is None or rec.world is None or not rec.awaiting_person or rec.person is not None:
+                raise NotAwaiting()
+            rec.awaiting_person = False
+            rec.person = {"decision": decision, "status": "deciding"}
+        out = person.decide(rec.world, rec.steps, decision, reason)
+        first = len(rec.steps)
+        rec.steps.append(
+            {
+                "index": first,
+                "role": "person",
+                "kind": "decision",
+                "name": decision,
+                "input": {"reason": reason},
+                "output": {"status": out["status"], "checker": out["checker"]},
+                "at": time.time(),
+            }
+        )
+        if self.memory.enabled:
+            hooks = self.domain.crew_hooks(keep_detail=self.keep_detail)
+            notes = hooks.notes(rec.world, [out["record"]], rec.run_id)
+            self.memory.remember(notes)
+            rec.steps.append(
+                {
+                    "index": len(rec.steps),
+                    "role": "person",
+                    "kind": "memory",
+                    "name": "remember",
+                    "output": [n.text for n in notes],
+                    "at": time.time(),
+                }
+            )
+        self._log_approval(rec.run_id, out)
+        rec.person = {"decision": decision, "status": out["status"], "checker": out["checker"]}
+        return rec.steps[first:]
+
+    def _log_approval(self, run_id: str, out: dict[str, Any]) -> None:
+        if self.approvals is None:
+            return
+        line = {
+            "ts": time.time(),
+            "run_id": run_id,
+            "decision": out["decision"],
+            "reason": out["reason"],
+            "status": out["status"],
+            "checker": out["checker"],
+        }
+        with self._lock:
+            self.approvals.parent.mkdir(parents=True, exist_ok=True)
+            with self.approvals.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(line, ensure_ascii=False) + "\n")
 
     def shutdown(self) -> None:
         self._pool.shutdown(wait=False, cancel_futures=True)

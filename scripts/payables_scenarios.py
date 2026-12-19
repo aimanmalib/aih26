@@ -493,6 +493,8 @@ S: list[dict[str, Any]] = [
         expect="approval_requested",
         codes=["over_limit"],
         world=True,
+        example="Rathi Steel Tubes",
+        label="input.example.rathi-over-limit",
     ),
     dict(
         id="D06",

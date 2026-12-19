@@ -38,6 +38,11 @@ flowchart TD
     RD --> MEM[Notes saved for later runs<br>MemoryStore.remember]
     PS --> MEM
     MEM --> OUT[Final answer, decision, trace, seconds, cost]
+    OUT -->|the run asked a person| HP[A person decides on the page<br>api/runs.py RunStore.decide, once per run]
+    HP -->|Approve| RC{Checker again<br>domains/payables/person.py decide}
+    RC -->|allow: the approval lifts only the approval limit| PAY[Paid]
+    RC -->|block: any other rule| HLD[Held with that rule's reason]
+    HP -->|Reject, with a reason| HLD2[Held with the person's reason]
 ```
 
 - **Planner.** Gets the invoice, the executor's tool list and the recalled notes, and has no tools of its own. Its numbered plan is
@@ -49,6 +54,11 @@ flowchart TD
   payment under review does not look like an earlier payment of the same invoice.
 - **Person.** A rejection after the last revision (`max_revisions` in [`config/agent.toml`](../config/agent.toml)), or an
   executor cut off by a limit, undoes the decision and queues it for a person. Nothing unchecked stays in the records.
+  On the page, a run that ends with an invoice for a person shows **A person decides** with Approve and Reject
+  (`POST /api/runs/<id>/decision`, accepted once). Approve re-runs the checker on the payment the executor staged, with the
+  approval given through the checker's `approver` hook; only the approval-limit rule can be lifted, so an unverified bank
+  account or any other block still holds the invoice. Reject holds it with the person's reason. Both answers add a `person`
+  step to the trace, a memory note and one line in `state/approvals.jsonl`.
 
 Three ways start a run, all on the same engine:
 
@@ -75,9 +85,12 @@ What Vouch does without a person, and where it stops.
 | hold an invoice, with one of ten reason codes from `policy.toml` | a decision the verifier rejected twice |
 | work around a tool that fails (retry, named fallback, or decide without it) | a run stopped by a limit before the verifier saw it |
 | work through an inbox folder with no one at the page ([`engine/autorun.py`](../engine/autorun.py)) | anything the executor sends with `request_approval` |
+| run the checker again after a person approves, and hold the invoice if any rule other than the approval limit stops it | approve or reject, on the page, an invoice a run sent to them |
 
 - **Runs on its own.** `uv run python -m scripts.autorun` watches `state/inbox`, runs each invoice, appends every result to
   `state/outbox.jsonl` and only the decisions a person must make to `state/approvals.jsonl`. The interval is in `[autorun]`.
+  The page writes each person's answer to the same file (`approvals_path` in `config/server.toml`): time, run id, decision,
+  reason and what the checker then did.
 - **Guardrails a model cannot talk past.** The checker is plain Python, not a prompt. It runs before every write and returns
   allow, block or "needs a person". In the checker-off passes (decision D16) both one agent and the three roles paid three
   invoices over the approval limit and the verifier did not stop them; with the checker on, no pass paid an invoice it should

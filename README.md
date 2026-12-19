@@ -93,7 +93,7 @@ the test and the moment in the video that show it ([DESIGN.md](docs/DESIGN.md) �
 | Part of the domain | What Vouch does | Code | Test | Judge's path | Video |
 |---|---|---|---|---|---|
 | Guardrails | a rule checker in code runs before every payment, hold or approval request | [`engine/checker.py`](engine/checker.py), [`domains/payables/policy.py`](domains/payables/policy.py) | [`tests/test_checker.py`](tests/test_checker.py) | steps 1 and 4 | [0:07](https://youtu.be/ppvSmagaRnY?t=7), [0:42](https://youtu.be/ppvSmagaRnY?t=42) |
-| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person | [`engine/crew.py`](engine/crew.py) | [`tests/test_crew.py`](tests/test_crew.py) | steps 1–3 | [0:42](https://youtu.be/ppvSmagaRnY?t=42), [1:30](https://youtu.be/ppvSmagaRnY?t=90) |
+| Human-in-the-loop verification | an independent verifier agent confirms or rejects each decision; over-limit invoices and repeated rejections go to a person, who approves or rejects on the page | [`engine/crew.py`](engine/crew.py), [`domains/payables/person.py`](domains/payables/person.py) | [`tests/test_crew.py`](tests/test_crew.py), [`tests/test_person_decision.py`](tests/test_person_decision.py) | steps 1–3 | [0:42](https://youtu.be/ppvSmagaRnY?t=42), [1:30](https://youtu.be/ppvSmagaRnY?t=90) |
 | Observability | every plan, model turn, tool call, rule decision, fallback and verdict streams to the page and is kept in a trace | [`engine/trace.py`](engine/trace.py), [`api/app.py`](api/app.py) | [`tests/test_api.py`](tests/test_api.py) | step 3 | [0:07](https://youtu.be/ppvSmagaRnY?t=7), [1:21](https://youtu.be/ppvSmagaRnY?t=81) |
 | Evaluation harness | 32 frozen invoices, a scorer that checks the final records in code, ablations, `make verify` | [`domains/payables/scorer.py`](domains/payables/scorer.py), [`scripts/verify.py`](scripts/verify.py) | [`tests/test_verify.py`](tests/test_verify.py) | `make verify` | [1:39](https://youtu.be/ppvSmagaRnY?t=99) |
 
@@ -178,6 +178,8 @@ yet: more than one container, and a cheaper model for the executor role alone.
   agents go by the records.
 - Each check calls a real model, so the public page limits runs per visitor and the total spend per day; a run takes tens of
   seconds, not milliseconds.
+- On the page, whoever started a run answers its Approve / Reject card; there are no sign-ins or roles. An approval lifts only
+  the approval limit and is checked again in code, so it cannot pay an invoice another rule stops.
 
 ## What is in the code
 
@@ -193,7 +195,11 @@ The agent engine in [`engine/`](engine):
 - **Typed tools** ([`engine/tools.py`](engine/tools.py)): each tool declares a Pydantic input model, which becomes its JSON Schema.
   Bad arguments come back to the model as an error it can fix; they never crash the run.
 - **Action checker** ([`engine/checker.py`](engine/checker.py)): runs before every tool that changes the world. It can allow, block,
-  or hold the action for a person. A held action with nobody to approve it is not run.
+  or hold the action for a person. A held action with nobody to approve it is not run. When a page run ends with a person,
+  its **A person decides** card sends Approve or Reject to `POST /api/runs/<id>/decision`, accepted once per run
+  ([`api/runs.py`](api/runs.py) `RunStore.decide`, [`domains/payables/person.py`](domains/payables/person.py)): Approve runs
+  the checker again with that approval, which lifts only the approval limit; Reject holds the invoice with the person's reason.
+  Both are written to the trace, to memory and to `state/approvals.jsonl`.
 - **Tool failure recovery** ([`engine/executor.py`](engine/executor.py)): transient failures are retried with back-off, then the
   tool's named fallback is tried, then the error goes back to the model. Failures can be injected on purpose to show this.
 - **Three model providers with automatic failover** ([`engine/model_client.py`](engine/model_client.py)): a rate limit,

@@ -37,6 +37,7 @@ async function loadLang(code) {
 }
 
 const has = (key) => key in dict;
+let person = null; // web/person.js: Approve / Reject on a run that sent the invoice to a person
 let page = null; // web/page.js, imported with this file's version so a cached copy never outlives a deploy
 function renderPage() {
   if (!page) return;
@@ -105,6 +106,7 @@ function verdictMark(ok) {
 
 function verbFor(step) {
   if (step.kind === "verdict") return t(step.name === "CONFIRM" ? "trace.confirm" : "trace.reject");
+  if (step.kind === "decision") return t(`trace.person_${step.name}`);
   if (step.kind === "plan") return t(step.output?.revision > 1 ? "trace.replan" : "trace.plan");
   if (step.kind === "memory") return t(`trace.memory_${step.name}`);
   return t(`trace.${step.kind}`);
@@ -114,7 +116,7 @@ function nameFor(step) {
   if (step.kind === "model") return step.name.split(":")[0];
   if (step.kind === "memory" && step.name === "recall") return tn("trace.notes", step.output?.length || 0);
   if (step.kind === "memory") return "";
-  if (["verdict", "plan", "undo", "escalate", "end"].includes(step.kind)) return "";
+  if (["verdict", "plan", "undo", "escalate", "end", "decision"].includes(step.kind)) return "";
   return step.name;
 }
 
@@ -153,6 +155,7 @@ function stepNode(step) {
   let text = "";
   if (step.kind === "model" && step.role !== "planner") text = plain(step.output?.text);
   else if (step.kind === "verdict") text = step.output;
+  else if (step.kind === "decision") text = step.input?.reason;
   else if (step.kind === "undo" || step.kind === "escalate") {
     const said = steps.slice(0, steps.indexOf(step)).reverse().find((s) => s.kind === "verdict")?.output;
     text = step.output?.reason === said ? "" : step.output?.reason;
@@ -194,7 +197,7 @@ function noteText(n) {
   return `${n.text.slice(0, at)}(${t(`reason.${code}`)}${n.text.slice(at + code.length + 1)}`;
 }
 
-const ROLES = ["planner", "executor", "verifier"];
+const ROLES = ["planner", "executor", "verifier", "person"];
 // A heading opens each stretch of the trace that one role worked; system steps stay inside the stretch.
 function roleHead(role) {
   const li = document.createElement("li");
@@ -262,6 +265,13 @@ function renderResult(sum) {
     const why = [...steps].reverse().find((s) => s.kind === "escalate")?.output?.reason || "";
     Object.assign(d, { kind: "ask", reason: t("result.escalated_reason"), evidence: why ? [why] : [] });
   }
+  const answered = sum.person && sum.person.status !== "deciding";
+  if (answered) {
+    // A person answered: their decision, after the checker ran again, replaces the agents' "ask a person".
+    const kind = sum.person.status === "paid" ? "pay" : "hold";
+    const said = sum.person.decision === "reject" ? "rejected" : kind === "pay" ? "approved" : "approved_held";
+    Object.assign(d, { kind, reason: t(`person.verdict_${said}`) });
+  }
   const word = { pay: "result.pay", hold: "result.hold", ask: "result.ask", none: "result.none" }[d.kind];
   const r = $("result");
   r.dataset.kind = d.kind;
@@ -293,6 +303,15 @@ function renderResult(sum) {
       t(`result.check_${sum.verdict}`, { n: sum.revisions }),
     ));
   }
+  person.renderPerson($("person"), sum, {
+    t,
+    has,
+    maxReason: meta.decision_reason_max_chars || 300,
+    onAnswered: (body) => {
+      for (const step of body.new_steps || []) onStep(step);
+      renderResult(body);
+    },
+  });
   r.hidden = false;
   setStage(d.kind === "hold" ? "rules" : "person", d.kind);
 }
@@ -357,7 +376,7 @@ async function run(ev) {
 async function init() {
   meta = await (await fetch("/api/meta")).json();
   $("input").maxLength = meta.max_input_chars;
-  page = await import(`./page.js?v=${VERSION}`);
+  [page, person] = await Promise.all([import(`./page.js?v=${VERSION}`), import(`./person.js?v=${VERSION}`)]);
   await page.loadResults(VERSION);
   page.showShotsHost($("address"), VERSION);
   await loadLang(lang);

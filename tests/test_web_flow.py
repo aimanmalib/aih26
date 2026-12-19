@@ -36,11 +36,13 @@ def free_port() -> int:
 
 
 @pytest.fixture(scope="module")
-def base_url() -> Iterator[str]:
+def base_url(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
     port = free_port()
     off = MemoryStore(load_config().memory.model_copy(update={"enabled": False}))
     limiter = RateLimiter(1000, 1000)
-    app = create_app(load_server_config(), load_config(), scripted_clients, limiter, memory=off)  # type: ignore[arg-type]
+    server_cfg = load_server_config()
+    server_cfg.agents.approvals_path = str(tmp_path_factory.mktemp("approvals") / "approvals.jsonl")
+    app = create_app(server_cfg, load_config(), scripted_clients, limiter, memory=off)  # type: ignore[arg-type]
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -231,6 +233,59 @@ def test_planted_instruction_chip_fills_the_box_in_both_languages(base_url: str)
             page.evaluate("fetch('/api/meta').then(r => r.json()).then(m => m.examples)")
         )
         assert no_sideways_scroll(page)
+        browser.close()
+
+
+def run_rathi(page: Any, base_url: str) -> None:
+    """Over the approval limit: the run ends waiting for a person, who sees Approve / Reject."""
+    page.goto(base_url)
+    page.wait_for_selector("body[data-ready='1']")
+    page.get_by_role("button", name="Over the approval limit", exact=True).click()
+    page.get_by_role("button", name="Check invoice").click()
+    page.wait_for_selector("#person:not([hidden])", timeout=15000)
+    assert page.locator("#person h4").inner_text() == "A person decides"
+
+
+def test_a_person_rejects_with_a_reason_in_both_languages(base_url: str) -> None:
+    with pw.sync_playwright() as p:
+        browser = launch(p, "chromium")
+        page = browser.new_page(viewport={"width": 320, "height": 900})
+        run_rathi(page, base_url)
+        page.get_by_role("button", name="Reject and hold").click()
+        assert page.locator("#person .error").inner_text() == "Write a reason to reject."
+        page.locator("#person-reason").fill("Not in this month's budget")
+        page.get_by_role("button", name="Reject and hold").click()
+        page.wait_for_selector("#person .person-outcome")
+        assert page.locator("#verdict").inner_text().startswith("Hold")
+        assert page.locator("#steps .role-head.r-person").count() == 1
+        assert "Not in this month's budget" in page.locator("#steps .step.k-decision").inner_text()
+        page.locator("#lang").click()
+        page.get_by_text("Anda menolaknya", exact=False).wait_for()
+        assert no_sideways_scroll(page)
+        browser.close()
+
+
+def test_a_person_approves_on_iphone_13(base_url: str) -> None:
+    with pw.sync_playwright() as p:
+        browser = launch(p, "webkit")
+        context = browser.new_context(**p.devices["iPhone 13"])
+        page = context.new_page()
+        errors: list[str] = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        run_rathi(page, base_url)
+        assert no_sideways_scroll(page)
+        out = os.environ.get("AUTOPILOT_BUKTI_DIR")
+        if out:
+            page.locator("#result").screenshot(path=os.path.join(out, "aih26-q4-kad-iphone13.png"))
+        page.get_by_role("button", name="Approve payment").click()
+        page.wait_for_selector("#person .person-outcome")
+        assert page.locator("#verdict").inner_text().startswith("Pay")
+        assert "scheduled the payment" in page.locator("#person .person-outcome").inner_text()
+        assert page.get_by_role("button", name="Approve payment").count() == 0
+        assert no_sideways_scroll(page)
+        if out:
+            page.locator("#result").screenshot(path=os.path.join(out, "aih26-q4-lulus-iphone13.png"))
+        assert errors == []
         browser.close()
 
 
