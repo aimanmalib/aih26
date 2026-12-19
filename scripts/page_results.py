@@ -39,7 +39,10 @@ def slug(text: str) -> str:
 
 
 def _cell(text: str, kind: str) -> dict[str, Any]:
-    """A table cell. Figures stay as measured; words carry an i18n message id (proof.<col|row|word|note>.<slug>) for the page."""
+    """A table cell. Figures stay as measured; words carry an i18n message id for the page.
+
+    The id has the form proof.<col|row|word|note>.<slug>.
+    """
     if NUMERIC.match(text):
         return {"text": text, "num": True}
     return {"text": text, "msg": f"proof.{kind}.{slug(text)}"}
