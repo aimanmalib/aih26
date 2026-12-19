@@ -560,3 +560,17 @@ close or UTC, or (when git history is present) when the stated first-commit time
 after the close and an end date the repository has not reached. D2 keeps its wording as the record of that day.
 
 **Undo:** restore the two sentences and delete `tests/test_timeline.py` and `[timeline]`.
+
+## D35 — The entry is tagged `v1.0.2`, on the commit that records the deployed site (19 Dec 2026)
+
+Menindih: D33
+
+**Decision:** the annotated tag `v1.0.2` marks the entry. It sits on the commit that records the deployed image in
+`deploy/CURRENT_TAG` and names itself in `docs/SUBMISSION.md`. The only change between the deployed image and the tag is
+that record and this entry. `v1.0` and `v1.0.1` stay where they are; tags that were pushed are not moved.
+
+**Why:** commits after `v1.0.1` changed the README and `config/verify.toml`, so `v1.0.1` no longer matched the live site or
+the README a judge opens. The tag, the portal text, the README and the live site should name the same version.
+
+**Undo:** `git tag -d v1.0.2` locally and `git push origin :refs/tags/v1.0.2`; restore the `v1.0.1` sentence in
+`docs/SUBMISSION.md`.
